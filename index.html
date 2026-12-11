@@ -1,14 +1,501 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <title>Shreeyjan's Portfolio</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shreeyjan — portfolio</title>
+<meta name="claude:search" content="A minimal one-page personal portfolio for a frontend developer and UI designer. Visitors browse a small clickable Finder-style projects window, a short project list, a how-I-work list, a founder-style note, an accordion FAQ and a contact call to action. Light grey page, white cards, small lowercase system type, a floating pill navigation and dark pill buttons.">
+<meta name="description" content="Shreejan Bhattarai (Shreeyjan): frontend developer who builds small, playful web apps like Retro Camera.">
+<meta property="og:title" content="Shreeyjan — portfolio">
+<meta property="og:description" content="Frontend developer. Small, playful web apps.">
+<meta name="theme-color" content="#f5f5f5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffe066'/%3E%3Ctext x='32' y='44' font-family='-apple-system,Helvetica,Arial' font-weight='700' font-size='34' text-anchor='middle' fill='%23000'%3Es%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..700;1,14..32,400..700&family=Caveat:wght@600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, lowercase, indie-maker — after helumi
+   IDEA: one person's small studio page: a finder of projects, a note from the maker
+   PICTURE: a white mac finder window of projects under the hero
+   COLOUR and TYPE: #f5f5f5 page, white surfaces, black ink at 64% / 56% for secondary, one yellow highlight; system sans (SF Pro / Inter), Caveat for the signature
+   LAYOUT: floating pill nav, centred hero, finder, centred sections at 560–720px, accordion faq, ending, small footer with watermark */
+:root{color-scheme:light;--bg:#f5f5f5;--surface:#fff;--fill:#e9e8ea;--ink:#000;--ink-2:rgba(0,0,0,.64);--ink-3:rgba(0,0,0,.56);--line:rgba(0,0,0,.08);--mark:#ffe066;--sel:#0a64d9;
+--font:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Helvetica Neue",Arial,sans-serif;--display:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,"Helvetica Neue",Arial,sans-serif;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;color:var(--ink);font:16px/1.5 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--sel);outline-offset:2px;border-radius:6px}
+button{font:inherit;color:inherit}
+mark{background:var(--mark);color:inherit;padding:0 .08em;border-radius:4px}
+h1,h2{font-family:var(--display);font-weight:600;margin:0;text-wrap:balance}
+h2{font-size:32px;line-height:1.2;letter-spacing:-.03em}
+h2 i,h1 i{font-style:italic;font-weight:500}
+.wrap{max-width:944px;margin:0 auto;padding:0 32px}
+.sec{padding-top:112px;text-align:center}
+.sub{margin:10px auto 0;max-width:520px;color:var(--ink-2)}
+.meta{font-size:12px;color:var(--ink-3)}
+.pill{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;font-size:14px;font-weight:500;text-decoration:none;border:0;cursor:pointer}
+.pill-dark{background:linear-gradient(#3a3a3c,#000);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.pill-dark:hover{color:#fff;background:linear-gradient(#4a4a4d,#111)}
+.pill-light{background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.card{background:var(--surface);border-radius:16px}
+.fade{opacity:0;transform:translateY(12px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.fade.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.fade{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:40;display:flex;gap:2px;padding:4px;background:var(--surface);border-radius:999px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px -12px rgba(0,0,0,.18);font-size:14px;max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none}
+.nav a{padding:6px 12px;border-radius:999px;text-decoration:none;color:var(--ink-2);white-space:nowrap;transition:background .2s,color .2s}
+.nav a:hover{color:var(--ink)}
+.nav a.on{background:var(--fill);color:var(--ink)}
+.nav .me{color:var(--ink);font-weight:600;display:inline-flex;align-items:center;gap:7px;padding-left:5px}
+.nav-av{position:relative;width:24px;height:24px;border-radius:50%;background:#e9e8ea;overflow:hidden;flex:none;box-shadow:0 0 0 1.5px #fff;transition:background .3s,transform .4s var(--ease)}
+.nav-av img{position:absolute;left:50%;bottom:-6%;width:96%;transform:translateX(-50%)}
+.nav .me:hover .nav-av{background:#ffe066;transform:rotate(-8deg) scale(1.08)}
+.nav .hi{color:var(--ink);font-weight:600}
+.nav .ten{position:relative;display:grid;place-items:center;padding:6px 10px}
+.nav .ten svg{transition:transform .6s var(--ease)}
+.nav .ten:hover svg{transform:rotate(216deg)}
+.nav .ten i{position:absolute;left:50%;bottom:2px;width:16px;height:2px;margin-left:-8px;border-radius:2px;background:#75aadb}
+</style>
+<nav class="nav" aria-label="main">
+<a class="me" href="#top"><span class="nav-av" aria-hidden="true"><img src="img/me-cut.png" alt=""></span>shreeyjan</a><a href="#work">work</a><a class="opt" href="#how">how i work</a><a href="#about">about</a><a href="#faq">faq</a><a class="hi" href="#contact">say hi</a><a class="ten" href="10.html" aria-label="a little something for the number 10"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><defs><clipPath id="bc"><circle cx="12" cy="12" r="10"/></clipPath></defs><circle cx="12" cy="12" r="10" fill="#fff"/><g fill="#000" clip-path="url(#bc)"><polygon points="12.00,8.30 15.52,10.86 14.17,14.99 9.83,14.99 8.48,10.86"/><polygon points="18.87,7.22 15.07,5.99 15.07,1.99 18.87,0.76 21.22,3.99"/><polygon points="18.66,17.06 18.66,13.06 22.47,11.83 24.82,15.06 22.47,18.29"/><polygon points="9.25,19.90 13.05,18.67 15.40,21.90 13.05,25.13 9.25,23.90"/><polygon points="3.64,11.83 5.98,15.06 3.64,18.29 -0.17,17.06 -0.17,13.06"/><polygon points="9.58,3.99 7.23,7.22 3.43,5.99 3.43,1.99 7.23,0.76"/></g><circle cx="12" cy="12" r="10" fill="none" stroke="#000" stroke-width="2"/></svg><i aria-hidden="true"></i></a>
+</nav>
+
+<main id="top">
+<style>
+.hero{padding:128px 32px 24px;text-align:center}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-2);background:var(--surface);border-radius:999px;padding:6px 12px;box-shadow:0 0 0 1px var(--line)}
+.live a{color:var(--ink);font-weight:600;text-decoration:none}
+.hero h1{margin-top:28px;font-size:48px;line-height:1.1;letter-spacing:-.045em}
+.hero h1 .g{background:linear-gradient(#000 30%,#5a5a5f);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:500}
+.tile{display:inline-grid;place-items:center;width:.82em;height:.82em;border-radius:.22em;background:var(--mark);vertical-align:-.06em;margin:0 .06em;box-shadow:inset 0 -2px 0 rgba(0,0,0,.08)}
+.tile svg{width:.5em;height:.5em}
+.lede{margin:16px auto 0;color:var(--ink-2);max-width:420px}
+.lede b{color:var(--ink);font-weight:600}
+.hero .meta{margin-top:12px;display:flex;flex-direction:column;gap:6px;align-items:center}
+.hero .meta span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:6px;height:6px;border-radius:50%;background:#18a34a;display:inline-block}
+</style>
+<style>
+.hero h1.hh{font-size:clamp(38px,10vw,64px);margin-bottom:22px;white-space:nowrap;line-height:1;letter-spacing:-.045em;margin-top:26px}
+.hh .hi{font-size:.42em;font-weight:500;letter-spacing:-.01em;color:var(--ink-3);margin-right:.35em;vertical-align:.35em}
+.nmw{position:relative;display:inline-block;outline:none;cursor:default}
+.hh mark{padding:0 .08em;border-radius:6px}
+.hh .fancy{position:relative;display:inline-block;font:600 1.35em/0.8 Caveat,cursive;letter-spacing:0;vertical-align:-.06em}
+.hh .fancy svg{position:absolute;left:0;right:0;bottom:-.12em;width:100%;height:.2em}
+.av{position:relative;display:inline-block;width:.8em;height:.8em;vertical-align:-.07em;margin-right:.2em}
+.ring{position:absolute;inset:0;border-radius:50%;background:#e9e8ea;overflow:hidden;box-shadow:0 0 0 2.5px #fff,0 3px 10px rgba(0,0,0,.15);transition:background .35s var(--ease),transform .45s var(--ease)}
+.ring img{position:absolute;left:50%;bottom:-6%;width:96%;transform:translateX(-50%);transition:transform .45s var(--ease)}
+.nmw:hover .ring,.nmw:focus-visible .ring,.nmw.on .ring{background:#ffe066;transform:scale(1.12) rotate(-8deg)}
+.nmw:hover .ring img,.nmw:focus-visible .ring img,.nmw.on .ring img{transform:translateX(-50%) translateY(-4%) scale(1.06)}
+</style>
+<section class="hero">
+<span class="live"><span aria-hidden="true">📷</span>retro camera is live · <a href="https://retrocymera.vercel.app/index.html">try it ↗</a></span>
+<h1 class="hh"><span class="hi">hi, i'm</span><span class="fancy">shreeyjan.<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 50 4, 120 4, 197 10" fill="none" stroke="#ffd000" stroke-width="6" stroke-linecap="round"/></svg></span></h1>
+<p class="lede"><b>frontend developer</b> who builds <b>small, playful web apps</b> that feel like real objects.</p>
+<div style="margin-top:24px"><a class="pill pill-dark" href="#work">see my work</a></div>
+<div class="meta"><span>student at ravensbourne · based in the uk</span><span><i class="dot"></i>open to graduate roles &amp; freelance</span></div>
+<style>
+.hero{position:relative}
+.lan{position:absolute;left:min(calc(50% + 420px),calc(100% - 100px));top:0;width:0;height:0;z-index:5}
+.swing{position:absolute;left:0;top:0;transform-origin:0 0;--L:120px}
+.strap{position:absolute;left:-7px;top:0;width:14px;height:var(--L);border-radius:3px;background:repeating-linear-gradient(180deg,#1d1d1f 0 18px,#2a2a2c 18px 36px);box-shadow:inset -3px 0 0 rgba(255,255,255,.06)}
+.clip{position:absolute;left:-15px;top:calc(var(--L) - 8px);width:30px;height:16px;border-radius:5px;background:linear-gradient(#e2e2e2,#a9a9a9);box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.badge{position:absolute;left:-75px;top:calc(var(--L) + 2px);width:150px;height:200px;border-radius:16px;overflow:hidden;background:#ffe066;box-shadow:0 0 0 .5px rgba(0,0,0,.1),0 22px 44px -18px rgba(0,0,0,.4);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.badge:active{cursor:grabbing}
+.badge .slot{position:absolute;top:9px;left:50%;width:34px;height:6px;margin-left:-17px;border-radius:3px;background:rgba(0,0,0,.12);z-index:2}
+.badge .nm{position:absolute;left:12px;top:20px;font:600 32px/1 Caveat,cursive;color:#000;letter-spacing:-.01em;white-space:nowrap;z-index:1}
+.badge img{position:absolute;right:-6px;bottom:0;width:124px;pointer-events:none;-webkit-user-drag:none}
+.badge .rl{position:absolute;left:12px;bottom:10px;font-size:9.5px;font-weight:600;background:#ffe066;border-radius:99px;padding:3px 9px;z-index:1}
+.badge:focus-visible{outline:2px solid #0a64d9;outline-offset:3px}
+.lan .hint{position:absolute;left:-58px;top:342px;font:600 18px Caveat,cursive;color:rgba(0,0,0,.55);white-space:nowrap;transition:opacity .4s}
+@media (max-width:860px){.lan{position:relative;left:auto;top:0;margin:28px auto 0;width:0;height:360px}.lan .swing{--L:100px}.lan .hint{display:none}.lan::before{content:"";position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.1),0 2px 4px rgba(0,0,0,.12);z-index:2}}
+</style>
+<style>.lan::after{content:"";position:absolute;left:-8px;top:-8px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.1),0 2px 4px rgba(0,0,0,.12);z-index:2}@media (max-width:860px){.lan{height:330px}}</style>
+<div class="lan" id="lan" aria-label="shreeyjan's name badge">
+<div class="swing" id="swing">
+<div class="strap"></div><div class="clip"></div>
+<div class="badge" id="badge" tabindex="0" role="img" aria-label="name badge: shreeyjan, frontend dev. drag or use arrow keys to swing it"><span class="slot"></span><span class="nm">shreeyjan.</span><img src="img/me-cut.png" alt="" draggable="false"></div>
+</div>
+<span class="hint" id="hint">grab &amp; swing me ↑</span>
+</div>
+</section>
+
+<style>
+.finder{max-width:880px;margin:40px auto 0;padding:0 32px}
+.win{background:var(--surface);border-radius:12px;box-shadow:0 0 0 .5px rgba(0,0,0,.12),0 22px 60px -20px rgba(0,0,0,.25);overflow:hidden;text-align:left;transition:transform .35s var(--ease),opacity .35s var(--ease);transform-origin:50% 100%}
+.win.gone{transform:scale(.5) translateY(200px);opacity:0}
+.tb{display:flex;align-items:center;gap:10px;height:48px;padding:0 14px;border-bottom:1px solid var(--line);background:#fbfbfb}
+.lights{display:flex;gap:8px}
+.lights button{width:12px;height:12px;border-radius:50%;border:0;padding:0;cursor:pointer;display:grid;place-items:center;font-size:9px;line-height:1;color:transparent;font-weight:700;position:relative}
+.lights button::after{content:"";position:absolute;inset:-16px -4px}
+.lights:hover button,.lights button:focus-visible{color:rgba(0,0,0,.5)}
+.ttl{font-size:13px;font-weight:600;margin-right:auto;margin-left:10px}
+.seg{display:flex;gap:2px}
+.seg button{border:0;background:transparent;border-radius:6px;width:30px;height:26px;display:grid;place-items:center;cursor:pointer;color:#6b6b6b}
+.seg button[aria-pressed=true]{background:var(--fill);color:#000}
+.search{display:flex;align-items:center;gap:6px;background:var(--fill);border-radius:7px;padding:0 8px;height:28px}
+.search input{border:0;background:transparent;font:16px var(--font);width:110px;outline:none;transform:scale(.8125);transform-origin:left center;margin-right:-20px}
+.body{display:flex;height:230px}
+.side{width:170px;flex:none;padding:10px 8px;background:#f6f6f6;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:1px}
+.side small{font-size:11px;font-weight:600;color:#8e8e93;padding:8px 10px 4px}
+.side button{display:flex;align-items:center;gap:8px;border:0;background:transparent;text-align:left;padding:5px 10px;border-radius:6px;cursor:pointer;font-size:13px;color:#1d1d1f;min-height:28px}
+.side button[aria-current=true]{background:rgba(0,0,0,.07)}
+.side svg{width:15px;height:13px;flex:none}
+.pane{flex:1;display:flex;flex-direction:column}
+.list{flex:1;overflow:auto;padding:4px 8px;outline:none}
+.row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.6fr) 90px;gap:12px;align-items:center;padding:5px 10px;border-radius:6px;font-size:13px;cursor:default;user-select:none;color:#1d1d1f}
+.row:nth-child(even):not(.head){background:#f8f8f8}
+.row.head{font-size:11px;color:#8e8e93;font-weight:500;position:sticky;top:0;background:#fff;z-index:1}
+.row .n{display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .w,.row .d{color:#6e6e73;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fi{width:20px;height:17px;flex:none}
+.row.sel,.row.sel:nth-child(even){background:var(--sel);color:#fff}
+.row.sel .w,.row.sel .d{color:rgba(255,255,255,.8)}
+.list:not(:focus) .row.sel{background:#dcdcdc;color:#1d1d1f}
+.list:not(:focus) .row.sel .w,.list:not(:focus) .row.sel .d{color:#6e6e73}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:4px;padding-top:8px}
+.ico{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border-radius:8px;text-align:center;font-size:12px;user-select:none}
+.ico .fi{width:56px;height:48px}
+.ico span{padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.ico.sel{background:rgba(0,0,0,.06)}.ico.sel span{background:var(--sel);color:#fff}
+.status{display:flex;justify-content:space-between;gap:10px;padding:6px 14px;border-top:1px solid var(--line);font-size:11px;color:#8e8e93}
+.empty{padding:40px 10px;text-align:center;color:#8e8e93;font-size:13px}
+.dock{display:flex;justify-content:center;padding:20px 0}
+.dock[hidden]{display:none}
+.fhint{margin:14px 0 0;text-align:center}
+.ql{position:fixed;inset:0;background:rgba(0,0,0,.25);display:grid;place-items:center;padding:16px;z-index:60;animation:fd .2s}
+.ql[hidden]{display:none}
+.qlbox{width:min(420px,100%);background:#fff;border-radius:14px;box-shadow:0 30px 80px -20px rgba(0,0,0,.4);overflow:hidden;animation:pp .25s var(--ease)}
+@keyframes fd{from{opacity:0}}@keyframes pp{from{transform:scale(.94);opacity:0}}
+.qlbar{display:flex;align-items:center;justify-content:space-between;height:40px;padding:0 10px 0 14px;background:#fbfbfb;border-bottom:1px solid var(--line);font-size:12px;font-weight:600;color:var(--ink-2)}
+.qlbar button{border:0;background:var(--fill);border-radius:6px;width:28px;height:28px;cursor:pointer}
+.qlin{padding:24px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+.qlin .fi{width:72px;height:60px}
+.qlin h3{margin:6px 0 0;font:600 20px/1.2 var(--display);letter-spacing:-.02em}
+.qlin p{margin:0;color:var(--ink-2);font-size:14px}
+@media (max-width:480px){.nav a.opt{display:none}}
+@media (max-width:700px){.side{display:none}.row{grid-template-columns:minmax(0,1fr) 70px}.row .w{display:none}.search input{width:70px}.finder{padding:0 16px}}
+</style>
+<section class="finder fade" id="finder" aria-label="projects finder">
+<div class="win" id="win">
+<div class="tb">
+<div class="lights"><button id="bClose" style="background:#ff5f57" aria-label="close window">×</button><button id="bMin" style="background:#febc2e" aria-label="minimise window">−</button><button id="bZoom" style="background:#28c840" aria-label="zoom window">+</button></div>
+<span class="ttl" id="ttl">projects</span>
+<div class="seg" role="group" aria-label="view"><button id="vList" aria-pressed="true" aria-label="list view"><svg width="14" height="12" viewBox="0 0 16 14" aria-hidden="true"><path d="M1 2h14M1 7h14M1 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button id="vIcon" aria-pressed="false" aria-label="icon view"><svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1h5v5H1zM8 1h5v5H8zM1 8h5v5H1zM8 8h5v5H8z" fill="currentColor"/></svg></button></div>
+<label class="search"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="#8e8e93" stroke-width="2.6"/><path d="m15.5 15.5 6 6" stroke="#8e8e93" stroke-width="2.6" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="search" aria-label="search this folder"></label>
+</div>
+<div class="body">
+<div class="side" id="side"><small>favourites</small></div>
+<div class="pane"><div class="list" id="list" tabindex="0" role="listbox" aria-label="files"></div><div class="status"><span id="count"></span><span id="crumb"></span></div></div>
+</div>
+</div>
+<div class="dock" id="dock" hidden><button class="pill pill-light" id="reopen">reopen finder</button></div>
+<p class="meta fhint" id="fhint">double-click a file to preview it</p>
+</section>
+
+<div class="ql" id="ql" hidden role="dialog" aria-modal="true" aria-labelledby="qlname"><div class="qlbox"><div class="qlbar"><span>quick look</span><button id="qlx" aria-label="close quick look">×</button></div><div class="qlin" id="qlin"></div></div></div>
+
+<style>
+.works{max-width:560px;margin:32px auto 0;text-align:left;padding:4px 0}
+.wk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 20px;text-decoration:none;color:inherit}
+.works>*+*{border-top:1px solid var(--line)}
+.wk b{font-weight:600;font-size:15px}
+.wk p{margin:2px 0 0;color:var(--ink-2);font-size:14px}
+.wk span{font-size:12px;color:var(--ink-3);white-space:nowrap}
+a.wk:hover{background:#fafafa}
+a.wk .go{color:var(--ink);font-weight:600}
+.lbl{max-width:560px;margin:28px auto 8px;text-align:left;font-size:12px;color:var(--ink-3);padding:0 4px}
+</style>
+<section id="work" class="wrap sec fade">
+<h2>selected <i>work</i>.</h2>
+<p class="sub">small things i've designed and built.</p>
+<div class="card works">
+<a class="wk" href="https://retrocymera.vercel.app/index.html"><div><b>retro camera</b><p>a vintage camera in your browser, with filters, collages and a public gallery.</p></div><span class="go">live ↗</span></a>
+<a class="wk" href="https://real-estate-nepal.vercel.app/"><div><b>real estate nepal</b><p>find, buy or rent property across nepal. full-stack listings site.</p></div><span class="go">live ↗</span></a>
+<a class="wk" href="https://e-tea-nepal.vercel.app/"><div><b>e-tea nepal</b><p>multi-vendor tea shop with buyer, seller and admin roles and payments.</p></div><span class="go">live ↗</span></a>
+<div class="wk"><div><b>tutormark</b><p>peer tutoring where students earn verifiable badges. my research project.</p></div><span>2026</span></div>
+</div>
+<p class="lbl">on the bench</p>
+<div class="card works" style="margin-top:0">
+<div class="wk"><div><b>group chat wrapped</b><p>wrapped-style awards for your group chat.</p></div><span>concept</span></div>
+<div class="wk"><div><b>procrastination dungeon</b><p>your to-do list as an rpg.</p></div><span>concept</span></div>
+<div class="wk"><div><b>teach me, i'm clueless</b><p>learn by explaining things to a confused ai.</p></div><span>concept</span></div>
+</div>
+</section>
+
+<style>
+.notes{max-width:624px;margin:0 auto;text-align:left;padding:112px 32px 0}
+.note+.note{margin-top:48px}
+.nh{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
+.nh i{font-style:normal;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;background:var(--surface);box-shadow:0 0 0 1px var(--line);font-size:11px;font-weight:600}
+.note h3{margin:14px 0 0;font:500 20px/1.35 var(--display);letter-spacing:-.02em}
+.note p{margin:10px 0 0;color:var(--ink-2)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}
+.stats div{padding:16px}
+.stats b{display:block;font:600 24px/1.1 var(--display);letter-spacing:-.03em}
+.stats span{font-size:12px;color:var(--ink-3)}
+.feats{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:12px;font-size:14px}
+.feats li{display:flex;align-items:center;gap:12px}
+.feats svg{width:16px;height:16px;flex:none;color:var(--ink-2)}
+@media (max-width:560px){.stats{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="how" class="notes fade">
+<div class="note">
+<div class="nh"><i>1</i>what i do</div>
+<h3>i design and build small web apps that feel like real objects.</h3>
+<p>a camera you want to press. a folder you want to open. software doesn't have to look like a spreadsheet to be useful.</p>
+</div>
+<div class="note">
+<div class="nh"><i>2</i>how i work</div>
+<p>i sketch the flow first, draw the diagrams myself, then build the smallest version that proves the idea works.</p>
+<p>if it survives a week on my own phone, it's worth polishing.</p>
+<div class="stats"><div class="card"><b>3</b><span>apps live on the web</span></div><div class="card"><b>1</b><span>research project</span></div><div class="card"><b>3</b><span>ideas on the bench</span></div></div>
+</div>
+<div class="note">
+<div class="nh"><i>3</i>what i use</div>
+<ul class="feats">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>html, css and javascript for the web</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg>react native and typescript for apps</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17 10 11 4 5M12 19h8"/></svg>python for back-end experiments</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4a3 3 0 0 1 3 3V14"/></svg>draw.io for diagrams and flows</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg>claude as my pair programmer</li>
+</ul>
+</div>
+</section>
+
+<style>
+.fn{max-width:560px;margin:32px auto 0;text-align:left;overflow:hidden;box-shadow:0 0 0 .5px rgba(0,0,0,.1),0 22px 50px -24px rgba(0,0,0,.25)}
+.fnbar{position:relative;display:flex;align-items:center;justify-content:center;height:38px;background:#f6f5f2;border-bottom:1px solid var(--line);font-size:12px;font-weight:600;color:var(--ink-2)}
+.fnbar .tl{position:absolute;left:14px;display:flex;gap:7px}.fnbar .tl i{width:11px;height:11px;border-radius:50%}
+.fnin{padding:24px 28px 8px;display:flex;flex-direction:column;gap:14px;color:#1d1d1f}
+.fnin p{margin:0}
+.sign{padding:8px 28px 24px;display:flex;flex-direction:column}
+.sign b{font:600 34px/1 Caveat,cursive}
+.sign span{font-size:12px;color:var(--ink-3);margin-top:4px}
+</style>
+<section id="about" class="wrap sec fade">
+<h2>why i <i>build</i> things.</h2>
+<div class="card fn">
+<div class="fnbar"><span class="tl" aria-hidden="true"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></span>notes</div>
+<div class="fnin">
+<p>hey, i'm shreejan 👋 most people know me as shreeyjan.</p>
+<p>i'm a student at ravensbourne, and i spend most of my free time building small web apps, usually from something that annoyed me that week.</p>
+<p>retro camera started because every photo app felt the same. i wanted one that felt like holding an actual camera: press the button, wait for the photo, keep the good ones.</p>
+<p>outside code, i have a soft spot for football, stories that stay with you, and a certain number 10 from rosario.</p>
+<p>next, i want to join a product team where i can design and ship things people use every day, and keep building my own ideas on the side.</p>
+</div>
+<div class="sign"><b>shreeyjan</b><span>frontend developer · student</span></div>
+</div>
+</section>
+
+<style>
+.faq{max-width:560px;margin:32px auto 0;text-align:left;padding:4px 0}
+.faq details+details{border-top:1px solid var(--line)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 20px;font-size:14px;cursor:pointer;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:18px;line-height:1;color:var(--ink-2);transition:transform .25s var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0;padding:0 20px 16px;font-size:14px;color:var(--ink-2)}
+</style>
+<section id="faq" class="wrap sec fade">
+<h2>questions, <i>answered</i>.</h2>
+<div class="card faq">
+<details><summary>who are you?</summary><p>shreejan bhattarai, also known as shreeyjan. a frontend developer and ui enthusiast, currently a student at ravensbourne.</p></details>
+<details><summary>what are you working on right now?</summary><p>finishing my tutormark research project, and planning more small, playful web apps to sit next to retro camera.</p></details>
+<details><summary>what tools do you use?</summary><p>html, css and javascript for the web, react native and typescript for apps, python for back-end experiments, draw.io for diagrams, and claude as my pair programmer.</p></details>
+<details><summary>are you open to work?</summary><p>yes. i'm open to graduate frontend and ui roles, internships, and small freelance projects.</p></details>
+<details><summary>how do i reach you?</summary><p>email is quickest: shreeyjan@gmail.com. i'm also on github, linkedin and instagram.</p></details>
+<details><summary>messi or ronaldo?</summary><p>messi. always. ⚽ no further questions.</p></details>
+</div>
+</section>
+
+<style>
+.ending{padding:112px 32px 0;text-align:center}
+.ending h2{font-size:40px;line-height:1.1;letter-spacing:-.03em}
+.ending .row2{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:24px}
+</style>
+<p class="secret fade"><span>you made it this far.</span><span>there's one more thing i care about.</span><a href="10.html">a little something for the number 10 ↗</a></p>
+<style>.secret{margin:72px auto 0;max-width:420px;padding:0 24px;text-align:center;font-size:13px;color:rgba(0,0,0,.4);display:flex;flex-direction:column;gap:2px}.secret a{margin-top:6px;color:rgba(0,0,0,.56);text-decoration-color:rgba(0,0,0,.2);text-underline-offset:3px}.secret a:hover{color:#000;text-decoration-color:#ffe066}</style>
+<section id="contact" class="ending fade">
+<h2>let's build<br>something <i>together</i>.</h2>
+<p class="sub">got an idea, a role or a question? my inbox is open.</p>
+<div class="row2"><a class="pill pill-dark" href="mailto:shreeyjan@gmail.com">email me</a><button class="pill pill-light" id="copy" type="button">copy email</button></div>
+<p class="meta" style="margin-top:12px">shreeyjan@gmail.com</p>
+</section>
+</main>
+
+<style>
+.foot{padding:64px 24px 0;text-align:center;font-size:12px;color:var(--ink-3);overflow:hidden}
+.foot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px}
+.foot nav a{text-underline-offset:3px;text-decoration-color:rgba(0,0,0,.2)}
+.mark-big{font:700 clamp(80px,19vw,240px)/.8 var(--display);letter-spacing:-.06em;color:rgba(0,0,0,.045);margin-top:40px;user-select:none;white-space:nowrap}
+</style>
+<footer class="foot">
+<nav aria-label="elsewhere"><a href="https://github.com/Shreey001">github</a>·<a href="https://www.linkedin.com/in/shreejan-bhattarai/">linkedin</a>·<a href="https://www.instagram.com/i_am_shreey001">instagram</a>·<a href="https://retrocymera.vercel.app/index.html">retro camera</a>·<span>© 2026 shreejan bhattarai</span></nav>
+<div class="mark-big" aria-hidden="true">shreeyjan</div>
+</footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const icon = {
+  folder: c => `<svg class="fi" viewBox="0 0 26 22" aria-hidden="true"><path d="M1 4a3 3 0 0 1 3-3h6l3 3h9a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3z" fill="${c}"/><path d="M1 8h24" stroke="rgba(0,0,0,.1)"/></svg>`,
+  doc: c => `<svg class="fi" viewBox="0 0 22 26" aria-hidden="true"><path d="M2 3a2 2 0 0 1 2-2h9l7 7v15a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z" fill="#fff" stroke="#c7c7cc"/><path d="M13 1v7h7" fill="none" stroke="#c7c7cc"/><path d="M6 13h10M6 17h10M6 21h6" stroke="${c}" stroke-width="1.6"/></svg>`,
+  link: c => `<svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="${c}"/><path d="M10.5 13.5l3-3M9.5 11 8 12.5a2.5 2.5 0 0 0 3.5 3.5l1.5-1.5M14.5 13l1.5-1.5a2.5 2.5 0 0 0-3.5-3.5L11 9.5" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`
+};
+const F = '#5aa9f5';
+const folders = {
+  projects: [
+    { n: 'retro-camera', t: 'folder', c: F, w: 'vintage camera in the browser', d: 'live', desc: 'snap photos, swap filters, make film-strip collages and pin them to a public gallery.', href: 'https://retrocymera.vercel.app/index.html' },
+    { n: 'real-estate-nepal', t: 'folder', c: F, w: 'property listings for nepal', d: 'live', desc: 'find, buy or rent property across nepal. full-stack listings site.', href: 'https://real-estate-nepal.vercel.app/' },
+    { n: 'e-tea-nepal', t: 'folder', c: F, w: 'multi-vendor tea shop', d: 'live', desc: 'buyers, sellers and admins, with order management and payments.', href: 'https://e-tea-nepal.vercel.app/' },
+    { n: 'tutormark', t: 'folder', c: F, w: 'peer tutoring with verifiable badges', d: 'dec 2026', desc: 'students earn signed, verifiable badges and credits for teaching each other.', go: '#work' },
+    { n: 'portfolio', t: 'folder', c: F, w: 'this website', d: 'today', desc: 'the page you are on.', go: '#top' }
+  ],
+  bench: [
+    { n: 'group-chat-wrapped', t: 'folder', c: F, w: 'wrapped for group chats', d: 'concept', desc: 'drop in a whatsapp export and get wrapped-style awards for your friends.', go: '#work' },
+    { n: 'procrastination-dungeon', t: 'folder', c: F, w: 'to-do list as an rpg', d: 'concept', desc: 'overdue tasks turn into boss fights.', go: '#work' },
+    { n: 'teach-me-im-clueless', t: 'folder', c: F, w: 'learn by teaching an ai', d: 'concept', desc: 'claude plays a confused student. you learn by explaining.', go: '#work' }
+  ],
+  notes: [
+    { n: 'why-i-build.txt', t: 'doc', c: '#8e8e93', w: 'a short note about me', d: 'dec 2026', desc: 'apps that feel like objects, built small first.', go: '#about' },
+    { n: 'how-i-work.txt', t: 'doc', c: '#8e8e93', w: 'sketch, build small, polish', d: 'dec 2026', desc: 'sketch the flow, build the smallest version, polish once it survives a week.', go: '#how' }
+  ],
+  links: [
+    { n: 'email', t: 'link', c: '#1d1d1f', w: 'shreeyjan@gmail.com', d: 'open', desc: 'the quickest way to reach me.', href: 'mailto:shreeyjan@gmail.com' },
+    { n: 'github', t: 'link', c: '#1d1d1f', w: 'github.com/Shreey001', d: 'open', desc: 'where my code lives.', href: 'https://github.com/Shreey001' },
+    { n: 'linkedin', t: 'link', c: '#0a66c2', w: 'shreejan-bhattarai', d: 'open', desc: 'work history and education.', href: 'https://www.linkedin.com/in/shreejan-bhattarai/' },
+    { n: 'instagram', t: 'link', c: '#e1306c', w: '@i_am_shreey001', d: 'open', desc: 'photos and the odd build log.', href: 'https://www.instagram.com/i_am_shreey001' }
+  ]
+};
+let openedAt = 0, cur = 'projects', sel = 0, view = 'list', q = '', shown = [];
+const list = $('list'), win = $('win');
+$('side').insertAdjacentHTML('beforeend', Object.keys(folders).map(k =>
+  `<button data-f="${k}" aria-current="${k === cur}"><svg viewBox="0 0 26 22" aria-hidden="true"><path d="M1 4a3 3 0 0 1 3-3h6l3 3h9a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3z" fill="none" stroke="${F}" stroke-width="2.2"/></svg>${k}</button>`).join(''));
+
+function render() {
+  shown = folders[cur].filter(it => !q || (it.n + ' ' + it.w).toLowerCase().includes(q));
+  if (sel >= shown.length) sel = shown.length - 1; if (sel < 0 && shown.length) sel = 0;
+  $('ttl').textContent = cur;
+  $('count').textContent = shown.length + (shown.length === 1 ? ' item' : ' items');
+  $('crumb').textContent = shown[sel] ? shown[sel].n : '';
+  document.querySelectorAll('#side button').forEach(b => b.setAttribute('aria-current', b.dataset.f === cur));
+  if (!shown.length) { list.innerHTML = `<div class="empty">no results</div>`; return; }
+  list.innerHTML = view === 'list'
+    ? `<div class="row head" aria-hidden="true"><span>name</span><span class="w">what it is</span><span class="d">updated</span></div>` + shown.map((it, i) => `<div class="row${i === sel ? ' sel' : ''}" role="option" id="fx${i}" aria-selected="${i === sel}" data-i="${i}"><span class="n">${icon[it.t](it.c)}${it.n}</span><span class="w">${it.w}</span><span class="d">${it.d}</span></div>`).join('')
+    : `<div class="grid">` + shown.map((it, i) => `<div class="ico${i === sel ? ' sel' : ''}" role="option" id="fx${i}" aria-selected="${i === sel}" data-i="${i}">${icon[it.t](it.c)}<span>${it.n}</span></div>`).join('') + `</div>`;
+  list.setAttribute('aria-activedescendant', 'fx' + sel);
+}
+function select(i) {
+  if (i < 0 || i >= shown.length) return; sel = i;
+  list.querySelectorAll('[data-i]').forEach(el => { const on = +el.dataset.i === sel; el.classList.toggle('sel', on); el.setAttribute('aria-selected', on); });
+  $('crumb').textContent = shown[sel].n; list.setAttribute('aria-activedescendant', 'fx' + sel);
+  const el = $('fx' + sel); if (el) el.scrollIntoView({ block: 'nearest' });
+}
+function openQL(i) {
+  const it = shown[i]; if (!it) return;
+  const ext = it.href ? `<a class="pill pill-dark" href="${it.href}">open ↗</a>` : '';
+  const go = it.go ? `<button class="pill pill-light" id="qlgo">show on page</button>` : '';
+  $('qlin').innerHTML = `${icon[it.t](it.c)}<h3 id="qlname">${it.n}</h3><p>${it.desc}</p><p class="meta">${it.w} · ${it.d}</p><div style="display:flex;gap:8px;justify-content:center;margin-top:10px">${ext}${go}</div>`;
+  $('ql').hidden = false; openedAt = Date.now(); $('qlx').focus();
+  const g = $('qlgo'); if (g) g.addEventListener('click', () => { closeQL(); document.querySelector(it.go).scrollIntoView({ behavior: 'smooth' }); });
+}
+function closeQL() { $('ql').hidden = true; list.focus({ preventScroll: true }); }
+list.addEventListener('click', e => {
+  const r = e.target.closest('[data-i]'); if (!r) return; const i = +r.dataset.i;
+  if (i === sel && e.detail === 1 && list.dataset.armed === '1' && matchMedia('(pointer: coarse)').matches) { openQL(i); return; }
+  select(i); list.dataset.armed = '1'; list.focus({ preventScroll: true });
+});
+list.addEventListener('dblclick', e => { const r = e.target.closest('[data-i]'); if (r && $('ql').hidden) openQL(+r.dataset.i); });
+list.addEventListener('keydown', e => {
+  const cols = view === 'icon' ? Math.max(1, Math.floor((list.clientWidth - 16) / 108)) : 1, k = e.key;
+  if (k === 'ArrowDown') { e.preventDefault(); select(Math.min(shown.length - 1, sel + cols)); }
+  else if (k === 'ArrowUp') { e.preventDefault(); select(Math.max(0, sel - cols)); }
+  else if (k === 'ArrowRight' && view === 'icon') { e.preventDefault(); select(Math.min(shown.length - 1, sel + 1)); }
+  else if (k === 'ArrowLeft' && view === 'icon') { e.preventDefault(); select(Math.max(0, sel - 1)); }
+  else if (k === 'Enter' || k === ' ') { e.preventDefault(); openQL(sel); }
+});
+$('ql').addEventListener('click', e => { if (e.target.id === 'ql' && Date.now() - openedAt > 450) closeQL(); });
+$('ql').addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); closeQL(); } });
+$('qlx').addEventListener('click', closeQL);
+$('side').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; cur = b.dataset.f; sel = 0; q = ''; $('q').value = ''; render(); });
+$('q').addEventListener('input', e => { q = e.target.value.trim().toLowerCase(); sel = 0; render(); });
+const setView = v => { view = v; $('vList').setAttribute('aria-pressed', v === 'list'); $('vIcon').setAttribute('aria-pressed', v === 'icon'); render(); };
+$('vList').addEventListener('click', () => setView('list'));
+$('vIcon').addEventListener('click', () => setView('icon'));
+const hideWin = () => { win.classList.add('gone'); setTimeout(() => { win.hidden = true; $('dock').hidden = false; $('fhint').hidden = true; }, 340); };
+$('bClose').addEventListener('click', hideWin); $('bMin').addEventListener('click', hideWin);
+$('bZoom').addEventListener('click', () => { const f = $('finder'); f.style.maxWidth = f.style.maxWidth ? '' : '1160px'; });
+$('reopen').addEventListener('click', () => { $('dock').hidden = true; $('fhint').hidden = false; win.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => win.classList.remove('gone'))); });
+render();
+
+
+/* hanging badge */
+(() => {
+  const lan = $('lan'), sw = $('swing'), card = $('badge'), hint = $('hint');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let th = .07, om = 0, L0 = parseFloat(getComputedStyle(sw).getPropertyValue('--L')) || 150, L = L0, vl = 0;
+  let drag = null, last = performance.now(), sleeping = false;
+  const set = () => { sw.style.transform = `rotate(${-th}rad)`; sw.style.setProperty('--L', L + 'px'); };
+  const anchor = () => { const r = lan.getBoundingClientRect(); return { x: r.left, y: r.top }; };
+  card.addEventListener('pointerdown', e => {
+    card.setPointerCapture(e.pointerId); const a = anchor();
+    const dx = e.clientX - a.x, dy = e.clientY - a.y, d = Math.hypot(dx, dy);
+    drag = { off: d - L }; if (hint) hint.style.opacity = 0; wake();
+  });
+  card.addEventListener('pointermove', e => {
+    if (!drag) return; const a = anchor();
+    const dx = e.clientX - a.x, dy = Math.max(20, e.clientY - a.y);
+    const nt = Math.atan2(dx, dy), nl = Math.min(L0 * 1.6, Math.max(L0 * .7, Math.hypot(dx, dy) - drag.off));
+    om = (nt - th) * 30; th = nt; L = nl; set();
+  });
+  const up = () => { drag = null; };
+  card.addEventListener('pointerup', up); card.addEventListener('pointercancel', up);
+  card.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') { om -= 3; wake(); e.preventDefault(); }
+    if (e.key === 'ArrowRight') { om += 3; wake(); e.preventDefault(); }
+  });
+  function wake() { if (sleeping) { sleeping = false; last = performance.now(); requestAnimationFrame(step); } }
+  function step(now) {
+    const dt = Math.min(.032, (now - last) / 1000); last = now;
+    if (!drag) {
+      const g = 2600 / Math.max(60, L);
+      om += -g * Math.sin(th) * dt; om *= Math.pow(.25, dt); th += om * dt;
+      vl += (L0 - L) * 120 * dt; vl *= Math.pow(.02, dt); L += vl * dt;
+      set();
+      if (Math.abs(om) < .002 && Math.abs(th) < .002 && Math.abs(L - L0) < .2) { sleeping = true; th = 0; L = L0; set(); return; }
+    }
+    requestAnimationFrame(step);
+  }
+  set();
+  if (reduce) { th = 0; set(); sleeping = true; } else requestAnimationFrame(step);
+  addEventListener('resize', () => { L0 = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--x')) || (innerWidth <= 860 ? 100 : 120); L = L0; set(); });
+})();
+
+/* nav highlight */
+const links = [...document.querySelectorAll('.nav a[href^="#"]:not(.me)')];
+const secs = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const me = document.querySelector('.nav .me');
+const spy = () => { let on = null; secs.forEach((s, i) => { if (s.getBoundingClientRect().top < 160) on = links[i]; }); links.forEach(a => a.classList.toggle('on', a === on)); me.classList.toggle('on', !on); };
+addEventListener('scroll', spy, { passive: true }); spy();
+
+/* fade-in */
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { threshold: .1 }) : null;
+document.querySelectorAll('.fade').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+
+/* copy */
+const btn = $('copy');
+btn.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText('shreeyjan@gmail.com'); btn.textContent = 'copied'; } catch (e) { btn.textContent = 'shreeyjan@gmail.com'; }
+  setTimeout(() => { btn.textContent = 'copy email'; }, 2000);
+});
+}
+</script>
+</body>
 </html>
