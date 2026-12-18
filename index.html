@@ -203,24 +203,33 @@ h2 i,h1 i{font-style:italic;font-weight:500}
 
 <style>
 .works{max-width:560px;margin:32px auto 0;text-align:left;padding:4px 0}
-.wk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 20px;text-decoration:none;color:inherit}
+.wk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px;align-items:center;padding:14px 20px;text-decoration:none;color:inherit}
 .works>*+*{border-top:1px solid var(--line)}
 .wk b{font-weight:600;font-size:15px}
 .wk p{margin:2px 0 0;color:var(--ink-2);font-size:14px}
 .wk span{font-size:12px;color:var(--ink-3);white-space:nowrap}
 a.wk:hover{background:#fafafa}
 a.wk .go{color:var(--ink);font-weight:600}
+/* hover a project to open it up: picture, a longer note and what it's built with */
+.wk .more{grid-column:1/-1;display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .35s cubic-bezier(.2,.7,.2,1),opacity .25s ease,margin .35s ease;margin-top:0}
+.wk .more>div{min-height:0;overflow:hidden}
+.wk .more img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:10px;box-shadow:0 0 0 1px var(--line),0 10px 24px -14px rgba(0,0,0,.35);margin-top:4px;background:#eee}
+.wk .more p{margin:12px 0 0;color:var(--ink-2);font-size:14px}
+.wk .tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+.wk .tags i{font-style:normal;font-size:11px;color:var(--ink-2);padding:3px 9px;border-radius:999px;background:#f2f2f2;box-shadow:0 0 0 1px var(--line)}
+.wk:hover .more,.wk:focus-visible .more,.wk:focus-within .more{grid-template-rows:1fr;opacity:1;margin-top:12px}
+@media (hover:none){.wk .more{grid-template-rows:1fr;opacity:1;margin-top:12px}}
 .lbl{max-width:560px;margin:28px auto 8px;text-align:left;font-size:12px;color:var(--ink-3);padding:0 4px}
 </style>
 <section id="work" class="wrap sec fade">
 <h2>selected <i>work</i>.</h2>
 <p class="sub">small things i've designed and built.</p>
 <div class="card works">
-<a class="wk" href="https://kiko-khaki.vercel.app/"><div><b>kiko</b><p>a red panda who lives on your mac desktop. she naps, dances to your songs and runs over when claude code is done. free and open source.</p></div><span class="go">mac app ↗</span></a>
-<a class="wk" href="https://retrocymera.vercel.app/index.html"><div><b>retro camera</b><p>a vintage camera in your browser, with filters, collages and a public gallery.</p></div><span class="go">live ↗</span></a>
-<a class="wk" href="https://real-estate-nepal.vercel.app/"><div><b>real estate nepal</b><p>find, buy or rent property across nepal. full-stack listings site.</p></div><span class="go">live ↗</span></a>
-<a class="wk" href="https://e-tea-nepal.vercel.app/"><div><b>e-tea nepal</b><p>multi-vendor tea shop with buyer, seller and admin roles and payments.</p></div><span class="go">live ↗</span></a>
-<div class="wk"><div><b>tutormark</b><p>peer tutoring where students earn verifiable badges. my research project.</p></div><span>2026</span></div>
+<a class="wk" href="https://kiko-khaki.vercel.app/"><div><b>kiko</b><p>a red panda who lives on your mac desktop. she naps, dances to your songs and runs over when claude code is done. free and open source.</p></div><span class="go">mac app ↗</span><div class="more"><div><img src="img/work/kiko.webp" alt="kiko peeking over a laptop on her website, with a claude code message on screen" width="960" height="600" loading="lazy"><p>she walks your desktop, naps when you step away, dances only to real songs, and peeks out of the notch. when claude code, gemini cli or codex finish a task she runs over to tell you, and she can read and recap your notifications. she has her own sounds and a welcome guide.</p><div class="tags"><i>swift</i><i>swiftui</i><i>appkit</i><i>macos 13+</i><i>open source</i></div></div></div></a>
+<a class="wk" href="https://retrocymera.vercel.app/index.html"><div><b>retro camera</b><p>a vintage camera in your browser, with filters, collages and a public gallery.</p></div><span class="go">live ↗</span><div class="more"><div><img src="img/work/retro.webp" alt="retro camera: a brown instant camera on a wooden desk with a polaroid" width="960" height="600" loading="lazy"><p>press the shutter, wait for the print, then pick a retro filter, make film-strip collages or pin your favourites to a shared gallery.</p><div class="tags"><i>javascript</i><i>camera api</i><i>web app</i></div></div></div></a>
+<a class="wk" href="https://real-estate-nepal.vercel.app/"><div><b>real estate nepal</b><p>find, buy or rent property across nepal. full-stack listings site.</p></div><span class="go">live ↗</span><div class="more"><div><img src="img/work/realestate.webp" alt="real estate nepal sign-in page with a modern house" width="960" height="600" loading="lazy"><p>sign in to list a property or browse homes to buy or rent across nepal.</p><div class="tags"><i>full-stack</i><i>listings</i><i>auth</i></div></div></div></a>
+<a class="wk" href="https://e-tea-nepal.vercel.app/"><div><b>e-tea nepal</b><p>multi-vendor tea shop with buyer, seller and admin roles and payments.</p></div><span class="go">live ↗</span><div class="more"><div><img src="img/work/etea.webp" alt="e-tea nepal home page: bringing nepal's best tea to your doorstep" width="960" height="600" loading="lazy"><p>buyers shop teas from many sellers, sellers manage their own stock and orders, and admins look after the whole shop, with payments built in.</p><div class="tags"><i>full-stack</i><i>multi-vendor</i><i>payments</i></div></div></div></a>
+<div class="wk" tabindex="0"><div><b>tutormark</b><p>peer tutoring where students earn verifiable badges. my research project.</p></div><span>2026</span><div class="more"><div><p>students teach each other and earn signed, verifiable badges and credits for it. my final-year research project.</p><div class="tags"><i>research</i><i>verifiable badges</i></div></div></div></div>
 </div>
 <p class="lbl">on the bench</p>
 <div class="card works" style="margin-top:0">
