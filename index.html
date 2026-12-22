@@ -31,7 +31,7 @@ try { if (localStorage.getItem('theme') === 'light') document.documentElement.da
    PICTURE: pixel shreeyjan standing in the middle of his own big name, changing outfits, then a mac finder window of projects
    COLOUR and TYPE: soft hills by night (default) or by day, white surfaces, black ink at 64% / 56% for secondary, one yellow highlight; system sans (SF Pro / Inter), Caveat for the signature
    LAYOUT: floating pill nav, centred hero, finder, centred sections at 560–720px, accordion faq, ending, small footer with watermark */
-:root{color-scheme:light;--bg:#ebdfc6;--surface:#fff;--fill:#e9e8ea;--ink:#000;--ink-2:rgba(0,0,0,.70);--ink-3:rgba(0,0,0,.70);--line:rgba(0,0,0,.08);--mark:#ffe066;--sel:#0a64d9;
+:root{color-scheme:light;--sp:clamp(76px,7vw,96px);--bg:#ebdfc6;--surface:#fff;--fill:#e9e8ea;--ink:#000;--ink-2:rgba(0,0,0,.70);--ink-3:rgba(0,0,0,.70);--line:rgba(0,0,0,.08);--mark:#ffe066;--sel:#0a64d9;
 --font:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Helvetica Neue",Arial,sans-serif;--display:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,"Helvetica Neue",Arial,sans-serif;--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:80px}
@@ -44,7 +44,7 @@ h1,h2{font-family:var(--display);font-weight:600;margin:0;text-wrap:balance}
 h2{font-size:32px;line-height:1.2;letter-spacing:-.03em}
 h2 i,h1 i{font-style:italic;font-weight:500}
 .wrap{max-width:944px;margin:0 auto;padding:0 32px}
-.sec{padding-top:112px;text-align:center}
+.sec{padding-top:var(--sp);text-align:center}
 .sub{margin:10px auto 0;max-width:520px;color:var(--ink-2)}
 .meta{font-size:12px;color:var(--ink-3)}
 .pill{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;font-size:14px;font-weight:500;text-decoration:none;border:0;cursor:pointer}
@@ -267,8 +267,8 @@ html[data-theme=dark] .slot::before{content:"";position:absolute;z-index:-1;inse
 
 <style>
 /* selected work: billboards along a road. it only moves sideways (keys, swipe, drag, arrows), up and down is always the page */
-.trip{padding-top:112px;scroll-margin-top:-98px;text-align:center;--bw:min(620px,calc(100vw - 64px),max(270px,calc((100svh - 550px)*1.6)));--leg:clamp(62px,calc(var(--bw)*.14),86px);--m:calc(var(--bw)*.27 + 116px);--gap:clamp(44px,8vw,116px)}
-.trip .sub{padding:0 24px}
+.trip{padding-top:var(--sp);scroll-margin-top:calc(14px - var(--sp));text-align:center;--bw:min(620px,calc(100vw - 64px),max(270px,calc((100svh - 535px)*1.6)));--leg:clamp(62px,calc(var(--bw)*.14),86px);--m:calc(var(--bw)*.27 + 116px);--gap:clamp(44px,8vw,116px)}
+.trip .sub{padding:0 24px;max-width:560px;text-wrap:balance}
 .trip kbd{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 6px;margin:0 1px;border-radius:7px;background:var(--surface);box-shadow:0 0 0 1px var(--line),0 2px 0 var(--line);font:600 14px/1 var(--font);color:var(--ink)}
 .trip .touch{display:none}
 @media (hover:none){.trip .touch{display:inline}.trip .keys{display:none}}
@@ -276,41 +276,53 @@ html[data-theme=dark] .slot::before{content:"";position:absolute;z-index:-1;inse
 .road{display:flex;gap:var(--gap);margin:0;padding:22px calc(50% - var(--bw)/2) 0;list-style:none;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab;outline:none}
 .road::-webkit-scrollbar{display:none}
 .road.drag{cursor:grabbing}.road.drag a{pointer-events:none}
-.board{position:relative;flex:none;width:var(--bw);padding-bottom:var(--leg);scroll-snap-align:center;transform:scale(.86);transform-origin:50% 100%;opacity:.55;transition:transform .5s var(--ease),opacity .4s}
-.board.on{transform:none;opacity:1}
+.board{position:relative;flex:none;width:var(--bw);padding-bottom:var(--leg);scroll-snap-align:center;transform:scale(.86);transform-origin:50% 100%;transition:transform .5s var(--ease)}
+.board>a,.board>i{filter:brightness(.97) saturate(.55) opacity(.62);transition:filter .45s}
+html[data-theme=dark] .board>a,html[data-theme=dark] .board>i{filter:brightness(.46) saturate(.8)}
+.board.on{transform:none}.trip .board.on>a,.trip .board.on>i{filter:none}
 .board a{display:block;border-radius:9px;background:#c79a68;padding:12px;box-shadow:inset 0 0 0 3px #8a6540,0 26px 40px -20px rgba(0,0,0,.6);user-select:none;-webkit-user-drag:none}
 .board a:focus-visible{outline:3px solid #ffd75e;outline-offset:4px}
 .board img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:50% 0;border-radius:2px;background:#2a3358;-webkit-user-drag:none}
-.board i{position:absolute;bottom:0;left:21%;width:14px;height:var(--leg);background:linear-gradient(90deg,#94714d 64%,#79583a 0)}
-.board i+i{left:auto;right:21%}
+.board>i{position:absolute;bottom:0;left:21%;width:14px;height:var(--leg);background:linear-gradient(90deg,#94714d 64%,#79583a 0)}
+.board>i+i{left:auto;right:21%}
 .scene::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--hi,var(--ink));opacity:.24}
-.strider{position:absolute;z-index:2;left:calc(50% + var(--bw)*.39);bottom:-2px;height:var(--m);width:calc(var(--m)*.4846);margin-left:calc(var(--m)*-.2423);pointer-events:none;user-select:none}
+.strider{position:absolute;z-index:2;left:min(calc(50% + var(--bw)*.47),calc(100% - var(--m)*.2423 - 4px));bottom:-2px;height:var(--m);width:calc(var(--m)*.4846);margin-left:calc(var(--m)*-.2423);pointer-events:none;user-select:none}
 .strider img{position:absolute;inset:0;height:100%;width:auto}
 .strider img+img,.strider.b img{opacity:0}.strider.b img+img{opacity:1}
 html[data-theme=dark] .strider{filter:drop-shadow(0 0 16px rgba(178,190,255,.22))}
-.panel3{position:relative;max-width:900px;margin:22px auto 0;padding:0 32px;display:grid}
-.info{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.panel3{position:relative;max-width:996px;margin:18px auto 0;padding:0 32px;display:grid}
+.info{grid-area:1/1;display:flex;flex-direction:column;align-items:center;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
 .info.on{opacity:1;visibility:visible}
 .info h3{margin:0;height:44px;display:grid;place-items:center;font:600 24px/1.2 var(--display);letter-spacing:-.025em}
-.info dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin:14px 0 0;text-align:left}
+.info dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:12px 0 18px;width:100%}
 .info dt{font-size:14px;font-weight:600;color:var(--ink-3)}
 html[data-theme=dark] .info dt{color:#ffd75e}
-.info dd{margin:3px 0 0;font-size:16px;line-height:1.42;text-wrap:pretty}
-.go2{display:inline-flex;align-items:center;height:44px;margin-top:14px;padding:0 20px;border-radius:999px;background:#ffd75e;color:#16182a;font-size:15px;font-weight:600;text-decoration:none}
+.info dd{margin:3px 0 0;font-size:16px;line-height:1.42;text-wrap:balance}
+.go2{display:inline-flex;align-items:center;height:44px;margin-top:auto;padding:0 20px;border-radius:999px;background:#ffd75e;color:#16182a;font-size:15px;font-weight:600;text-decoration:none}
 .go2:hover{background:#ffe27f}
 .step{position:absolute;z-index:3;top:0;width:44px;height:44px;border:0;border-radius:50%;background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--line);cursor:pointer;display:grid;place-items:center;transition:opacity .2s,background .2s}
 .step:hover{background:#ffd75e;color:#16182a}.step:disabled{opacity:.35;cursor:default;background:var(--surface);color:var(--ink)}
+.walked{position:absolute;z-index:1;left:0;right:0;bottom:0;height:2px;background:#ffd75e;transform:scaleX(0);transform-origin:0 50%}
+html[data-theme=light] .walked{background:#c98a1b}
+/* a small sign before the first board and after the last one, so the road never looks empty */
+.post{position:absolute;bottom:0;width:10px;height:112px;background:linear-gradient(90deg,#94714d 64%,#79583a 0);color:#2a1a09;text-decoration:none;display:none}
+.post b{position:absolute;left:50%;top:-14px;transform:translateX(-50%);display:grid;place-items:center;height:46px;padding:0 34px 4px 20px;white-space:nowrap;font:600 17px/1 var(--font);background:linear-gradient(#c79a68 0 40px,#a67a4b 40px);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%)}
+.post.start{right:calc(100% + 168px)}.post.end{left:calc(100% + 168px)}
+.post.end:hover b{background:linear-gradient(#ffd75e 0 40px,#d9a92f 40px)}
+@media (min-width:1080px){.post{display:block}}
 .step.l{left:calc(50% - 172px)}.step.r{left:calc(50% + 128px)}
-@media (max-width:720px){.panel3{padding:0 24px}.info dl{grid-template-columns:minmax(0,1fr);gap:10px;text-align:center}.info h3{font-size:22px}.step.l{left:20px}.step.r{left:auto;right:20px}}
+@media (max-width:600px){.trip .does{display:none}}
+@media (max-width:720px){.panel3{padding:0 24px}.info dl{grid-template-columns:minmax(0,1fr);gap:12px;margin:8px 0 16px}.info h3{font-size:22px}.step.l{left:20px}.step.r{left:auto;right:20px}}
 </style>
 <section id="work" class="trip fade">
 <h2>selected <i>work</i>.</h2>
-<p class="sub">i design and build small apps that feel like real objects.<br><span class="keys">press <kbd>←</kbd> <kbd>→</kbd> and i'll walk you through them.</span><span class="touch">swipe, and i'll walk you through them.</span></p>
+<p class="sub"><span class="does">i design and build small apps that feel like real objects.<br></span><span class="keys">press <kbd>←</kbd> <kbd>→</kbd> and i'll walk you through them.</span><span class="touch">swipe, and i'll walk you through them.</span></p>
 <div class="scene">
-<ul class="road" id="road" aria-label="projects"><li class="board"><a href="kiko.html" draggable="false" aria-label="kiko: read the story →"><img src="img/work/kiko.webp" alt="kiko peeking over a laptop" width="960" height="600" draggable="false"></a><i></i><i></i></li><li class="board"><a href="https://lazy-throw.vercel.app/" draggable="false" aria-label="lazy throw: play it ↗"><img src="img/work/lazythrow.webp" alt="a boy in a gaming chair throwing rubbish into a bin" width="960" height="600" draggable="false"></a><i></i><i></i></li><li class="board"><a href="https://retrocymera.vercel.app/index.html" draggable="false" aria-label="retro camera: try it ↗"><img src="img/work/retro.webp" alt="a brown instant camera on a wooden desk" width="960" height="600" draggable="false" loading=lazy></a><i></i><i></i></li><li class="board"><a href="tutormark.html" draggable="false" aria-label="tutormark: read the story →"><img src="img/work/tutormark.webp" alt="a signed badge that says nobody has changed it" width="960" height="600" draggable="false" loading=lazy></a><i></i><i></i></li><li class="board"><a href="/memory-line" draggable="false" aria-label="the memory line: open it ↗"><img src="img/work/memoryline.webp" alt="a cork board full of pixel posters and polaroids" width="960" height="600" draggable="false" loading=lazy></a><i></i><i></i></li><li class="board"><a href="https://real-estate-nepal.vercel.app/" draggable="false" aria-label="real estate nepal: see it live ↗"><img src="img/work/realestate.webp" alt="a property site with a modern house" width="960" height="600" draggable="false" loading=lazy></a><i></i><i></i></li><li class="board"><a href="https://e-tea-nepal.vercel.app/" draggable="false" aria-label="e-tea nepal: see it live ↗"><img src="img/work/etea.webp" alt="a tea shop home page with a cup of green tea" width="960" height="600" draggable="false" loading=lazy></a><i></i><i></i></li><li class="board"><a href="https://piss-and-miss-azure.vercel.app/" draggable="false" aria-label="piss and miss: play it ↗"><img src="img/work/pissandmiss.webp" alt="a cartoon boy aiming over a shelf of bottles into a toilet" width="960" height="600" draggable="false" loading=lazy></a><i></i><i></i></li></ul>
+<ul class="road" id="road" aria-label="projects"><li class="board"><span class="post start" aria-hidden="true"><b>start</b></span><a href="kiko.html" draggable="false" aria-label="kiko: read the story →"><img src="img/work/kiko.webp" alt="kiko peeking over a laptop" width="960" height="600" draggable="false"></a><i></i><i></i></li><li class="board"><a href="https://lazy-throw.vercel.app/" draggable="false" aria-label="lazy throw: play it ↗"><img src="img/work/lazythrow.webp" alt="a boy in a gaming chair throwing rubbish into a bin" width="960" height="600" draggable="false"></a><i></i><i></i></li><li class="board"><a href="https://retrocymera.vercel.app/index.html" draggable="false" aria-label="retro camera: try it ↗"><img src="img/work/retro.webp" alt="a brown instant camera on a wooden desk" width="960" height="600" draggable="false" loading=lazy></a><i></i><i></i></li><li class="board"><a href="tutormark.html" draggable="false" aria-label="tutormark: read the story →"><img src="img/work/tutormark.webp" alt="a signed badge that says nobody has changed it" width="960" height="600" draggable="false" loading=lazy></a><i></i><i></i></li><li class="board"><a href="/memory-line" draggable="false" aria-label="the memory line: open it ↗"><img src="img/work/memoryline.webp" alt="a cork board full of pixel posters and polaroids" width="960" height="600" draggable="false" loading=lazy></a><i></i><i></i></li><li class="board"><a href="https://real-estate-nepal.vercel.app/" draggable="false" aria-label="real estate nepal: see it live ↗"><img src="img/work/realestate.webp" alt="a property site with a modern house" width="960" height="600" draggable="false" loading=lazy></a><i></i><i></i></li><li class="board"><a href="https://e-tea-nepal.vercel.app/" draggable="false" aria-label="e-tea nepal: see it live ↗"><img src="img/work/etea.webp" alt="a tea shop home page with a cup of green tea" width="960" height="600" draggable="false" loading=lazy></a><i></i><i></i></li><li class="board"><a href="https://piss-and-miss-azure.vercel.app/" draggable="false" aria-label="piss and miss: play it ↗"><img src="img/work/pissandmiss.webp" alt="a cartoon boy aiming over a shelf of bottles into a toilet" width="960" height="600" draggable="false" loading=lazy></a><i></i><i></i><a class="post end" href="#contact" draggable="false"><b>say hi</b></a></li></ul>
+<div class="walked" id="walked" aria-hidden="true"></div>
 <div class="strider" id="strider" aria-hidden="true"><img src="img/pose/walk1.webp" width="252" height="520" alt="" draggable="false"><img src="img/pose/walk2.webp" width="252" height="520" alt="" draggable="false"></div>
 </div>
-<div class="panel3"><button class="step l" id="stepL" aria-label="walk to the last project"><svg width="18" height="16" viewBox="0 0 18 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8H3M8 2 2 8l6 6"/></svg></button><button class="step r" id="stepR" aria-label="walk to the next project"><svg width="18" height="16" viewBox="0 0 18 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h13M10 2l6 6-6 6"/></svg></button><div class="info on"><h3>kiko</h3><dl><div><dt>what it is</dt><dd>a red panda who lives on your mac, and tells you when claude code is done.</dd></div><div><dt>what was hard</dt><dd>she danced to every message sound. now she waits for a real song.</dd></div><div><dt>made with</dt><dd>swift, swiftui, and claude as my pair programmer</dd></div></dl><a class="go2" href="kiko.html">read the story →</a></div><div class="info"><h3>lazy throw</h3><dl><div><dt>what it is</dt><dd>throw rubbish into a bin without ever leaving your gaming chair.</dd></div><div><dt>how big</dt><dd>16 levels, from the ground floor to outer space.</dd></div><div><dt>made with</dt><dd>javascript and canvas</dd></div></dl><a class="go2" href="https://lazy-throw.vercel.app/">play it ↗</a></div><div class="info"><h3>retro camera</h3><dl><div><dt>what it is</dt><dd>a vintage camera in your browser. press the button and wait for the print.</dd></div><div><dt>why i made it</dt><dd>every photo app felt the same. i wanted one that feels like holding a camera.</dd></div><div><dt>made with</dt><dd>javascript and the camera api</dd></div></dl><a class="go2" href="https://retrocymera.vercel.app/index.html">try it ↗</a></div><div class="info"><h3>tutormark</h3><dl><div><dt>what it is</dt><dd>students teach each other, and earn badges that anyone can check.</dd></div><div><dt>what is hard</dt><dd>a badge can prove who taught. it can't prove the lesson was good.</dd></div><div><dt>made with</dt><dd>python, open badges 3.0 and draw.io</dd></div></dl><a class="go2" href="tutormark.html">read the story →</a></div><div class="info"><h3>the memory line</h3><dl><div><dt>what it is</dt><dd>21 of my own memories in pixels, pinned to a cork board.</dd></div><div><dt>how it works</dt><dd>take one down and read the story behind it.</dd></div><div><dt>made with</dt><dd>javascript, css and pixel art</dd></div></dl><a class="go2" href="/memory-line">open it ↗</a></div><div class="info"><h3>real estate nepal</h3><dl><div><dt>what it is</dt><dd>find, buy or rent a home anywhere in nepal.</dd></div><div><dt>what's inside</dt><dd>search on a map, and live chat between buyers and sellers.</dd></div><div><dt>made with</dt><dd>react, node.js, prisma and socket.io</dd></div></dl><a class="go2" href="https://real-estate-nepal.vercel.app/">see it live ↗</a></div><div class="info"><h3>e-tea nepal</h3><dl><div><dt>what it is</dt><dd>an online tea shop with many sellers.</dd></div><div><dt>what's inside</dt><dd>buyer, seller and admin accounts, and card payments.</dd></div><div><dt>made with</dt><dd>react, express, mongodb and stripe</dd></div></dl><a class="go2" href="https://e-tea-nepal.vercel.app/">see it live ↗</a></div><div class="info"><h3>piss and miss</h3><dl><div><dt>what it is</dt><dd>a very silly, very hard toilet aiming game.</dd></div><div><dt>how hard</dt><dd>12 bathrooms, one on a moving train, and no aiming guide.</dd></div><div><dt>made with</dt><dd>javascript and canvas</dd></div></dl><a class="go2" href="https://piss-and-miss-azure.vercel.app/">play it ↗</a></div></div>
+<div class="panel3"><button class="step l" id="stepL" aria-label="walk to the last project"><svg width="18" height="16" viewBox="0 0 18 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8H3M8 2 2 8l6 6"/></svg></button><button class="step r" id="stepR" aria-label="walk to the next project"><svg width="18" height="16" viewBox="0 0 18 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h13M10 2l6 6-6 6"/></svg></button><div class="info on"><h3>kiko</h3><dl><div><dt>what it is</dt><dd>a red panda on your mac who tells you when claude code is done.</dd></div><div><dt>what was hard</dt><dd>she danced to every message sound. now only real songs work.</dd></div><div><dt>made with</dt><dd>swift, swiftui, and claude as my pair programmer</dd></div></dl><a class="go2" href="kiko.html">read the story →</a></div><div class="info"><h3>lazy throw</h3><dl><div><dt>what it is</dt><dd>throw rubbish into a bin without ever leaving your chair.</dd></div><div><dt>how big</dt><dd>16 levels, from the ground floor to outer space.</dd></div><div><dt>made with</dt><dd>javascript and canvas</dd></div></dl><a class="go2" href="https://lazy-throw.vercel.app/">play it ↗</a></div><div class="info"><h3>retro camera</h3><dl><div><dt>what it is</dt><dd>a vintage camera in your browser. press it and wait for the print.</dd></div><div><dt>why i made it</dt><dd>every photo app felt the same. this one feels like a real camera.</dd></div><div><dt>made with</dt><dd>javascript and the camera api</dd></div></dl><a class="go2" href="https://retrocymera.vercel.app/index.html">try it ↗</a></div><div class="info"><h3>tutormark</h3><dl><div><dt>what it is</dt><dd>students teach each other, and earn badges that anyone can check.</dd></div><div><dt>what is hard</dt><dd>a badge can prove who taught, but not that the lesson was good.</dd></div><div><dt>made with</dt><dd>python, open badges 3.0 and draw.io</dd></div></dl><a class="go2" href="tutormark.html">read the story →</a></div><div class="info"><h3>the memory line</h3><dl><div><dt>what it is</dt><dd>21 of my own memories in pixels, pinned to a cork board.</dd></div><div><dt>how it works</dt><dd>take one down and read the story behind it.</dd></div><div><dt>made with</dt><dd>javascript, css and pixel art</dd></div></dl><a class="go2" href="/memory-line">open it ↗</a></div><div class="info"><h3>real estate nepal</h3><dl><div><dt>what it is</dt><dd>find, buy or rent a home anywhere in nepal.</dd></div><div><dt>what's inside</dt><dd>search on a map, and live chat between buyers and sellers.</dd></div><div><dt>made with</dt><dd>react, node.js, prisma and socket.io</dd></div></dl><a class="go2" href="https://real-estate-nepal.vercel.app/">see it live ↗</a></div><div class="info"><h3>e-tea nepal</h3><dl><div><dt>what it is</dt><dd>an online tea shop with many sellers.</dd></div><div><dt>what's inside</dt><dd>buyer, seller and admin accounts, and card payments.</dd></div><div><dt>made with</dt><dd>react, express, mongodb and stripe</dd></div></dl><a class="go2" href="https://e-tea-nepal.vercel.app/">see it live ↗</a></div><div class="info"><h3>piss and miss</h3><dl><div><dt>what it is</dt><dd>a very silly, very hard toilet aiming game.</dd></div><div><dt>how hard</dt><dd>12 bathrooms, one on a moving train, and no aiming guide.</dd></div><div><dt>made with</dt><dd>javascript and canvas</dd></div></dl><a class="go2" href="https://piss-and-miss-azure.vercel.app/">play it ↗</a></div></div>
 </section>
 
 <style>
@@ -361,12 +373,12 @@ html[data-theme=dark] .info dt{color:#ffd75e}
 </section>
 
 <style>
-.ending{padding:112px 32px 0;text-align:center}
+.ending{padding:var(--sp) 32px 0;text-align:center}
 .ending h2{font-size:40px;line-height:1.1;letter-spacing:-.03em}
 .ending .row2{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:24px}
 </style>
 <p class="secret fade"><span>you made it this far.</span><span>there's one more thing i care about.</span><a href="10.html">a little something for the number 10 ↗</a></p>
-<style>.secret{margin:72px auto 0;max-width:420px;padding:0 24px;text-align:center;font-size:13px;color:rgba(0,0,0,.62);display:flex;flex-direction:column;gap:2px}.secret a{margin-top:6px;color:rgba(0,0,0,.72);text-decoration-color:rgba(0,0,0,.2);text-underline-offset:3px}.secret a:hover{color:#000;text-decoration-color:#ffe066}</style>
+<style>.secret{margin:calc(var(--sp)*.7) auto 0;max-width:420px;padding:0 24px;text-align:center;font-size:13px;color:rgba(0,0,0,.62);display:flex;flex-direction:column;gap:2px}.secret a{margin-top:6px;color:rgba(0,0,0,.72);text-decoration-color:rgba(0,0,0,.2);text-underline-offset:3px}.secret a:hover{color:#000;text-decoration-color:#ffe066}</style>
 <section id="contact" class="ending fade">
 <h2>let's build<br>something <i>together</i>.</h2>
 <p class="sub">got an idea, a role or a question? my inbox is open.</p>
@@ -376,13 +388,14 @@ html[data-theme=dark] .info dt{color:#ffd75e}
 </main>
 
 <style>
-.foot{padding:64px 24px 0;text-align:center;font-size:12px;color:var(--ink-3);overflow:hidden}
+.foot{padding:56px 24px 0;text-align:center;font-size:12px;color:var(--ink-3);overflow:hidden}
+.foot .ld{font-style:normal}@media (max-width:600px){.foot .ld{display:none}.foot nav span{flex-basis:100%}.ending{padding-left:20px;padding-right:20px}.ending .row2 .pill{padding:0 14px}}
 .foot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px}
 .foot nav a{text-underline-offset:3px;text-decoration-color:rgba(0,0,0,.2)}
 .mark-big{font:700 clamp(80px,19vw,240px)/.8 var(--display);letter-spacing:-.06em;color:rgba(60,34,14,.11);margin-top:40px;user-select:none;white-space:nowrap}
 </style>
 <footer class="foot">
-<nav aria-label="elsewhere"><a href="https://github.com/Shreey001">github</a>·<a href="https://www.linkedin.com/in/shreejan-bhattarai/">linkedin</a>·<a href="https://www.instagram.com/i_am_shreey001">instagram</a>·<a href="https://retrocymera.vercel.app/index.html">retro camera</a>·<a href="https://kiko-khaki.vercel.app/">kiko</a>·<span>© 2026 shreejan bhattarai</span></nav>
+<nav aria-label="elsewhere"><a href="https://github.com/Shreey001">github</a>·<a href="https://www.linkedin.com/in/shreejan-bhattarai/">linkedin</a>·<a href="https://www.instagram.com/i_am_shreey001">instagram</a>·<a href="https://retrocymera.vercel.app/index.html">retro camera</a>·<a href="https://kiko-khaki.vercel.app/">kiko</a><i class="ld">·</i><span>© 2026 shreejan bhattarai</span></nav>
 <div class="mark-big" aria-hidden="true">shreeyjan</div>
 </footer>
 
@@ -510,13 +523,13 @@ render();
 
 /* selected work: he walks when you press the arrow keys, swipe, drag or tap an arrow. hold a key and he keeps going */
 (() => {
-  const road = $('road'), him = $('strider'), boards = [...road.children], infos = [...document.querySelectorAll('#work .info')], L = $('stepL'), R = $('stepR'), scene = road.parentNode, N = boards.length;
+  const road = $('road'), him = $('strider'), boards = [...road.children], infos = [...document.querySelectorAll('#work .info')], L = $('stepL'), R = $('stepR'), scene = road.parentNode, line = $('walked'), N = boards.length;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches; let pos = 0, last = 0, dist = 0, now = -1, key = 0, goal = -1, v = 0, raf = 0, prev = 0, drag = null, still = 0;
   const X = n => boards[n].offsetLeft + boards[n].offsetWidth / 2 - road.clientWidth / 2, near = p => boards.reduce((b, _, n) => Math.abs(X(n) - p) < Math.abs(X(b) - p) ? n : b, 0);
   const ahead = (p, d) => { if (d > 0) { for (let n = 0; n < N; n++) if (X(n) > p + 3) return n; } else for (let n = N - 1; n >= 0; n--) if (X(n) < p - 3) return n; return -1; };
-  function pick(n) { if (n === now) return; now = n; boards.forEach((b, k) => { b.classList.toggle('on', k === n); b.firstElementChild.tabIndex = k === n ? 0 : -1; }); infos.forEach((q, k) => q.classList.toggle('on', k === n)); L.disabled = n === 0; R.disabled = n === N - 1; [n - 1, n + 1].forEach(k => { if (boards[k]) boards[k].querySelector('img').loading = 'eager'; }); }
+  function pick(n) { if (n === now) return; now = n; boards.forEach((b, k) => { b.classList.toggle('on', k === n); b.querySelector('a:not(.post)').tabIndex = k === n ? 0 : -1; }); infos.forEach((q, k) => q.classList.toggle('on', k === n)); L.disabled = n === 0; R.disabled = n === N - 1; [n - 1, n + 1].forEach(k => { if (boards[k]) boards[k].querySelector('img').loading = 'eager'; }); }
   /* every kind of sideways move ends up here, so his legs always match the road */
-  function moved() { const p = road.scrollLeft, d = p - last; if (Math.abs(d) < .4) return; last = p; dist += Math.abs(d); const s = him.offsetHeight * .2, b = Math.floor(dist / s) % 2 === 1; him.classList.toggle('b', b); him.style.transform = `translateY(${b ? -2 : 0}px) scaleX(${d > 0 ? 1 : -1})`; pick(near(p)); }
+  function moved() { const p = road.scrollLeft, d = p - last; if (Math.abs(d) < .4) return; last = p; dist += Math.abs(d); const s = him.offsetHeight * .2, b = Math.floor(dist / s) % 2 === 1; him.classList.toggle('b', b); him.style.transform = `translateY(${b ? -2 : 0}px) scaleX(${d > 0 ? 1 : -1})`; line.style.transform = `scaleX(${Math.min(1, p / X(N - 1)).toFixed(4)})`; pick(near(p)); }
   function stop() { cancelAnimationFrame(raf); raf = 0; goal = -1; v = 0; road.style.scrollSnapType = ''; }
   function walk(n) { if (n < 0 || n >= N) return; if (calm) { road.style.scrollSnapType = 'none'; road.scrollLeft = X(n); road.style.scrollSnapType = ''; pick(n); return; } goal = n; if (!raf) { pos = road.scrollLeft; v = 0; road.style.scrollSnapType = 'none'; prev = performance.now(); raf = requestAnimationFrame(tick); } }
   function tick(t) {
@@ -542,7 +555,7 @@ render();
   road.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button) return; stop(); drag = { x: e.clientX, from: road.scrollLeft, d: 0 }; });
   addEventListener('pointermove', e => { if (!drag) return; drag.d = drag.x - e.clientX; if (Math.abs(drag.d) > 5) { if (!road.classList.contains('drag')) { road.classList.add('drag'); road.style.scrollSnapType = 'none'; } road.scrollLeft = drag.from + drag.d; } });
   addEventListener('pointerup', () => { if (!drag) return; const d = drag.d; drag = null; if (!road.classList.contains('drag')) return; still = performance.now(); road.classList.remove('drag'); const p = road.scrollLeft, n = near(p), o = Math.sign(d), h = ahead(p, o); walk(Math.abs(d) > 70 && Math.sign(X(n) - p) !== o && h >= 0 ? h : n); });
-  boards.forEach((b, n) => b.firstElementChild.addEventListener('click', e => { if (performance.now() - still < 250) { e.preventDefault(); return; } if (n !== near(road.scrollLeft)) { e.preventDefault(); walk(n); } }));
+  boards.forEach((b, n) => b.querySelector('a:not(.post)').addEventListener('click', e => { if (performance.now() - still < 250) { e.preventDefault(); return; } if (n !== near(road.scrollLeft)) { e.preventDefault(); walk(n); } }));
   addEventListener('resize', () => { if (now >= 0) { stop(); road.style.scrollSnapType = 'none'; road.scrollLeft = X(now); last = road.scrollLeft; road.style.scrollSnapType = ''; } }); pick(0);
 })();
 
