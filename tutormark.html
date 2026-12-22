@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TutorMark: badges for helping each other learn</title>
+<meta name="description" content="My MSc research project: students teach each other and earn signed badges that anyone can check. Try the check yourself.">
+<link rel="canonical" href="https://www.shreejanbhattarai.com.np/tutormark">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.shreejanbhattarai.com.np/tutormark">
+<meta property="og:title" content="TutorMark: badges for helping each other learn">
+<meta property="og:description" content="My MSc research project: students teach each other and earn signed badges that anyone can check. Try the check yourself.">
+<meta property="og:image" content="https://www.shreejanbhattarai.com.np/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f1631">
+<script>
+/* dark is the default. if someone picked light last time, keep it, and set it before anything is drawn */
+try { if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffe066'/%3E%3Ctext x='32' y='44' font-family='-apple-system,Helvetica,Arial' font-weight='800' font-size='30' text-anchor='middle' fill='%23000'%3E10%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..800;1,14..32,400..700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ebdfc6;--surface:#fff;--fill:#efeeec;--ink:#000;--ink-2:rgba(0,0,0,.70);--ink-3:rgba(0,0,0,.70);--line:rgba(0,0,0,.08);--mark:#ffe066;--sky:#75aadb;
+--font:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Helvetica Neue",Arial,sans-serif;--display:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,"Helvetica Neue",Arial,sans-serif;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:16px/1.55 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:2px solid #0a64d9;outline-offset:2px;border-radius:6px}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance}
+.fade{opacity:0;transform:translateY(14px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.fade.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.fade{opacity:1;transform:none}}
+</style>
+<style>
+/* the same soft hills by day and by night. dark is the default, the sun/moon button switches */
+.sky{position:fixed;left:0;right:0;top:0;height:100vh;height:100lvh;z-index:-2;pointer-events:none;background:url(img/hills/night.webp) 50% 100%/cover}
+html[data-theme=light] .sky{background-image:url(img/hills/day.webp)}
+.moon{position:fixed;z-index:-1;pointer-events:none;left:clamp(28px,11vw,220px);top:19vh;width:clamp(84px,8.4vw,132px);aspect-ratio:1;background:url(img/hills/moon.webp) 50% 50%/contain}
+.moon::before{content:"";position:absolute;inset:-150%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,236,184,.26),rgba(214,205,240,.10) 45%,transparent)}
+html[data-theme=light] .moon{display:none}
+@media (max-width:1060px){.moon{position:absolute}}
+@media (max-width:860px){.sky{background-image:url(img/hills/night-m.webp)}html[data-theme=light] .sky{background-image:url(img/hills/day-m.webp)}.moon{position:absolute;left:0;right:0;top:0;width:auto;height:240px;aspect-ratio:auto;background:url(img/hills/moon.webp) right 20px top 72px/50px 50px no-repeat,radial-gradient(circle 118px at calc(100% - 45px) 97px,rgba(255,236,184,.26),rgba(214,205,240,.10) 45%,transparent)}.moon::before{display:none}}
+.theme{flex:none;display:grid;place-items:center;border:0;padding:0;cursor:pointer;color:var(--ink);background:transparent}
+.theme svg{width:17px;height:17px;transition:transform .5s var(--ease)}
+.theme:hover svg{transform:rotate(-24deg) scale(1.08)}
+.theme .s{display:block}.theme .m{display:none}
+html[data-theme=light] .theme .s{display:none}html[data-theme=light] .theme .m{display:block}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.55s}
+@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none!important}}
+.moon{position:absolute}
+.theme.solo{position:fixed;top:14px;right:16px;z-index:20;width:36px;height:36px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px -12px rgba(0,0,0,.18)}
+html[data-theme=dark]{color-scheme:dark;--bg:#0f1631;--surface:#1b2342;--fill:rgba(255,255,255,.11);--ink:#f7f2e6;--ink-2:rgba(247,242,230,.86);--ink-3:rgba(247,242,230,.84);--line:rgba(255,255,255,.11);--sel:#2b63d6}
+html[data-theme=dark] :focus-visible{outline-color:#8fb8ff}
+html[data-theme=dark] mark{color:#000}
+html[data-theme=dark] .back{background:var(--surface);box-shadow:0 0 0 1px var(--line),0 10px 28px -12px rgba(0,0,0,.6)}
+html[data-theme=dark] .back span{color:#000}
+html[data-theme=dark] .theme.solo{background:var(--surface);box-shadow:0 0 0 1px var(--line),0 10px 28px -12px rgba(0,0,0,.6)}
+.back{background:var(--surface);box-shadow:0 0 0 1px var(--line),0 10px 28px -12px rgba(0,0,0,.6)}
+html[data-theme=dark] .back span{color:#000}
+html[data-theme=dark] .theme.solo{background:var(--surface);box-shadow:0 0 0 1px var(--line),0 10px 28px -12px rgba(0,0,0,.6)}
+html[data-theme=dark] .shirt svg{filter:drop-shadow(0 24px 34px rgba(0,0,0,.5))}
+html[data-theme=dark] .row+.row{border-color:rgba(255,255,255,.12)}
+html[data-theme=dark] .ph{box-shadow:0 0 0 1px rgba(255,255,255,.10),0 22px 46px -22px rgba(0,0,0,.8);background:#2a3358}
+html[data-theme=dark] .lb,html[data-theme=dark] .end .ten{color:#a9d2f7}
+html[data-theme=dark] .vr{background:rgba(255,255,255,.2)}
+html[data-theme=dark] .yr{color:rgba(247,242,230,.62)}
+html[data-theme=dark] .qf .q{color:var(--ink)}
+html[data-theme=dark] .qsign,html[data-theme=dark] .end .sign{filter:invert(1)}
+html[data-theme=dark] .end .ln::before,html[data-theme=dark] .end .ln::after{background:rgba(255,255,255,.25)}
+html[data-theme=dark] .end a{background:linear-gradient(#ffeb9c,#ffdb57);color:#1a1608}
+html[data-theme=dark] .end a:hover{color:#000}
+html[data-theme=dark] .end small.credit{color:var(--ink-3)}
+html[data-theme=dark] .end small.credit a{color:inherit;background:none}
+html[data-theme=dark] .end small.credit a:hover{color:#fff}
+html[data-theme=dark] .bars{opacity:.35}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div><div class="moon" aria-hidden="true"></div>
+
+<style>
+.back{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:6px 14px 6px 8px;font-size:14px;text-decoration:none;color:var(--ink-2);box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px -12px rgba(0,0,0,.18);white-space:nowrap}
+.back b{color:var(--ink);font-weight:600}
+.back span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--mark);font-size:12px}
+.back:hover{color:var(--ink)}
+html[data-theme=dark] .theme.solo,html[data-theme=light] .theme.solo{color:var(--ink)}
+main{max-width:720px;margin:0 auto;padding:128px 24px 0}
+.top{text-align:center}
+.top h1{font-size:clamp(46px,9vw,84px);line-height:1;letter-spacing:-.055em;font-weight:700}
+.top p{margin:16px auto 0;max-width:500px;font-size:19px;line-height:1.45;color:var(--ink-2);text-wrap:balance}
+.go{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px}
+.go a,.go button{display:inline-flex;align-items:center;height:42px;padding:0 18px;border-radius:999px;border:0;font:500 14.5px/1 var(--font);text-decoration:none;cursor:pointer;background:linear-gradient(#3a3a3c,#000);color:#fff}
+.go .alt{background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+html[data-theme=dark] .go a:not(.alt),html[data-theme=dark] .go button:not(.alt){background:linear-gradient(#ffeb9c,#ffdb57);color:#1a1608}
+.stage{position:relative;margin-top:52px;border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 28px 64px -26px rgba(0,0,0,.55)}
+.win{margin-top:36px;border-radius:14px;background:var(--surface);box-shadow:0 0 0 1px var(--line),0 28px 64px -28px rgba(0,0,0,.5);overflow:hidden}
+.bar{position:relative;height:40px;display:grid;place-items:center;border-bottom:1px solid var(--line);background:#f6f5f2;font-size:12.5px;font-weight:600;color:var(--ink-2)}
+html[data-theme=dark] .bar{background:#232c50}
+.bar span{position:absolute;left:14px;top:14px;display:flex;gap:7px}.bar i{width:11px;height:11px;border-radius:50%}
+.txt{padding:14px clamp(22px,6vw,56px) 44px}
+.txt h2{margin-top:40px;font-size:25px;line-height:1.2;letter-spacing:-.03em;font-weight:600}
+.txt p{margin:12px 0 0;font-size:17px;line-height:1.62;color:var(--ink-2)}
+.txt ul,.txt ol{margin:14px 0 0;padding:0 0 0 20px;font-size:17px;line-height:1.55;color:var(--ink-2)}.txt li+li{margin-top:9px}.txt li::marker{color:var(--ink-3)}
+.txt b{color:var(--ink);font-weight:600}
+.fix{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}.fix h3{font-size:18px;letter-spacing:-.02em;font-weight:600}.fix p{margin-top:5px}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:8px 22px;margin:28px 0 0;font-size:15px;line-height:1.45}.facts dt{color:var(--ink-3)}.facts dd{margin:0;color:var(--ink)}
+.next{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:44px 4px 0;padding-bottom:88px;font-size:15.5px}
+.next a{text-underline-offset:4px;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent)}.next a:hover{text-decoration-color:currentColor}
+@media (max-width:600px){main{padding:112px 16px 0}.top p{font-size:17.5px}.stage{margin-top:38px}.facts{grid-template-columns:1fr;gap:2px}.facts dd{margin-bottom:10px}}
+
+.stage{overflow:visible;background:var(--surface);padding:clamp(20px,4vw,34px)}
+.badge{display:grid;grid-template-columns:auto 1fr;gap:22px 26px;align-items:center}
+.seal{width:104px;height:104px;transition:transform .4s var(--ease),filter .3s}
+.stage.bad .seal{filter:grayscale(1) opacity(.55);transform:rotate(-9deg)}
+.f{display:grid;gap:12px}.f label{display:grid;grid-template-columns:92px 1fr;align-items:center;gap:10px;font-size:14px;color:var(--ink-3)}
+.f input{width:100%;height:42px;padding:0 12px;border:1px solid color-mix(in srgb,var(--ink) 34%,transparent);border-radius:9px;background:var(--fill);color:var(--ink);font:500 16px var(--font)}
+.res{display:flex;align-items:center;gap:12px;margin-top:22px;padding:14px 16px;border-radius:12px;font-size:16px;font-weight:500;line-height:1.4;background:#dff3e2;color:#0d4a20}
+.stage.bad .res{background:#fbe0dc;color:#7a1a10}
+.res svg{width:22px;height:22px;flex:none}.res .no{display:none}.stage.bad .res .no{display:block}.stage.bad .res .yes{display:none}
+.under{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px;font-size:13.5px;line-height:1.5;color:var(--ink-3)}.under p{margin:0;max-width:440px}
+.under button{border:0;background:none;padding:10px 0;color:var(--ink);font:600 14px var(--font);cursor:pointer;text-decoration:underline;text-underline-offset:4px;visibility:hidden}.stage.bad .under button{visibility:visible}
+@media (max-width:600px){.badge{grid-template-columns:1fr;justify-items:center}.seal{width:92px;height:92px}.f{width:100%}.f label{grid-template-columns:1fr;gap:4px}}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div><div class="moon" aria-hidden="true"></div>
+<a class="back" href="index.html"><span aria-hidden="true">←</span>back to <b>shreeyjan</b></a><button class="theme solo" id="theme" type="button" aria-label="switch to the light look"><svg class="s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.4" fill="#ffd84d" stroke="#ffd84d"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M18.6 5.4l-1.5 1.5M6.9 17.1l-1.5 1.5" stroke="#ffd84d"/></svg><svg class="m" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 14.6A8.6 8.6 0 0 1 9.4 3.6a.6.6 0 0 0-.8-.7 9.6 9.6 0 1 0 12.5 12.5.6.6 0 0 0-.7-.8z" fill="#2f3a6b"/></svg></button>
+
+<main>
+<div class="top"><h1>tutormark</h1><p>students teach each other, and earn badges that anyone can check.</p></div>
+<section class="stage" id="demo" aria-label="try it: change the badge and see if it still passes">
+<div class="badge"><svg class="seal" viewBox="0 0 104 104" aria-hidden="true"><path d="M52 3l11.6 9.2 14.7-2 5.6 13.7 13.8 5.4-1.8 14.7L105 56l-9.1 11.7 1.8 14.7-13.8 5.4-5.6 13.7-14.7-2L52 108l-11.6-8.5-14.7 2-5.6-13.7-13.8-5.4 1.8-14.7L-1 56l9.1-12-1.8-14.7 13.8-5.4 5.6-13.7 14.7 2z" transform="translate(3.3 1.4) scale(.93)" fill="#ffd84d"/><circle cx="52" cy="52" r="32" fill="#2b3a72"/><path d="M34 48l18-8 18 8-18 8z" fill="#fff"/><path d="M41 53v8c0 3 5 6 11 6s11-3 11-6v-8l-11 5z" fill="#fff" opacity=".85"/><path d="M69 49v11" stroke="#ffd84d" stroke-width="2.4" stroke-linecap="round"/></svg>
+<div class="f"><label>tutor<input id="b1" value="asha" maxlength="32" autocomplete="off" spellcheck="false"></label><label>subject<input id="b2" value="python basics" maxlength="32" autocomplete="off" spellcheck="false"></label><label>sessions<input id="b3" value="3" maxlength="4" inputmode="numeric" autocomplete="off"></label></div></div>
+<div class="res" role="status"><svg class="yes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg><svg class="no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span id="msg">checking the badge…</span></div>
+<div class="under"><p>try giving asha 30 sessions. this is a small demo i made for this page. it signs the badge and checks it for real, inside your browser.</p><button id="undo" type="button">put it back</button></div>
+</section>
+<article class="win"><div class="bar"><span aria-hidden="true"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></span>tutormark.txt</div><div class="txt">
+<dl class="facts"><dt>what it is</dt><dd>my msc research project at ravensbourne university london</dd><dt>built with</dt><dd>python and open badges 3.0</dd><dt>status</dt><dd>writing it up, finishing in january 2027</dd></dl>
+<h2>the idea</h2>
+<p>students help each other all the time, but afterwards there is nothing to show for it. tutormark asks a simple question: what if teaching a classmate earned you a badge that anyone could check?</p>
+<h2>how it works</h2>
+<ol><li>one student teaches another.</li><li>the learner takes a short quiz about the session.</li><li>the tutor earns a credit, and can spend it on a session of their own.</li><li>at a milestone, the tutor earns a signed badge.</li></ol>
+<p>the signature is the important part. if someone changes even one letter on the badge, the check fails. that is what you can try at the top of this page.</p>
+<h2>choices i made</h2>
+<div class="fix"><h3>no stars, no rankings, no bonus points</h3><p>they were in my first plan. i took them out, because i want people to help each other, not chase a score.</p></div>
+<div class="fix"><h3>an open standard</h3><p>the badges follow open badges 3.0, so they aren't stuck inside one website.</p></div>
+<div class="fix"><h3>no real people's data</h3><p>all the students in the project are invented, so nobody's information is at risk.</p></div>
+<div class="fix"><h3>small on purpose</h3><p>the proof of concept has four jobs: give a badge, check a badge, refuse a changed one, and count credits.</p></div>
+<h2>what is still hard</h2>
+<p>a signature proves that a badge wasn't changed. it can't prove that the lesson was any good. that is why the quiz, and the evidence behind each badge, matter so much.</p>
+<p>i'll add what i found out here once the project is finished.</p>
+</div></article>
+<nav class="next" aria-label="more"><a href="kiko.html">next story: kiko →</a><a href="index.html#work">all my work</a></nav>
+</main>
+<script>
+/* signs the badge with a fresh key, then checks it again after every change */
+{
+const box = document.getElementById('demo'), msg = document.getElementById('msg'), f = ['b1', 'b2', 'b3'].map(i => document.getElementById(i)), first = f.map(i => i.value), alg = { name: 'ECDSA', hash: 'SHA-256' };
+const bytes = () => new TextEncoder().encode(JSON.stringify({ tutor: f[0].value, subject: f[1].value, sessions: f[2].value, by: 'tutormark demo' }));
+(async () => {
+  try {
+    const key = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign', 'verify']), sig = await crypto.subtle.sign(alg, key.privateKey, bytes()); let n = 0;
+    const check = async () => { const me = ++n, ok = await crypto.subtle.verify(alg, key.publicKey, sig, bytes()); if (me !== n) return; box.classList.toggle('bad', !ok); msg.textContent = ok ? 'this badge is real. nobody has changed it.' : 'this badge was changed. the signature no longer matches.'; };
+    f.forEach(i => i.addEventListener('input', check)); document.getElementById('undo').addEventListener('click', () => { f.forEach((i, k) => { i.value = first[k]; }); check(); f[2].focus(); }); check();
+  } catch (e) { msg.textContent = 'your browser can\'t run this check here, sorry.'; }
+})();
+}
+</script>
+<script>
+/* sun and moon button: remembers the choice, fades between day and night */
+{
+const root = document.documentElement, btn = document.getElementById('theme'), bar = document.querySelector('meta[name=theme-color]');
+const label = () => { const light = root.dataset.theme === 'light'; btn.setAttribute('aria-label', light ? 'switch to the dark look' : 'switch to the light look'); if (bar) bar.content = light ? '#ece6d9' : '#0f1631'; };
+const pic = t => { const im = new Image(); im.src = 'img/hills/' + (t === 'light' ? 'day' : 'night') + (matchMedia('(max-width:860px)').matches ? '-m' : '') + '.webp'; return Promise.race([im.decode().catch(() => {}), new Promise(r => setTimeout(r, 900))]); };
+const go = t => { root.dataset.theme = t; label(); try { localStorage.setItem('theme', t); } catch (e) {} };
+btn.addEventListener('click', async () => {
+  const t = root.dataset.theme === 'light' ? 'dark' : 'light'; await pic(t);
+  if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(() => go(t)); else go(t);
+});
+label();
+}
+</script>
+</body>
+</html>

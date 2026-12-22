@@ -6,8 +6,16 @@
 <title>Shreeyjan — portfolio</title>
 <meta name="claude:search" content="A minimal one-page personal portfolio for a frontend developer and UI designer. Visitors browse a small clickable Finder-style projects window, a short project list, a how-I-work list, a founder-style note, an accordion FAQ and a contact call to action. Soft night hills with a moon by default, or the same hills by day, matching cards, small lowercase system type, a floating pill navigation and dark pill buttons.">
 <meta name="description" content="Shreejan Bhattarai (Shreeyjan): frontend developer who builds small, playful apps like Kiko and Retro Camera.">
-<meta property="og:title" content="Shreeyjan — portfolio">
-<meta property="og:description" content="Frontend developer. Small, playful web apps.">
+<link rel="canonical" href="https://www.shreejanbhattarai.com.np/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.shreejanbhattarai.com.np/">
+<meta property="og:title" content="Shreejan Bhattarai, frontend developer">
+<meta property="og:description" content="I design and build small, playful apps. MSc student at Ravensbourne University London, open to graduate roles.">
+<meta property="og:image" content="https://www.shreejanbhattarai.com.np/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="pixel Shreeyjan standing in the middle of his big name, with soft hills at night">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0f1631">
 <script>
 /* dark is the default. if someone picked light last time, keep it, and set it before anything is drawn */
@@ -62,6 +70,7 @@ html[data-theme=light] .moon{display:none}
 .theme:hover svg{transform:rotate(-24deg) scale(1.08)}
 .nav .theme{width:34px;border-radius:999px;color:var(--ink)}.nav .theme:hover{background:var(--fill)}
 @media (max-width:480px){html .nav{gap:0}html .nav a{padding:6px 8px}html .nav a.me{padding-left:4px;gap:5px}html .nav a.ten{padding:6px 7px}.nav .theme{width:32px}}
+@media (max-width:340px){.moon{transform:translateY(-13px)}}
 @media (max-width:374px){html .nav a{padding:6px 7px}html .nav a.me{font-size:0;gap:0;padding:4px 6px 4px 4px}}
 .theme .s{display:block}.theme .m{display:none}
 html[data-theme=light] .theme .s{display:none}html[data-theme=light] .theme .m{display:block}
@@ -145,12 +154,12 @@ html[data-theme=dark] .walker{filter:drop-shadow(0 0 16px rgba(178,190,255,.24))
 <style>
 @font-face{font-family:"Bebas Neue";src:url(fonts/bebas.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
-.phero{--hi:#141414;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:76px 16px 40px;text-align:center;overflow:hidden;position:relative;isolation:isolate;font-family:Archivo,system-ui,sans-serif;line-height:normal;color:var(--hi)}
+.phero{--hi:#141414;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:76px 16px 32px;text-align:center;overflow:hidden;position:relative;isolation:isolate;font-family:Archivo,system-ui,sans-serif;line-height:normal;color:var(--hi)}
 html[data-theme=dark] .phero{--hi:#f7f2e6;}
 .phero .label{letter-spacing:.35em;font-size:12px;font-weight:800;text-transform:uppercase;opacity:.72;margin-right:-.35em}
 /* he is a little over three times as tall as the letters, his name runs across his middle and his feet are on the line.
    --c is his height in letter sizes; the size follows the window so everything fits on one screen */
-.phero .word{--c:2.3;display:flex;align-items:flex-end;justify-content:center;font:400 clamp(72px,min(17vw,calc((100svh - 256px)/2.54)),330px)/.7 "Bebas Neue",Impact,sans-serif;letter-spacing:0;height:calc(var(--c)*1.104em);margin:10px 0 0;position:relative;z-index:1}
+.phero .word{--c:2.3;display:flex;align-items:flex-end;justify-content:center;font:400 clamp(72px,min(17vw,calc((100svh - 312px)/2.54)),330px)/.7 "Bebas Neue",Impact,sans-serif;letter-spacing:0;height:calc(var(--c)*1.104em);margin:10px 0 0;position:relative;z-index:1}
 .word>span:not(.slot){margin-bottom:calc(var(--c)*.37em - .05em)}
 .slot{cursor:pointer;-webkit-tap-highlight-color:transparent;position:relative;width:calc(var(--c)*.43em);height:calc(var(--c)*1em);transition:width .35s cubic-bezier(.22,1,.36,1)}
 .slot.slim{width:calc(var(--c)*.36em)}
@@ -162,8 +171,9 @@ html[data-theme=dark] .slot::before{content:"";position:absolute;z-index:-1;inse
 @keyframes bit{from{transform:translateY(10px);opacity:.15}to{transform:translateY(-22px);opacity:.8}}
 .phero .caption{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;min-height:20px;margin-top:14px}
 .phero .intro{max-width:560px;margin:10px 0 0;font-size:16px;line-height:1.6;opacity:.82}
+.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px}.cta .pill{height:42px;padding:0 20px;font:600 14.5px/1 Archivo,system-ui,sans-serif}
 .confetti{position:absolute;width:9px;height:9px;pointer-events:none}
-@media (max-width:1000px){.phero .word{font-size:clamp(72px,min(20vw,calc((100svh - 256px)/2.54)),330px)}}
+@media (max-width:1000px){.phero .word{font-size:clamp(72px,min(20vw,calc((100svh - 312px)/2.54)),330px)}}
 @media (max-width:600px){.bits i:nth-child(2),.bits i:nth-child(6),.bits i:nth-child(7),.bits i:nth-child(8){display:none}.phero{padding-top:104px}.phero .word{--c:3.35;font-size:clamp(56px,20.6vw,122px)}.phero .label{letter-spacing:.3em;font-size:11px}}
 </style>
 <section class="phero" id="hero">
@@ -173,6 +183,7 @@ html[data-theme=dark] .slot::before{content:"";position:absolute;z-index:-1;inse
 <div class="ground" aria-hidden="true"></div>
 <div class="caption" id="caption"></div>
 <p class="intro">Hi, I'm Shreeyjan - frontend developer building small, playful apps. MSc student at Ravensbourne University London, open to graduate roles and freelance.</p>
+<div class="cta"><a class="pill pill-dark" href="#work">See my work</a><a class="pill pill-light" href="shreejan-bhattarai-cv.pdf" download>Download CV</a></div>
 </section>
 
 <style>
@@ -274,14 +285,14 @@ a.wk .go{color:var(--ink);font-weight:600}
 <h2>selected <i>work</i>.</h2>
 <p class="sub">small things i've designed and built.</p>
 <div class="card works">
-<a class="wk" href="https://kiko-khaki.vercel.app/"><div><b>kiko</b><p>a red panda who lives on your mac desktop. she naps, dances to your songs and runs over when claude code is done. free and open source.</p></div><span class="go">mac app ↗</span><div class="more"><div><img src="img/work/kiko.webp" alt="kiko peeking over a laptop on her website, with a claude code message on screen" width="960" height="600" loading="lazy"><p>she walks your desktop, naps when you step away, dances only to real songs, and peeks out of the notch. when claude code, gemini cli or codex finish a task she runs over to tell you, and she can read and recap your notifications. she has her own sounds and a welcome guide.</p><div class="tags"><i>swift</i><i>swiftui</i><i>appkit</i><i>macos 13+</i><i>open source</i></div></div></div></a>
+<a class="wk" href="kiko.html"><div><b>kiko</b><p>a red panda who lives on your mac desktop. she naps, dances to your songs and runs over when claude code is done. free and open source.</p></div><span class="go">the story →</span><div class="more"><div><img src="img/work/kiko.webp" alt="kiko peeking over a laptop on her website, with a claude code message on screen" width="960" height="600" loading="lazy"><p>she walks your desktop, naps when you step away, dances only to real songs, and peeks out of the notch. when claude code, gemini cli or codex finish a task she runs over to tell you, and she can read and recap your notifications. she has her own sounds and a welcome guide.</p><div class="tags"><i>swift</i><i>swiftui</i><i>appkit</i><i>macos 13+</i><i>open source</i></div></div></div></a>
 <a class="wk" href="/memory-line"><div><b>the memory line</b><p>a cork board full of my own memories in pixels. take one down and read the story behind it.</p></div><span class="go">open ↗</span><div class="more"><div><img src="img/work/memoryline.webp" alt="the memory line: a cork board with pixel posters, polaroids, a match ticket, a newspaper and small toys, joined by one red thread" width="960" height="600" loading="lazy"><p>21 memories pinned up as posters, polaroids, a match ticket and even a newspaper, with one red thread from the first to the last. london, matchdays, the sea and home.</p><div class="tags"><i>javascript</i><i>css</i><i>pixel art</i></div></div></div></a>
 <a class="wk" href="https://lazy-throw.vercel.app/"><div><b>lazy throw</b><p>a browser game about throwing rubbish into a bin without ever leaving your gaming chair.</p></div><span class="go">play ↗</span><div class="more"><div><img src="img/work/lazythrow.webp" alt="lazy throw: a boy in a gaming chair aiming a banana peel at a bin, with kiko the red panda watching" width="960" height="600" loading="lazy"><p>drag, aim and let go. 16 levels take you from the ground floor to outer space, past a guard cat, a cheeky parrot and a bin on a skateboard. miss, and kiko the red panda might help. there's an endless mode too.</p><div class="tags"><i>javascript</i><i>canvas</i><i>game</i></div></div></div></a>
 <a class="wk" href="https://piss-and-miss-azure.vercel.app/"><div><b>piss and miss</b><p>a very silly, very hard toilet aiming game for the browser.</p></div><span class="go">play ↗</span><div class="more"><div><img src="img/work/pissandmiss.webp" alt="piss and miss: a cartoon boy leaning back to aim over a shelf of bottles and into a toilet" width="960" height="600" loading="lazy"><p>set the angle, set the pressure, press go. 12 bathrooms, including a moving train and a space station, and no aiming guide to help you.</p><div class="tags"><i>javascript</i><i>canvas</i><i>game</i></div></div></div></a>
 <a class="wk" href="https://retrocymera.vercel.app/index.html"><div><b>retro camera</b><p>a vintage camera in your browser, with filters, collages and a public gallery.</p></div><span class="go">live ↗</span><div class="more"><div><img src="img/work/retro.webp" alt="retro camera: a brown instant camera on a wooden desk with a polaroid" width="960" height="600" loading="lazy"><p>press the shutter, wait for the print, then pick a retro filter, make film-strip collages or pin your favourites to a shared gallery.</p><div class="tags"><i>javascript</i><i>camera api</i><i>web app</i></div></div></div></a>
 <a class="wk" href="https://real-estate-nepal.vercel.app/"><div><b>real estate nepal</b><p>find, buy or rent property across nepal. full-stack listings site.</p></div><span class="go">live ↗</span><div class="more"><div><img src="img/work/realestate.webp" alt="real estate nepal sign-in page with a modern house" width="960" height="600" loading="lazy"><p>sign in to list a property or browse homes to buy or rent across nepal.</p><div class="tags"><i>full-stack</i><i>listings</i><i>auth</i></div></div></div></a>
 <a class="wk" href="https://e-tea-nepal.vercel.app/"><div><b>e-tea nepal</b><p>multi-vendor tea shop with buyer, seller and admin roles and payments.</p></div><span class="go">live ↗</span><div class="more"><div><img src="img/work/etea.webp" alt="e-tea nepal home page: bringing nepal's best tea to your doorstep" width="960" height="600" loading="lazy"><p>buyers shop teas from many sellers, sellers manage their own stock and orders, and admins look after the whole shop, with payments built in.</p><div class="tags"><i>full-stack</i><i>multi-vendor</i><i>payments</i></div></div></div></a>
-<div class="wk" tabindex="0"><div><b>tutormark</b><p>peer tutoring where students earn verifiable badges. my msc research project.</p></div><span>2026</span><div class="more"><div><p>students teach each other and earn signed, verifiable badges and credits for it. my msc research project.</p><div class="tags"><i>research</i><i>verifiable badges</i></div></div></div></div>
+<a class="wk" href="tutormark.html"><div><b>tutormark</b><p>peer tutoring where students earn verifiable badges. my msc research project.</p></div><span class="go">the story →</span><div class="more"><div><p>students teach each other and earn signed, verifiable badges and credits for it. my msc research project.</p><div class="tags"><i>research</i><i>verifiable badges</i></div></div></div></a>
 </div>
 <p class="lbl">on the bench</p>
 <div class="card works" style="margin-top:0">
@@ -389,7 +400,7 @@ a.wk .go{color:var(--ink);font-weight:600}
 <section id="contact" class="ending fade">
 <h2>let's build<br>something <i>together</i>.</h2>
 <p class="sub">got an idea, a role or a question? my inbox is open.</p>
-<div class="row2"><a class="pill pill-dark" href="mailto:shreeyjan@gmail.com">email me</a><button class="pill pill-light" id="copy" type="button">copy email</button></div>
+<div class="row2"><a class="pill pill-dark" href="mailto:shreeyjan@gmail.com">email me</a><button class="pill pill-light" id="copy" type="button">copy email</button><a class="pill pill-light" href="shreejan-bhattarai-cv.pdf" download>download cv</a></div>
 <p class="meta" style="margin-top:12px">shreeyjan@gmail.com</p>
 </section>
 </main>
@@ -416,14 +427,14 @@ const icon = {
 const F = '#5aa9f5';
 const folders = {
   projects: [
-    { n: 'kiko', t: 'folder', c: F, w: 'desktop pet for macos', d: 'dec 2026', desc: 'a red panda who walks your screen, naps, dances to music and alerts you when claude code, gemini or codex finish.', href: 'https://kiko-khaki.vercel.app/' },
+    { n: 'kiko', t: 'folder', c: F, w: 'desktop pet for macos', d: 'dec 2026', desc: 'a red panda who walks your screen, naps, dances to music and alerts you when claude code, gemini or codex finish.', href: 'kiko.html' },
     { n: 'the-memory-line', t: 'folder', c: F, w: 'pixel stories', d: 'dec 2026', desc: '21 pixel memories from london and beyond, pinned to a cork board.', href: '/memory-line' },
     { n: 'lazy-throw', t: 'folder', c: F, w: 'browser game', d: 'dec 2026', desc: 'throw rubbish into a bin without leaving your chair. 16 levels, an endless mode and a red panda who helps.', href: 'https://lazy-throw.vercel.app/' },
     { n: 'piss-and-miss', t: 'folder', c: F, w: 'silly browser game', d: 'dec 2026', desc: 'a very hard toilet aiming game. 12 bathrooms, no aiming guide.', href: 'https://piss-and-miss-azure.vercel.app/' },
     { n: 'retro-camera', t: 'folder', c: F, w: 'vintage camera in the browser', d: 'live', desc: 'snap photos, swap filters, make film-strip collages and pin them to a public gallery.', href: 'https://retrocymera.vercel.app/index.html' },
     { n: 'real-estate-nepal', t: 'folder', c: F, w: 'property listings for nepal', d: 'live', desc: 'find, buy or rent property across nepal. full-stack listings site.', href: 'https://real-estate-nepal.vercel.app/' },
     { n: 'e-tea-nepal', t: 'folder', c: F, w: 'multi-vendor tea shop', d: 'live', desc: 'buyers, sellers and admins, with order management and payments.', href: 'https://e-tea-nepal.vercel.app/' },
-    { n: 'tutormark', t: 'folder', c: F, w: 'peer tutoring with verifiable badges', d: 'dec 2026', desc: 'students earn signed, verifiable badges and credits for teaching each other.', go: '#work' },
+    { n: 'tutormark', t: 'folder', c: F, w: 'peer tutoring with verifiable badges', d: 'dec 2026', desc: 'students earn signed, verifiable badges and credits for teaching each other.', href: 'tutormark.html' },
     { n: 'portfolio', t: 'folder', c: F, w: 'this website', d: 'today', desc: 'the page you are on.', go: '#top' }
   ],
   bench: [
