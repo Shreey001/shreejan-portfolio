@@ -506,7 +506,7 @@ render();
 
 /* pixel hero: a new outfit every 3.2 seconds, waits while the pointer is on it, a tap on him goes to the next one */
 (() => {
-  const looks = [['Football - Messi 10', 'football-messi-10'], ['Work', 'work'], ['Casual', 'casual'], ['London', 'london']];
+  const looks = [['Football - Messi 10', 'football-messi-10', 1], ['Barcelona - Messi 10', 'barcelona', 1], ['Miami - Messi 10', 'miami', 1], ['Orange Jacket', 'orange', 1], ['Winter Puffer', 'puffer', 1], ['Work', 'work'], ['Casual', 'casual'], ['London', 'london']]; /* 1: drawn in the same pose, so only the clothes change */
   const hero = $('hero'), img = $('char'), cap = $('caption'), slot = $('slot');
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, src = n => `img/me/${looks[n][1]}.webp`;
   let i = 0, timer, typing, swap, over = false;
@@ -519,8 +519,8 @@ render();
     }
   }
   function show(n) {
-    i = n; clearTimeout(swap); img.style.opacity = 0;
-    swap = setTimeout(() => { img.src = src(n); slot.classList.toggle('slim', n === 0); img.style.opacity = 1; type(`${n + 1} / ${looks.length}  ${looks[n][0]}`); confetti(); }, 180);
+    const still = looks[i][2] && looks[n][2]; i = n; clearTimeout(swap); if (!still) img.style.opacity = 0;
+    swap = setTimeout(() => { img.src = src(n); slot.classList.toggle('slim', !!looks[n][2]); img.style.opacity = 1; type(`${n + 1} / ${looks.length}  ${looks[n][0]}`); confetti(); }, still ? 0 : 180);
   }
   function restart() { clearInterval(timer); if (!calm) timer = setInterval(() => { if (!document.hidden && hero.getBoundingClientRect().bottom > 120) show((i + 1) % looks.length); }, 3200); }
   hero.addEventListener('pointerenter', () => { over = true; clearInterval(timer); }); hero.addEventListener('pointerleave', () => { over = false; restart(); });
