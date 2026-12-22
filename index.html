@@ -3,261 +3,514 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shreejan Bhattarai, frontend developer</title>
-<meta name="description" content="Shreejan Bhattarai is a frontend developer and MSc Computer Science student who builds small, playful apps and games like Kiko, Lazy Throw and Retro Camera.">
-<meta property="og:title" content="Shreejan Bhattarai, frontend developer">
-<meta property="og:description" content="Small, playful apps and games, built by one person.">
-<meta property="og:image" content="https://www.shreejanbhattarai.com.np/img/room/og.jpg">
-<meta property="og:url" content="https://www.shreejanbhattarai.com.np/">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="preload" as="image" href="img/room/scene.webp">
-<meta name="claude:search" content="A one-page portfolio for a developer, set in his purple-lit room. Projects hang on the wall in frames, tools are a stack of books, the about text is a letter and a red panda sleeps on the desk at the end. A 3D cartoon of him with curly hair and a grey hoodie works at a laptop in a purple-lit room, with a sleeping red panda, a coffee mug, books, a plant and a football poster. His head and eyes follow the cursor, he blinks and taps the keyboard while code types itself on the screen.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237c3cff'/%3E%3Ctext x='32' y='45' font-family='cursive' font-weight='700' font-size='38' text-anchor='middle' fill='white'%3ES%3C/text%3E%3C/svg%3E">
-<meta name="theme-color" content="#0c0820">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@400;500;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Shreeyjan — portfolio</title>
+<meta name="claude:search" content="A minimal one-page personal portfolio for a frontend developer and UI designer. Visitors browse a small clickable Finder-style projects window, a short project list, a how-I-work list, a founder-style note, an accordion FAQ and a contact call to action. Light grey page, white cards, small lowercase system type, a floating pill navigation and dark pill buttons.">
+<meta name="description" content="Shreejan Bhattarai (Shreeyjan): frontend developer who builds small, playful apps like Kiko and Retro Camera.">
+<meta property="og:title" content="Shreeyjan — portfolio">
+<meta property="og:description" content="Frontend developer. Small, playful web apps.">
+<meta name="theme-color" content="#f5f5f5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffe066'/%3E%3Ctext x='32' y='44' font-family='-apple-system,Helvetica,Arial' font-weight='700' font-size='34' text-anchor='middle' fill='%23000'%3Es%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..700;1,14..32,400..700&family=Caveat:wght@600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--ink:#fff;--soft:#ebe7f8;--lilac:#a96bff;--pen:#c08bff;--amber:#ffc94a;--line:rgba(169,107,255,.5);--bg:#0c0820}
-*{box-sizing:border-box;min-width:0}html{background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.6 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
-a{color:inherit;text-decoration:none}:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:12px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* VOICE: quiet, lowercase, indie-maker — after helumi
+   IDEA: one person's small studio page: a finder of projects, a note from the maker
+   PICTURE: a white mac finder window of projects under the hero
+   COLOUR and TYPE: #f5f5f5 page, white surfaces, black ink at 64% / 56% for secondary, one yellow highlight; system sans (SF Pro / Inter), Caveat for the signature
+   LAYOUT: floating pill nav, centred hero, finder, centred sections at 560–720px, accordion faq, ending, small footer with watermark */
+:root{color-scheme:light;--bg:#f5f5f5;--surface:#fff;--fill:#e9e8ea;--ink:#000;--ink-2:rgba(0,0,0,.64);--ink-3:rgba(0,0,0,.56);--line:rgba(0,0,0,.08);--mark:#ffe066;--sel:#0a64d9;
+--font:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Helvetica Neue",Arial,sans-serif;--display:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,"Helvetica Neue",Arial,sans-serif;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;color:var(--ink);font:16px/1.5 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--sel);outline-offset:2px;border-radius:6px}
+button{font:inherit;color:inherit}
+mark{background:var(--mark);color:inherit;padding:0 .08em;border-radius:4px}
+h1,h2{font-family:var(--display);font-weight:600;margin:0;text-wrap:balance}
+h2{font-size:32px;line-height:1.2;letter-spacing:-.03em}
+h2 i,h1 i{font-style:italic;font-weight:500}
+.wrap{max-width:944px;margin:0 auto;padding:0 32px}
+.sec{padding-top:112px;text-align:center}
+.sub{margin:10px auto 0;max-width:520px;color:var(--ink-2)}
+.meta{font-size:12px;color:var(--ink-3)}
+.pill{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;font-size:14px;font-weight:500;text-decoration:none;border:0;cursor:pointer}
+.pill-dark{background:linear-gradient(#3a3a3c,#000);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.pill-dark:hover{color:#fff;background:linear-gradient(#4a4a4d,#111)}
+.pill-light{background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.card{background:var(--surface);border-radius:16px}
+.fade{opacity:0;transform:translateY(12px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.fade.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.fade{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+
 <style>
-.hero{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;isolation:isolate;--u:1px}
-#scene{position:absolute;inset:0;width:100%;height:100%;z-index:-2;background:var(--bg)}
-.deco{position:absolute;left:0;top:0;width:1211px;height:1299px;transform-origin:0 0;z-index:-1;pointer-events:none}.deco>*{position:absolute;will-change:transform}
-.pen{font-family:"Shantell Sans",cursive}
-.top{position:absolute;inset:0 0 auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:clamp(14px,2.4vh,24px) clamp(18px,4.4vw,72px);z-index:3}
-.logo{position:relative;font:500 clamp(24px,2vw,33px)/1 "Shantell Sans",cursive;letter-spacing:-.02em;justify-self:start;transform:rotate(-3deg)}.logo .sp{position:absolute;left:100%;top:-.45em;width:.75em}.logo .un{position:absolute;right:0;bottom:-.28em;width:46%}
-.nav{position:fixed;left:50%;top:clamp(14px,2.4vh,24px);transform:translateX(-50%);z-index:50;display:flex;gap:2px;padding:4px;border:1px solid rgba(169,107,255,.28);background:rgba(16,10,40,.78);border-radius:99px;backdrop-filter:blur(10px);transition:top .3s}
-.nav a{white-space:nowrap;padding:8px 22px;border-radius:99px;transition:background .2s}.nav a:hover{background:rgba(169,107,255,.18)}.nav a[aria-current]{background:#9d5cff;color:#12062e;font-weight:600}
-.talk{justify-self:end;display:inline-flex;gap:9px;align-items:center;padding:9px 21px;border:1px solid var(--line);border-radius:99px;background:rgba(44,24,88,.66);backdrop-filter:blur(8px);transition:background .2s}.talk:hover{background:rgba(124,60,255,.6)}
-.talk svg,.btn svg{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.copy{position:absolute;left:clamp(20px,5.6vw,130px);top:calc(var(--u)*122);width:max(calc(var(--u)*460),400px);z-index:2}
-.open{position:relative;display:inline-flex;align-items:center;gap:10px;padding:calc(var(--u)*7) calc(var(--u)*19) calc(var(--u)*7) calc(var(--u)*15);border-radius:99px;background:rgba(34,24,66,.72);border:1px solid rgba(169,140,230,.24);font-size:max(14px,calc(var(--u)*15));transform:rotate(-1.6deg);margin-left:calc(var(--u)*-14)}
-.open i{width:13px;height:13px;border-radius:50%;background:#4ade80;box-shadow:0 0 12px #4ade80;animation:pulse 2.4s infinite}@keyframes pulse{50%{box-shadow:0 0 3px #4ade80}}
-.open svg{position:absolute;left:calc(100% + 6px);top:-62%;width:calc(var(--u)*30)}
-h1{position:relative;margin:calc(var(--u)*16) 0 calc(var(--u)*27);font:700 calc(var(--u)*86)/1.05 "Shantell Sans",cursive;letter-spacing:-.025em;width:max-content}
-h1 span{display:block}h1 .nm{color:var(--lilac);font-weight:800;font-size:1.27em;line-height:.98;margin-left:-.04em}h1 svg{position:absolute;overflow:visible}h1 .un{right:.02em;bottom:-.13em;width:29%}h1 .bang{right:.02em;top:.42em;width:.4em}
-.copy p{margin:0 0 calc(var(--u)*32);font-size:max(15.5px,calc(var(--u)*18));line-height:1.45;color:var(--soft);max-width:25em}.copy b{color:var(--amber);font-weight:700}
-.btns{display:flex;gap:calc(var(--u)*13);white-space:nowrap}.btn{display:inline-flex;align-items:center;gap:11px;min-height:max(44px,calc(var(--u)*47));padding:0 calc(var(--u)*21);border-radius:99px;font-weight:600;font-size:max(15px,calc(var(--u)*15));border:1px solid var(--line);background:rgba(18,11,44,.66);transition:transform .2s,background .2s,box-shadow .2s}
-.btn:hover{transform:translateY(-2px);background:rgba(124,60,255,.28)}.btn.go{background:linear-gradient(100deg,#6d2cf5,#8a45ff);border-color:transparent;box-shadow:0 8px 30px -8px rgba(124,60,255,.9)}.btn.go:hover{box-shadow:0 12px 38px -6px rgba(140,80,255,1)}
-.note{color:var(--pen);font:400 25px/1.08 "Shantell Sans",cursive;letter-spacing:-.01em}
-.build{margin:calc(var(--u)*62) 0 0 calc(var(--u)*-24);font-size:calc(var(--u)*27);line-height:1.1;transform:rotate(-14deg);transform-origin:0 0;width:max-content}.build span{display:block}.build svg{display:block;width:2.5em;margin:.25em 0 0 1em}
-.z{font:700 26px/1 "Shantell Sans",cursive;color:#c08bff;opacity:0;animation:zz 3.6s infinite}@keyframes zz{0%{opacity:0;translate:0 14px}25%,60%{opacity:.95}100%{opacity:0;translate:10px -30px}}
-.say{font:600 21px/1 "Shantell Sans",cursive;background:#fff;color:#241048;padding:12px 17px;opacity:0;transition:opacity .25s;white-space:nowrap}.say.on{opacity:1}
-.hero::after{content:"";position:absolute;inset:auto 0 0;height:min(14vh,120px);background:linear-gradient(transparent,var(--bg));pointer-events:none}
-#scene{opacity:0;transition:opacity .7s}#scene.on{opacity:1}
-.hot{position:absolute;z-index:1;background:none;border:0;padding:0;cursor:pointer;border-radius:40px}
-@media(max-width:1000px){.nav a{padding:8px 15px}}
-@media(max-width:760px),(max-aspect-ratio:88/100){.hero{height:auto;min-height:100svh}.top{grid-template-columns:1fr auto;padding:16px 18px}.top>span{display:none}.nav{top:78px}.nav.down{top:10px}.nav a{padding:7px 12px;font-size:15px}
-.copy{position:relative;left:0;top:0;width:auto;padding:146px 20px 80vw;text-align:center;--u:min(1px,.262vw)}.open svg{display:none}.open{margin:0;font-size:15px;padding:7px 18px}h1{margin-inline:auto;font-size:min(15.2vw,112px)}.copy p{margin-inline:auto;font-size:16.5px;margin-bottom:22px}.btns{justify-content:center;gap:10px}.btn{padding:0 19px;min-height:48px}.build,.dream{display:none}}
-@media(max-width:379px){.nav a{padding:7px 9px;font-size:14px}}
+.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:40;display:flex;gap:2px;padding:4px;background:var(--surface);border-radius:999px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px -12px rgba(0,0,0,.18);font-size:14px;max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none}
+.nav a{padding:6px 12px;border-radius:999px;text-decoration:none;color:var(--ink-2);white-space:nowrap;transition:background .2s,color .2s}
+.nav a:hover{color:var(--ink)}
+.nav a.on{background:var(--fill);color:var(--ink)}
+.nav .me{color:var(--ink);font-weight:600;display:inline-flex;align-items:center;gap:7px;padding-left:5px}
+.nav-av{position:relative;width:24px;height:24px;border-radius:50%;background:#e9e8ea;overflow:hidden;flex:none;box-shadow:0 0 0 1.5px #fff;transition:background .3s,transform .4s var(--ease)}
+.nav-av img{position:absolute;left:50%;bottom:-6%;width:96%;transform:translateX(-50%)}
+.nav .me:hover .nav-av{background:#ffe066;transform:rotate(-8deg) scale(1.08)}
+.nav .hi{color:var(--ink);font-weight:600}
+.nav .ten{position:relative;display:grid;place-items:center;padding:6px 10px}
+.nav .ten svg{transition:transform .6s var(--ease)}
+.nav .ten:hover svg{transform:rotate(216deg)}
+.nav .ten i{position:absolute;left:50%;bottom:2px;width:16px;height:2px;margin-left:-8px;border-radius:2px;background:#75aadb}
 </style>
-<nav class="nav" id="nav" aria-label="Main"><a href="#top" aria-current="true">Home</a><a href="#work">Projects</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+<nav class="nav" aria-label="main">
+<a class="me" href="#top"><span class="nav-av" aria-hidden="true"><img src="img/me-cut.png" alt=""></span>shreeyjan</a><a href="#work">work</a><a class="opt" href="#how">how i work</a><a href="#about">about</a><a href="#faq">faq</a><a class="hi" href="#contact">say hi</a><a class="ten" href="10.html" aria-label="a little something for the number 10"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><defs><clipPath id="bc"><circle cx="12" cy="12" r="10"/></clipPath></defs><circle cx="12" cy="12" r="10" fill="#fff"/><g fill="#000" clip-path="url(#bc)"><polygon points="12.00,8.30 15.52,10.86 14.17,14.99 9.83,14.99 8.48,10.86"/><polygon points="18.87,7.22 15.07,5.99 15.07,1.99 18.87,0.76 21.22,3.99"/><polygon points="18.66,17.06 18.66,13.06 22.47,11.83 24.82,15.06 22.47,18.29"/><polygon points="9.25,19.90 13.05,18.67 15.40,21.90 13.05,25.13 9.25,23.90"/><polygon points="3.64,11.83 5.98,15.06 3.64,18.29 -0.17,17.06 -0.17,13.06"/><polygon points="9.58,3.99 7.23,7.22 3.43,5.99 3.43,1.99 7.23,0.76"/></g><circle cx="12" cy="12" r="10" fill="none" stroke="#000" stroke-width="2"/></svg><i aria-hidden="true"></i></a>
+</nav>
+
 <main id="top">
-<section class="hero" id="hero">
-<canvas id="scene" role="img" aria-label="A 3D cartoon of Shreejan at his desk in a purple-lit room, pointing at the code on his laptop. His head and eyes follow your cursor. Kiko the red panda sleeps beside him."></canvas>
-<div class="deco" id="deco" aria-hidden="true">
-<div class="dream" data-d="9" style="left:1080px;top:297px"><div class="note" style="transform:rotate(-8deg)">Developer<br>&nbsp;Designer<br>&nbsp;Dreamer</div><svg style="position:absolute;left:-10px;top:76px" width="110" height="56" viewBox="0 0 110 56" fill="none" stroke="#c08bff" stroke-width="3" stroke-linecap="round"><path d="M58 12C52 34 32 44 6 41m9-9L5 41l11 8M85 8l1 5m9-7 1 5m-13 9c6 9 16 8 20-3"/></svg></div>
-<span class="z" style="left:146px;top:772px">z</span><span class="z" style="left:164px;top:740px;font-size:32px;animation-delay:.5s">z</span><span class="z" style="left:184px;top:700px;font-size:39px;animation-delay:1s">z</span>
-<div class="say" id="shh" style="left:36px;top:1018px;font-size:18px;padding:10px 14px;border-radius:18px 4px 18px 18px">shh, bamboo dreams</div><div class="say" id="hey" style="left:640px;top:410px;border-radius:18px 18px 4px 18px">oh, hey!</div>
-</div>
-<a class="hot" id="ten" href="10.html" aria-label="The poster: a little something for the number 10"></a><button class="hot" id="panda" aria-label="Kiko, asleep"></button><button class="hot" id="hi" aria-label="Say hi to Shreejan"></button><button class="hot" id="mac" aria-label="Type the code again"></button>
-<header class="top"><a class="logo" href="#top">Shreejan<svg class="sp" viewBox="0 0 30 30" fill="none" stroke="#ffc94a" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M14 2v8M4 6l5 6m17-8-7 7M3 17l7-1m7 2 5 6m-3-10 9 1"/></svg><svg class="un" viewBox="0 0 60 10" fill="none" stroke="#a96bff" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M3 7C20 2 40 2 57 4"/></svg></a>
-<span></span>
-<a class="talk" href="#contact">Let's Talk <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></header>
-<div class="copy"><span class="open"><i></i>Available for opportunities<svg viewBox="0 0 30 36" fill="none" stroke="#a96bff" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M4 14 9 3M11 22l16-10M14 31l13 1"/></svg></span>
-<h1><span>Hey, I'm</span><span class="nm">Shreejan</span><svg class="bang" viewBox="0 0 36 32" fill="none" stroke="#ffc94a" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M5 23 9 4M16 28 33 14"/></svg><svg class="un" viewBox="0 0 120 14" fill="none" stroke="#a96bff" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M3 11C40 2 82 2 117 7"/></svg></h1>
-<p>MSc Computer Science student at Ravensbourne, passionate about building <b>cool things</b> on the web, and creating <b>delightful</b> digital experiences.</p>
-<div class="btns"><a class="btn go" href="#work">Explore My Work <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="btn" href="#about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20c0-4 3-6 7-6s7 2 7 6z"/></svg>About Me</a></div>
-<div class="note build" aria-hidden="true"><span>Build</span><span>Create</span><span>Innovate</span><svg viewBox="0 0 60 14" fill="none" stroke="#c08bff" stroke-width="3" stroke-linecap="round"><path d="M3 9C20 3 40 2 57 5"/></svg></div></div>
-</section>
 <style>
-@view-transition{navigation:auto}#ten{view-transition-name:poster}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
-html{scroll-behavior:smooth;scroll-padding-top:76px}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.room{position:relative;isolation:isolate;overflow:clip}
-/* the same light as the hero: violet from the right, a warm lamp low on the left, a little grain so the dark never bands */
-.room::before{content:"";position:absolute;inset:0;z-index:-2;background:
-radial-gradient(900px 1100px at 104% 640px,rgba(122,48,214,.5),transparent 70%),radial-gradient(760px 620px at -6% 1500px,rgba(255,128,84,.17),transparent 70%),
-radial-gradient(1000px 900px at -4% 48%,rgba(84,40,190,.42),transparent 70%),radial-gradient(820px 760px at 103% 66%,rgba(255,128,84,.13),transparent 70%),radial-gradient(1200px 900px at 50% 100%,rgba(110,44,214,.42),transparent 72%),var(--bg)}
-.room::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.035;mask-image:linear-gradient(transparent,#000 300px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
-.sec{position:relative;max-width:1240px;margin:0 auto;padding:clamp(88px,11vw,150px) clamp(20px,5vw,60px) 0}
-h2{margin:0;font:800 clamp(42px,5.4vw,74px)/1.04 "Shantell Sans",cursive;letter-spacing:-.03em;text-wrap:balance}
-.lead{margin:14px 0 0;font-size:clamp(17px,1.4vw,20px);color:var(--soft);max-width:34em}
-.torch{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .5s;background:radial-gradient(440px 440px at var(--x,50%) var(--y,50%),rgba(255,196,140,.17),rgba(190,120,255,.08) 45%,transparent 72%)}.room:hover .torch{opacity:1}
-/* projects: framed like the poster over his desk */
-.wall{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(56px,6vw,88px) clamp(24px,4vw,56px);margin-top:clamp(40px,5vw,68px)}
-.work{position:relative;isolation:isolate;grid-column:span 5}.work.big{grid-column:span 7}.work.drop{margin-top:clamp(0px,7vw,104px)}.work.third{grid-column:span 4}
-.frame{border:clamp(8px,.8vw,12px) solid #090514;padding:clamp(7px,.75vw,11px);background:linear-gradient(115deg,#6a46a8,#b07be6 55%,#7547b8);box-shadow:0 0 0 1px rgba(190,140,255,.16),0 34px 50px -22px #000,0 0 90px -20px rgba(150,80,255,.5);position:relative;z-index:-1;transform:rotate(var(--r,0deg));transition:transform .45s cubic-bezier(.3,1.5,.5,1),box-shadow .35s}
-.frame img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;filter:brightness(.74) saturate(.92);transition:filter .35s}
-.work:hover .frame,.work:focus-within .frame{transform:rotate(0) scale(1.015);box-shadow:0 0 0 1px rgba(220,180,255,.4),0 40px 60px -24px #000,0 0 130px -14px rgba(255,190,130,.5)}.work:hover img,.work:focus-within img{filter:none}
-.work h3{margin:22px 0 0;font:700 clamp(25px,2.1vw,31px)/1.1 "Shantell Sans",cursive;letter-spacing:-.02em}.work h3 a::after{content:"";position:absolute;inset:0;z-index:1}.work h3 a:focus-visible{outline:0}.work:has(a:focus-visible){outline:3px solid var(--amber);outline-offset:10px;border-radius:6px}
-.work p{margin:8px 0 0;color:var(--soft);line-height:1.5}.work .made{font-size:15px;color:#b3a6d6}.work .go{display:inline-block;margin-top:12px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:rgba(255,201,74,.35);transition:text-decoration-color .2s}.work:hover .go{text-decoration-color:var(--amber)}
-.cert{aspect-ratio:16/10;background:#f3edff;color:#2a1650;display:grid;place-items:center;align-content:center;gap:6px;text-align:center;padding:10px;filter:brightness(.84);transition:filter .35s}.work:hover .cert{filter:none}.cert svg{width:clamp(56px,6vw,82px)}.cert b{font:700 clamp(20px,1.9vw,27px)/1 "Shantell Sans",cursive}.cert span{font-size:14px;color:#5d4a86}
-.bench{margin-top:clamp(70px,8vw,110px)}.bench h3{margin:0 0 26px;font:700 28px/1.1 "Shantell Sans",cursive}
-.stickies{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:26px;list-style:none;margin:0;padding:0}
-.stickies li{padding:26px 24px 34px;color:#24113f;background:var(--c);font:500 18px/1.35 "Shantell Sans",cursive;transform:rotate(var(--r));box-shadow:0 22px 30px -18px #000;border-bottom-right-radius:34px 10px}.stickies b{display:block;font-size:23px;line-height:1.1;margin-bottom:8px}
-/* how i work, beside a stack of books */
-.how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(40px,6vw,96px);align-items:end}
-.steps{list-style:none;margin:34px 0 0;padding:0;display:grid;gap:24px;counter-reset:s}.steps li{counter-increment:s;display:grid;grid-template-columns:52px 1fr;font-size:18px;line-height:1.5;color:var(--soft)}.steps li::before{content:counter(s);font:700 42px/1 "Shantell Sans",cursive;color:var(--pen)}
-.steps b{display:block;color:#fff;font-size:19px}
-.shelf p{margin:0 0 20px;font:500 24px/1.2 "Shantell Sans",cursive;color:var(--pen)}
-.books{list-style:none;margin:0;padding:0 0 18px;position:relative}.books::after{content:"";position:absolute;left:-4%;right:-4%;bottom:0;height:18px;border-radius:3px;background:linear-gradient(#8c5560,#3a1f38);box-shadow:0 40px 60px -14px #000,0 -30px 70px 6px rgba(255,140,90,.16)}
-.books li{position:relative;display:flex;align-items:center;gap:14px;min-height:62px;padding:10px 22px 10px 40px;border-radius:7px 3px 3px 7px;background:linear-gradient(180deg,#3a2a66,#221640 22%,#1b1136 80%,#0e0820);box-shadow:inset 0 1px 0 rgba(200,160,255,.28),0 3px 5px rgba(0,0,0,.5);transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
-.books li::before{content:"";position:absolute;left:14px;top:0;bottom:0;width:8px;border:solid rgba(190,150,255,.22);border-width:0 2px}.books li:hover{transform:translateX(18px)}
-.books svg{width:25px;height:25px;flex:none}.books b{font-weight:600;font-size:18px;line-height:1.2}.books span{margin-left:auto;font-size:15px;color:#b3a6d6;text-align:right;line-height:1.25}
-/* about: a letter under the lamp */
-.letter{position:relative;max-width:760px;margin:0 auto;padding:clamp(34px,5vw,64px) clamp(24px,5.4vw,72px) clamp(30px,4vw,50px);color:#251443;background:repeating-linear-gradient(transparent 0 27px,rgba(124,80,200,.2) 27px 28px,transparent 28px 34px) content-box border-box,linear-gradient(135deg,#fff3ea,#f0e8ff 46%,#ddcdfb);transform:rotate(-1.1deg);box-shadow:0 50px 80px -30px #000,0 0 160px -20px rgba(255,160,110,.34);border-radius:3px}
-.letter::before{content:"";position:absolute;left:50%;top:-15px;width:128px;height:32px;margin-left:-64px;background:rgba(192,139,255,.6);transform:rotate(1.6deg)}
-.letter h2{font-size:clamp(28px,8.2vw,56px);line-height:68px;margin-bottom:34px}.letter p{margin:0;font-size:18px;line-height:34px;text-wrap:pretty}.letter p+p{margin-top:34px}.letter .sig{font:700 38px/34px "Shantell Sans",cursive;color:#6d2cf5;transform:rotate(-3deg);transform-origin:0 50%}.letter .sig+p{margin-top:0;font-size:16px;color:#5d4a86}
-/* questions */
-.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr);gap:clamp(30px,5vw,80px)}
-.faq details{border-bottom:1px solid rgba(169,107,255,.3)}.faq details:first-child{border-top:1px solid rgba(169,107,255,.3)}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:19px 4px;font-size:20px;font-weight:600;line-height:1.3}.faq summary::-webkit-details-marker{display:none}.faq summary svg{width:22px;flex:none;stroke:var(--pen);transition:transform .25s}.faq details[open] summary svg{transform:rotate(45deg)}.faq summary:hover{color:#d9bcff}
-.faq details p{margin:0;padding:0 50px 24px 4px;color:var(--soft);font-size:17.5px}.faq p a,.ten a{color:var(--amber);text-underline-offset:4px}
-/* the end of the desk */
-.end{position:relative;text-align:center;padding:clamp(100px,12vw,170px) 20px 0}.end h2{font-size:clamp(46px,8vw,112px);color:var(--lilac);line-height:.98}.end .lead{margin:22px auto 0}
-.ten,.lead{text-wrap:balance}.ten{max-width:26em;margin:0 auto clamp(70px,8vw,110px);font-size:17px;color:#b3a6d6}
-.end .btns{justify-content:center;margin-top:30px;gap:12px;flex-wrap:wrap}.end .btn{min-height:54px;padding:0 27px;font-size:17px;color:#fff;cursor:pointer;font-family:inherit}
-.sleep{position:relative;width:min(330px,68vw);margin:clamp(50px,6vw,80px) auto -26px;z-index:1}.sleep button{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;border-radius:60px}.sleep img{display:block;width:100%;height:auto;transform-origin:50% 100%;animation:br 4.2s ease-in-out infinite}@keyframes br{50%{transform:scale(1.008,1.022)}}
-.sleep::before{content:"";position:absolute;inset:-40% -60% 0;z-index:-1;background:radial-gradient(closest-side,rgba(255,150,100,.34),transparent)}
-.sleep .z{position:absolute;left:78%;top:4%}.sleep .z+.z{left:85%;top:-8%;font-size:34px;animation-delay:.5s}.sleep .z+.z+.z{left:93%;top:-24%;font-size:43px;animation-delay:1s}.sleep .say{position:absolute;right:calc(100% - 60px);top:-14px;border-radius:18px 18px 4px 18px}
-.desk{position:relative;margin:0 -20px;background:repeating-linear-gradient(178deg,rgba(255,190,170,.028) 0 2px,transparent 2px 9px),radial-gradient(60% 130% at 50% 0,#8a5260,#4b2a45 46%,#21122b 100%);box-shadow:inset 0 2px 0 rgba(255,200,170,.4);padding:64px 24px 34px}
-.desk nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 28px;font-size:17px;font-weight:600}.desk nav a{padding:8px 2px;text-decoration:underline;text-decoration-color:rgba(255,255,255,.3);text-underline-offset:5px}.desk nav a:hover{text-decoration-color:var(--amber)}.desk small{display:block;margin-top:14px;font-size:15px;color:#f0dbe3}
-@media(max-width:900px){.how,.faq{grid-template-columns:minmax(0,1fr)}.work,.work.big{grid-column:span 6}.work.third{grid-column:span 6}.work.drop{margin-top:0}}
-@media(min-width:641px) and (max-width:900px){.work.third:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(24px,4vw,56px);align-content:center}.work.third:last-child .frame{grid-row:1/9}.work.third:last-child h3{margin-top:clamp(20px,6vw,60px)}}
-@media(max-width:640px){.work,.work.big,.work.third{grid-column:1/-1}.wall{row-gap:54px}.frame{transform:none}.books li{width:100%!important;margin-left:0!important;padding-right:14px}.books b{font-size:16.5px}.books span{font-size:14px;max-width:7.6em;flex:none}.letter{margin-inline:-4px}.letter p{font-size:17px}.sleep{margin-top:104px}.sleep .say{right:auto;left:0;top:-46px;border-radius:18px 18px 18px 4px}.faq details p{padding-right:10px}}
-@media(hover:none){.frame img,.cert{filter:none}}
+.hero{padding:128px 32px 24px;text-align:center}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-2);background:var(--surface);border-radius:999px;padding:6px 12px;box-shadow:0 0 0 1px var(--line)}
+.live a{color:var(--ink);font-weight:600;text-decoration:none}
+.hero h1{margin-top:28px;font-size:48px;line-height:1.1;letter-spacing:-.045em}
+.hero h1 .g{background:linear-gradient(#000 30%,#5a5a5f);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:500}
+.tile{display:inline-grid;place-items:center;width:.82em;height:.82em;border-radius:.22em;background:var(--mark);vertical-align:-.06em;margin:0 .06em;box-shadow:inset 0 -2px 0 rgba(0,0,0,.08)}
+.tile svg{width:.5em;height:.5em}
+.lede{margin:16px auto 0;color:var(--ink-2);max-width:420px}
+.lede b{color:var(--ink);font-weight:600}
+.hero .meta{margin-top:12px;display:flex;flex-direction:column;gap:6px;align-items:center}
+.hero .meta span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:6px;height:6px;border-radius:50%;background:#18a34a;display:inline-block}
 </style>
-<div class="room" id="room"><div class="torch" aria-hidden="true"></div>
-<section class="sec" id="work"><h2>Up on my wall</h2><p class="lead">Small things I've designed and built.</p>
-<div class="wall">
-<article class="work big" style="--r:-.8deg"><div class="frame"><img src="img/work/kiko.webp" alt="Kiko peeking over a laptop on her website, with a Claude Code message on screen" width="960" height="600" loading="lazy"></div>
-<h3><a href="https://kiko-khaki.vercel.app/">Kiko</a></h3><p>A red panda who lives on your Mac desktop. She naps when you step away, dances to real songs, and runs over when Claude Code, Gemini CLI or Codex finish a task. Free and open source.</p><p class="made">Swift, SwiftUI and AppKit, for macOS 13 and up</p><span class="go" aria-hidden="true">Get Kiko for Mac</span></article><article class="work drop" style="--r:1.1deg"><div class="frame"><img src="img/work/lazythrow.webp" alt="Lazy Throw: a boy in a gaming chair aiming a banana peel at a bin, with Kiko the red panda watching" width="960" height="600" loading="lazy"></div>
-<h3><a href="https://lazy-throw.vercel.app/">Lazy Throw</a></h3><p>Throw rubbish into a bin without ever leaving your gaming chair. 16 levels, from the ground floor to outer space, plus an endless mode.</p><p class="made">A browser game in JavaScript and canvas</p><span class="go" aria-hidden="true">Play Lazy Throw</span></article><article class="work " style="--r:-1.2deg"><div class="frame"><img src="img/work/pissandmiss.webp" alt="Piss and Miss: a cartoon boy leaning back to aim over a shelf of bottles and into a toilet" width="960" height="600" loading="lazy"></div>
-<h3><a href="https://piss-and-miss-azure.vercel.app/">Piss and Miss</a></h3><p>A very silly, very hard toilet aiming game. 12 bathrooms, including a moving train and a space station, and no aiming guide to help you.</p><p class="made">A browser game in JavaScript and canvas</p><span class="go" aria-hidden="true">Play Piss and Miss</span></article><article class="work big drop" style="--r:.7deg"><div class="frame"><img src="img/work/retro.webp" alt="Retro Camera: a brown instant camera on a wooden desk with a polaroid" width="960" height="600" loading="lazy"></div>
-<h3><a href="https://retrocymera.vercel.app/index.html">Retro Camera</a></h3><p>A vintage camera in your browser. Press the shutter, wait for the print, then pick a filter, make a film-strip collage or pin your favourites to a shared gallery.</p><p class="made">A web app in JavaScript with the Camera API</p><span class="go" aria-hidden="true">Open Retro Camera</span></article><article class="work third" style="--r:-.9deg"><div class="frame"><img src="img/work/realestate.webp" alt="Real Estate Nepal sign-in page with a modern house" width="960" height="600" loading="lazy"></div>
-<h3><a href="https://real-estate-nepal.vercel.app/">Real Estate Nepal</a></h3><p>Find, buy, rent or list property across Nepal.</p><p class="made">A full-stack listings site</p><span class="go" aria-hidden="true">Visit Real Estate Nepal</span></article><article class="work third" style="--r:.8deg"><div class="frame"><img src="img/work/etea.webp" alt="E-Tea Nepal home page: bringing Nepal's best tea to your doorstep" width="960" height="600" loading="lazy"></div>
-<h3><a href="https://e-tea-nepal.vercel.app/">E-Tea Nepal</a></h3><p>A tea shop with many sellers. Buyers shop, sellers run their stock, and admins look after it all, with payments built in.</p><p class="made">A full-stack, multi-vendor shop</p><span class="go" aria-hidden="true">Visit E-Tea Nepal</span></article><article class="work third" style="--r:-.6deg"><div class="frame"><div class="cert" aria-hidden="true"><svg viewBox="0 0 80 90" fill="none"><path d="m26 52-9 32 13-6 8 11 5-30M54 52l9 32-13-6-8 11-5-30" fill="#a96bff"/><circle cx="40" cy="34" r="28" fill="#6d2cf5"/><circle cx="40" cy="34" r="21" stroke="#ffc94a" stroke-width="3"/><path d="m30 35 7 7 14-15" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>TutorMark</b><span>Verified peer tutor</span></div></div>
-<h3>TutorMark</h3><p>Students teach each other and earn signed, verifiable badges and credits for it.</p><p class="made">My final-year research project, 2026</p></article>
+<style>
+.hero h1.hh{font-size:clamp(38px,10vw,64px);margin-bottom:22px;white-space:nowrap;line-height:1;letter-spacing:-.045em;margin-top:26px}
+.hh .hi{font-size:.42em;font-weight:500;letter-spacing:-.01em;color:var(--ink-3);margin-right:.35em;vertical-align:.35em}
+.nmw{position:relative;display:inline-block;outline:none;cursor:default}
+.hh mark{padding:0 .08em;border-radius:6px}
+.hh .fancy{position:relative;display:inline-block;font:600 1.35em/0.8 Caveat,cursive;letter-spacing:0;vertical-align:-.06em}
+.hh .fancy svg{position:absolute;left:0;right:0;bottom:-.12em;width:100%;height:.2em}
+.av{position:relative;display:inline-block;width:.8em;height:.8em;vertical-align:-.07em;margin-right:.2em}
+.ring{position:absolute;inset:0;border-radius:50%;background:#e9e8ea;overflow:hidden;box-shadow:0 0 0 2.5px #fff,0 3px 10px rgba(0,0,0,.15);transition:background .35s var(--ease),transform .45s var(--ease)}
+.ring img{position:absolute;left:50%;bottom:-6%;width:96%;transform:translateX(-50%);transition:transform .45s var(--ease)}
+.nmw:hover .ring,.nmw:focus-visible .ring,.nmw.on .ring{background:#ffe066;transform:scale(1.12) rotate(-8deg)}
+.nmw:hover .ring img,.nmw:focus-visible .ring img,.nmw.on .ring img{transform:translateX(-50%) translateY(-4%) scale(1.06)}
+</style>
+<section class="hero">
+<span class="live"><span aria-hidden="true">🐾</span>new: kiko for mac · <a href="https://kiko-khaki.vercel.app/">meet her ↗</a></span>
+<h1 class="hh"><span class="hi">hi, i'm</span><span class="fancy">shreeyjan.<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 50 4, 120 4, 197 10" fill="none" stroke="#ffd000" stroke-width="6" stroke-linecap="round"/></svg></span></h1>
+<p class="lede"><b>frontend developer</b> who builds <b>small, playful apps</b> that feel like real objects.</p>
+<div style="margin-top:24px"><a class="pill pill-dark" href="#work">see my work</a></div>
+<div class="meta"><span>student at ravensbourne · based in the uk</span><span><i class="dot"></i>open to graduate roles &amp; freelance</span></div>
+<style>
+.hero{position:relative}
+.lan{position:absolute;left:min(calc(50% + 420px),calc(100% - 100px));top:0;width:0;height:0;z-index:5}
+.swing{position:absolute;left:0;top:0;transform-origin:0 0;--L:120px}
+.strap{position:absolute;left:-7px;top:0;width:14px;height:var(--L);border-radius:3px;background:repeating-linear-gradient(180deg,#1d1d1f 0 18px,#2a2a2c 18px 36px);box-shadow:inset -3px 0 0 rgba(255,255,255,.06)}
+.clip{position:absolute;left:-15px;top:calc(var(--L) - 8px);width:30px;height:16px;border-radius:5px;background:linear-gradient(#e2e2e2,#a9a9a9);box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.badge{position:absolute;left:-75px;top:calc(var(--L) + 2px);width:150px;height:200px;border-radius:16px;overflow:hidden;background:#ffe066;box-shadow:0 0 0 .5px rgba(0,0,0,.1),0 22px 44px -18px rgba(0,0,0,.4);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.badge:active{cursor:grabbing}
+.badge .slot{position:absolute;top:9px;left:50%;width:34px;height:6px;margin-left:-17px;border-radius:3px;background:rgba(0,0,0,.12);z-index:2}
+.badge .nm{position:absolute;left:12px;top:20px;font:600 32px/1 Caveat,cursive;color:#000;letter-spacing:-.01em;white-space:nowrap;z-index:1}
+.badge img{position:absolute;right:-6px;bottom:0;width:124px;pointer-events:none;-webkit-user-drag:none}
+.badge .rl{position:absolute;left:12px;bottom:10px;font-size:9.5px;font-weight:600;background:#ffe066;border-radius:99px;padding:3px 9px;z-index:1}
+.badge:focus-visible{outline:2px solid #0a64d9;outline-offset:3px}
+.lan .hint{position:absolute;left:-58px;top:342px;font:600 18px Caveat,cursive;color:rgba(0,0,0,.55);white-space:nowrap;transition:opacity .4s}
+@media (max-width:860px){.lan{position:relative;left:auto;top:0;margin:28px auto 0;width:0;height:360px}.lan .swing{--L:100px}.lan .hint{display:none}.lan::before{content:"";position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.1),0 2px 4px rgba(0,0,0,.12);z-index:2}}
+</style>
+<style>.lan::after{content:"";position:absolute;left:-8px;top:-8px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.1),0 2px 4px rgba(0,0,0,.12);z-index:2}@media (max-width:860px){.lan{height:330px}}</style>
+<div class="lan" id="lan" aria-label="shreeyjan's name badge">
+<div class="swing" id="swing">
+<div class="strap"></div><div class="clip"></div>
+<div class="badge" id="badge" tabindex="0" role="img" aria-label="name badge: shreeyjan, frontend dev. drag or use arrow keys to swing it"><span class="slot"></span><span class="nm">shreeyjan.</span><img src="img/me-cut.png" alt="" draggable="false"></div>
 </div>
-<div class="bench"><h3>Still just ideas</h3><ul class="stickies"><li style="--c:#ffd76a;--r:-1.4deg"><b>Group Chat Wrapped</b>Wrapped-style awards for your group chat.</li><li style="--c:#cda6ff;--r:.9deg"><b>Procrastination Dungeon</b>Your to-do list as an RPG.</li><li style="--c:#ffab91;--r:-.7deg"><b>Teach me, I'm clueless</b>Learn by explaining things to a confused AI.</li></ul></div>
+<span class="hint" id="hint">grab &amp; swing me ↑</span>
+</div>
 </section>
-<section class="sec how" id="how"><div><h2>How I work</h2><p class="lead">I like software that feels like a real object. A camera you want to press. A folder you want to open.</p>
-<ol class="steps"><li><div><b>Sketch the flow</b>I draw the diagrams myself before I write any code.</div></li><li><div><b>Build it small</b>The smallest version that proves the idea works.</div></li><li><div><b>Live with it</b>If it survives a week on my own phone, it's worth polishing.</div></li></ol></div>
-<div class="shelf"><p>What I use</p><ul class="books"><li style="width:94%;margin-left:1%"><svg viewBox="0 0 24 24" fill="none" stroke="#ff9d6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg><b>HTML, CSS and JavaScript</b><span>for the web</span></li><li style="width:88%;margin-left:5%"><svg viewBox="0 0 24 24" fill="none" stroke="#4fb4ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg><b>React Native and TypeScript</b><span>for apps</span></li><li style="width:80%;margin-left:2%"><svg viewBox="0 0 24 24" fill="none" stroke="#ffc94a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17 10 11 4 5M12 19h8"/></svg><b>Python</b><span>for back-end experiments</span></li><li style="width:91%;margin-left:7%"><svg viewBox="0 0 24 24" fill="none" stroke="#ff7a9c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><b>Swift and SwiftUI</b><span>for Mac apps</span></li><li style="width:84%;margin-left:3%"><svg viewBox="0 0 24 24" fill="none" stroke="#5fe0b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4a3 3 0 0 1 3 3V14"/></svg><b>draw.io</b><span>for diagrams and flows</span></li><li style="width:97%;margin-left:0%"><svg viewBox="0 0 24 24" fill="none" stroke="#c08bff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg><b>Claude</b><span>my pair programmer</span></li></ul></div></section>
-<section class="sec" id="about"><div class="letter"><h2>Why I build things</h2>
-<p>Hey, I'm Shreejan. Most people know me as Shreeyjan.</p>
-<p>I'm a student at Ravensbourne, and I spend most of my free time building small web apps, usually from something that annoyed me that week.</p>
-<p>Retro Camera started because every photo app felt the same. I wanted one that felt like holding an actual camera: press the button, wait for the photo, keep the good ones.</p>
-<p>Outside code, I have a soft spot for football, stories that stay with you, and a certain number 10 from Rosario.</p>
-<p>Next, I want to join a product team where I can design and ship things people use every day, and keep building my own ideas on the side.</p>
-<p class="sig">Shreejan</p><p>Frontend developer and student</p></div></section>
-<section class="sec faq" id="faq"><h2>Questions, answered</h2><div><details><summary>Who are you?<svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></summary><p>Shreejan Bhattarai, also known as Shreeyjan. A frontend developer and UI enthusiast, currently a student at Ravensbourne.</p></details><details><summary>What are you working on right now?<svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></summary><p>Finishing my TutorMark research project and polishing Kiko, my red panda Mac app. Then more small, playful apps.</p></details><details><summary>What tools do you use?<svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></summary><p>HTML, CSS and JavaScript for the web, React Native and TypeScript for apps, Swift for Mac apps, Python for back-end experiments, draw.io for diagrams, and Claude as my pair programmer.</p></details><details><summary>Are you open to work?<svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></summary><p>Yes. I'm open to graduate frontend and UI roles, internships, and small freelance projects.</p></details><details><summary>How do I reach you?<svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></summary><p>Email is quickest: <a href="mailto:shreeyjan@gmail.com">shreeyjan@gmail.com</a>. I'm also on GitHub, LinkedIn and Instagram.</p></details><details><summary>Messi or Ronaldo?<svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></summary><p>Messi. Always. No further questions.</p></details></div></section>
-<section class="end" id="contact"><p class="ten">You made it this far. There's one more thing I care about: <a href="10.html">a little something for the number 10</a>.</p>
-<h2>Let's build something together</h2><p class="lead">Got an idea, a role or a question? My inbox is open.</p>
-<div class="btns"><a class="btn go" href="mailto:shreeyjan@gmail.com">Email me</a><button class="btn" id="copy" type="button" aria-live="polite">Copy shreeyjan@gmail.com</button></div>
-<div class="sleep"><span class="z" aria-hidden="true">z</span><span class="z" aria-hidden="true">z</span><span class="z" aria-hidden="true">z</span><div class="say" id="shh2" aria-hidden="true">five more minutes</div><button id="panda2" aria-label="Kiko, still asleep"><img src="img/room/kiko.webp" alt="" width="784" height="540" loading="lazy"></button></div>
-<footer class="desk"><nav aria-label="Elsewhere"><a href="https://github.com/Shreey001">GitHub</a><a href="https://www.linkedin.com/in/shreejan-bhattarai/">LinkedIn</a><a href="https://www.instagram.com/i_am_shreey001">Instagram</a></nav><small>© 2026 Shreejan Bhattarai</small></footer></section>
+
+<style>
+.finder{max-width:880px;margin:40px auto 0;padding:0 32px}
+.win{background:var(--surface);border-radius:12px;box-shadow:0 0 0 .5px rgba(0,0,0,.12),0 22px 60px -20px rgba(0,0,0,.25);overflow:hidden;text-align:left;transition:transform .35s var(--ease),opacity .35s var(--ease);transform-origin:50% 100%}
+.win.gone{transform:scale(.5) translateY(200px);opacity:0}
+.tb{display:flex;align-items:center;gap:10px;height:48px;padding:0 14px;border-bottom:1px solid var(--line);background:#fbfbfb}
+.lights{display:flex;gap:8px}
+.lights button{width:12px;height:12px;border-radius:50%;border:0;padding:0;cursor:pointer;display:grid;place-items:center;font-size:9px;line-height:1;color:transparent;font-weight:700;position:relative}
+.lights button::after{content:"";position:absolute;inset:-16px -4px}
+.lights:hover button,.lights button:focus-visible{color:rgba(0,0,0,.5)}
+.ttl{font-size:13px;font-weight:600;margin-right:auto;margin-left:10px}
+.seg{display:flex;gap:2px}
+.seg button{border:0;background:transparent;border-radius:6px;width:30px;height:26px;display:grid;place-items:center;cursor:pointer;color:#6b6b6b}
+.seg button[aria-pressed=true]{background:var(--fill);color:#000}
+.search{display:flex;align-items:center;gap:6px;background:var(--fill);border-radius:7px;padding:0 8px;height:28px}
+.search input{border:0;background:transparent;font:16px var(--font);width:110px;outline:none;transform:scale(.8125);transform-origin:left center;margin-right:-20px}
+.body{display:flex;height:230px}
+.side{width:170px;flex:none;padding:10px 8px;background:#f6f6f6;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:1px}
+.side small{font-size:11px;font-weight:600;color:#8e8e93;padding:8px 10px 4px}
+.side button{display:flex;align-items:center;gap:8px;border:0;background:transparent;text-align:left;padding:5px 10px;border-radius:6px;cursor:pointer;font-size:13px;color:#1d1d1f;min-height:28px}
+.side button[aria-current=true]{background:rgba(0,0,0,.07)}
+.side svg{width:15px;height:13px;flex:none}
+.pane{flex:1;display:flex;flex-direction:column}
+.list{flex:1;overflow:auto;padding:4px 8px;outline:none}
+.row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.6fr) 90px;gap:12px;align-items:center;padding:5px 10px;border-radius:6px;font-size:13px;cursor:default;user-select:none;color:#1d1d1f}
+.row:nth-child(even):not(.head){background:#f8f8f8}
+.row.head{font-size:11px;color:#8e8e93;font-weight:500;position:sticky;top:0;background:#fff;z-index:1}
+.row .n{display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .w,.row .d{color:#6e6e73;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fi{width:20px;height:17px;flex:none}
+.row.sel,.row.sel:nth-child(even){background:var(--sel);color:#fff}
+.row.sel .w,.row.sel .d{color:rgba(255,255,255,.8)}
+.list:not(:focus) .row.sel{background:#dcdcdc;color:#1d1d1f}
+.list:not(:focus) .row.sel .w,.list:not(:focus) .row.sel .d{color:#6e6e73}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:4px;padding-top:8px}
+.ico{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border-radius:8px;text-align:center;font-size:12px;user-select:none}
+.ico .fi{width:56px;height:48px}
+.ico span{padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.ico.sel{background:rgba(0,0,0,.06)}.ico.sel span{background:var(--sel);color:#fff}
+.status{display:flex;justify-content:space-between;gap:10px;padding:6px 14px;border-top:1px solid var(--line);font-size:11px;color:#8e8e93}
+.empty{padding:40px 10px;text-align:center;color:#8e8e93;font-size:13px}
+.dock{display:flex;justify-content:center;padding:20px 0}
+.dock[hidden]{display:none}
+.fhint{margin:14px 0 0;text-align:center}
+.ql{position:fixed;inset:0;background:rgba(0,0,0,.25);display:grid;place-items:center;padding:16px;z-index:60;animation:fd .2s}
+.ql[hidden]{display:none}
+.qlbox{width:min(420px,100%);background:#fff;border-radius:14px;box-shadow:0 30px 80px -20px rgba(0,0,0,.4);overflow:hidden;animation:pp .25s var(--ease)}
+@keyframes fd{from{opacity:0}}@keyframes pp{from{transform:scale(.94);opacity:0}}
+.qlbar{display:flex;align-items:center;justify-content:space-between;height:40px;padding:0 10px 0 14px;background:#fbfbfb;border-bottom:1px solid var(--line);font-size:12px;font-weight:600;color:var(--ink-2)}
+.qlbar button{border:0;background:var(--fill);border-radius:6px;width:28px;height:28px;cursor:pointer}
+.qlin{padding:24px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+.qlin .fi{width:72px;height:60px}
+.qlin h3{margin:6px 0 0;font:600 20px/1.2 var(--display);letter-spacing:-.02em}
+.qlin p{margin:0;color:var(--ink-2);font-size:14px}
+@media (max-width:480px){.nav a.opt{display:none}}
+@media (max-width:700px){.side{display:none}.row{grid-template-columns:minmax(0,1fr) 70px}.row .w{display:none}.search input{width:70px}.finder{padding:0 16px}}
+</style>
+<section class="finder fade" id="finder" aria-label="projects finder">
+<div class="win" id="win">
+<div class="tb">
+<div class="lights"><button id="bClose" style="background:#ff5f57" aria-label="close window">×</button><button id="bMin" style="background:#febc2e" aria-label="minimise window">−</button><button id="bZoom" style="background:#28c840" aria-label="zoom window">+</button></div>
+<span class="ttl" id="ttl">projects</span>
+<div class="seg" role="group" aria-label="view"><button id="vList" aria-pressed="true" aria-label="list view"><svg width="14" height="12" viewBox="0 0 16 14" aria-hidden="true"><path d="M1 2h14M1 7h14M1 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button id="vIcon" aria-pressed="false" aria-label="icon view"><svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1h5v5H1zM8 1h5v5H8zM1 8h5v5H1zM8 8h5v5H8z" fill="currentColor"/></svg></button></div>
+<label class="search"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="#8e8e93" stroke-width="2.6"/><path d="m15.5 15.5 6 6" stroke="#8e8e93" stroke-width="2.6" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="search" aria-label="search this folder"></label>
 </div>
+<div class="body">
+<div class="side" id="side"><small>favourites</small></div>
+<div class="pane"><div class="list" id="list" tabindex="0" role="listbox" aria-label="files"></div><div class="status"><span id="count"></span><span id="crumb"></span></div></div>
+</div>
+</div>
+<div class="dock" id="dock" hidden><button class="pill pill-light" id="reopen">reopen finder</button></div>
+<p class="meta fhint" id="fhint">double-click a file to preview it</p>
+</section>
+
+<div class="ql" id="ql" hidden role="dialog" aria-modal="true" aria-labelledby="qlname"><div class="qlbox"><div class="qlbar"><span>quick look</span><button id="qlx" aria-label="close quick look">×</button></div><div class="qlin" id="qlin"></div></div></div>
+
+<style>
+.works{max-width:560px;margin:32px auto 0;text-align:left;padding:4px 0}
+.wk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px;align-items:center;padding:14px 20px;text-decoration:none;color:inherit}
+.works>*+*{border-top:1px solid var(--line)}
+.wk b{font-weight:600;font-size:15px}
+.wk p{margin:2px 0 0;color:var(--ink-2);font-size:14px}
+.wk span{font-size:12px;color:var(--ink-3);white-space:nowrap}
+a.wk:hover{background:#fafafa}
+a.wk .go{color:var(--ink);font-weight:600}
+/* hover a project to open it up: picture, a longer note and what it's built with */
+.wk .more{grid-column:1/-1;display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .35s cubic-bezier(.2,.7,.2,1),opacity .25s ease,margin .35s ease;margin-top:0}
+.wk .more>div{min-height:0;overflow:hidden}
+.wk .more img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:10px;box-shadow:0 0 0 1px var(--line),0 10px 24px -14px rgba(0,0,0,.35);margin-top:4px;background:#eee}
+.wk .more p{margin:12px 0 0;color:var(--ink-2);font-size:14px}
+.wk .tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+.wk .tags i{font-style:normal;font-size:11px;color:var(--ink-2);padding:3px 9px;border-radius:999px;background:#f2f2f2;box-shadow:0 0 0 1px var(--line)}
+.wk:hover .more,.wk:focus-visible .more,.wk:focus-within .more{grid-template-rows:1fr;opacity:1;margin-top:12px}
+@media (hover:none){.wk .more{grid-template-rows:1fr;opacity:1;margin-top:12px}}
+.lbl{max-width:560px;margin:28px auto 8px;text-align:left;font-size:12px;color:var(--ink-3);padding:0 4px}
+</style>
+<section id="work" class="wrap sec fade">
+<h2>selected <i>work</i>.</h2>
+<p class="sub">small things i've designed and built.</p>
+<div class="card works">
+<a class="wk" href="https://kiko-khaki.vercel.app/"><div><b>kiko</b><p>a red panda who lives on your mac desktop. she naps, dances to your songs and runs over when claude code is done. free and open source.</p></div><span class="go">mac app ↗</span><div class="more"><div><img src="img/work/kiko.webp" alt="kiko peeking over a laptop on her website, with a claude code message on screen" width="960" height="600" loading="lazy"><p>she walks your desktop, naps when you step away, dances only to real songs, and peeks out of the notch. when claude code, gemini cli or codex finish a task she runs over to tell you, and she can read and recap your notifications. she has her own sounds and a welcome guide.</p><div class="tags"><i>swift</i><i>swiftui</i><i>appkit</i><i>macos 13+</i><i>open source</i></div></div></div></a>
+<a class="wk" href="https://lazy-throw.vercel.app/"><div><b>lazy throw</b><p>a browser game about throwing rubbish into a bin without ever leaving your gaming chair.</p></div><span class="go">play ↗</span><div class="more"><div><img src="img/work/lazythrow.webp" alt="lazy throw: a boy in a gaming chair aiming a banana peel at a bin, with kiko the red panda watching" width="960" height="600" loading="lazy"><p>drag, aim and let go. 16 levels take you from the ground floor to outer space, past a guard cat, a cheeky parrot and a bin on a skateboard. miss, and kiko the red panda might help. there's an endless mode too.</p><div class="tags"><i>javascript</i><i>canvas</i><i>game</i></div></div></div></a>
+<a class="wk" href="https://piss-and-miss-azure.vercel.app/"><div><b>piss and miss</b><p>a very silly, very hard toilet aiming game for the browser.</p></div><span class="go">play ↗</span><div class="more"><div><img src="img/work/pissandmiss.webp" alt="piss and miss: a cartoon boy leaning back to aim over a shelf of bottles and into a toilet" width="960" height="600" loading="lazy"><p>set the angle, set the pressure, press go. 12 bathrooms, including a moving train and a space station, and no aiming guide to help you.</p><div class="tags"><i>javascript</i><i>canvas</i><i>game</i></div></div></div></a>
+<a class="wk" href="https://retrocymera.vercel.app/index.html"><div><b>retro camera</b><p>a vintage camera in your browser, with filters, collages and a public gallery.</p></div><span class="go">live ↗</span><div class="more"><div><img src="img/work/retro.webp" alt="retro camera: a brown instant camera on a wooden desk with a polaroid" width="960" height="600" loading="lazy"><p>press the shutter, wait for the print, then pick a retro filter, make film-strip collages or pin your favourites to a shared gallery.</p><div class="tags"><i>javascript</i><i>camera api</i><i>web app</i></div></div></div></a>
+<a class="wk" href="https://real-estate-nepal.vercel.app/"><div><b>real estate nepal</b><p>find, buy or rent property across nepal. full-stack listings site.</p></div><span class="go">live ↗</span><div class="more"><div><img src="img/work/realestate.webp" alt="real estate nepal sign-in page with a modern house" width="960" height="600" loading="lazy"><p>sign in to list a property or browse homes to buy or rent across nepal.</p><div class="tags"><i>full-stack</i><i>listings</i><i>auth</i></div></div></div></a>
+<a class="wk" href="https://e-tea-nepal.vercel.app/"><div><b>e-tea nepal</b><p>multi-vendor tea shop with buyer, seller and admin roles and payments.</p></div><span class="go">live ↗</span><div class="more"><div><img src="img/work/etea.webp" alt="e-tea nepal home page: bringing nepal's best tea to your doorstep" width="960" height="600" loading="lazy"><p>buyers shop teas from many sellers, sellers manage their own stock and orders, and admins look after the whole shop, with payments built in.</p><div class="tags"><i>full-stack</i><i>multi-vendor</i><i>payments</i></div></div></div></a>
+<div class="wk" tabindex="0"><div><b>tutormark</b><p>peer tutoring where students earn verifiable badges. my research project.</p></div><span>2026</span><div class="more"><div><p>students teach each other and earn signed, verifiable badges and credits for it. my final-year research project.</p><div class="tags"><i>research</i><i>verifiable badges</i></div></div></div></div>
+</div>
+<p class="lbl">on the bench</p>
+<div class="card works" style="margin-top:0">
+<div class="wk"><div><b>group chat wrapped</b><p>wrapped-style awards for your group chat.</p></div><span>concept</span></div>
+<div class="wk"><div><b>procrastination dungeon</b><p>your to-do list as an rpg.</p></div><span>concept</span></div>
+<div class="wk"><div><b>teach me, i'm clueless</b><p>learn by explaining things to a confused ai.</p></div><span>concept</span></div>
+</div>
+</section>
+
+<style>
+.notes{max-width:624px;margin:0 auto;text-align:left;padding:112px 32px 0}
+.note+.note{margin-top:48px}
+.nh{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
+.nh i{font-style:normal;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;background:var(--surface);box-shadow:0 0 0 1px var(--line);font-size:11px;font-weight:600}
+.note h3{margin:14px 0 0;font:500 20px/1.35 var(--display);letter-spacing:-.02em}
+.note p{margin:10px 0 0;color:var(--ink-2)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}
+.stats div{padding:16px}
+.stats b{display:block;font:600 24px/1.1 var(--display);letter-spacing:-.03em}
+.stats span{font-size:12px;color:var(--ink-3)}
+.feats{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:12px;font-size:14px}
+.feats li{display:flex;align-items:center;gap:12px}
+.feats svg{width:16px;height:16px;flex:none;color:var(--ink-2)}
+@media (max-width:560px){.stats{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="how" class="notes fade">
+<div class="note">
+<div class="nh"><i>1</i>what i do</div>
+<h3>i design and build small web apps that feel like real objects.</h3>
+<p>a camera you want to press. a folder you want to open. software doesn't have to look like a spreadsheet to be useful.</p>
+</div>
+<div class="note">
+<div class="nh"><i>2</i>how i work</div>
+<p>i sketch the flow first, draw the diagrams myself, then build the smallest version that proves the idea works.</p>
+<p>if it survives a week on my own phone, it's worth polishing.</p>
+<div class="stats"><div class="card"><b>4</b><span>apps shipped, one for the mac</span></div><div class="card"><b>1</b><span>research project</span></div><div class="card"><b>3</b><span>ideas on the bench</span></div></div>
+</div>
+<div class="note">
+<div class="nh"><i>3</i>what i use</div>
+<ul class="feats">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>html, css and javascript for the web</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg>react native and typescript for apps</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17 10 11 4 5M12 19h8"/></svg>python for back-end experiments</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>swift and swiftui for mac apps</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4a3 3 0 0 1 3 3V14"/></svg>draw.io for diagrams and flows</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg>claude as my pair programmer</li>
+</ul>
+</div>
+</section>
+
+<style>
+.fn{max-width:560px;margin:32px auto 0;text-align:left;overflow:hidden;box-shadow:0 0 0 .5px rgba(0,0,0,.1),0 22px 50px -24px rgba(0,0,0,.25)}
+.fnbar{position:relative;display:flex;align-items:center;justify-content:center;height:38px;background:#f6f5f2;border-bottom:1px solid var(--line);font-size:12px;font-weight:600;color:var(--ink-2)}
+.fnbar .tl{position:absolute;left:14px;display:flex;gap:7px}.fnbar .tl i{width:11px;height:11px;border-radius:50%}
+.fnin{padding:24px 28px 8px;display:flex;flex-direction:column;gap:14px;color:#1d1d1f}
+.fnin p{margin:0}
+.sign{padding:8px 28px 24px;display:flex;flex-direction:column}
+.sign b{font:600 34px/1 Caveat,cursive}
+.sign span{font-size:12px;color:var(--ink-3);margin-top:4px}
+</style>
+<section id="about" class="wrap sec fade">
+<h2>why i <i>build</i> things.</h2>
+<div class="card fn">
+<div class="fnbar"><span class="tl" aria-hidden="true"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></span>notes</div>
+<div class="fnin">
+<p>hey, i'm shreejan 👋 most people know me as shreeyjan.</p>
+<p>i'm a student at ravensbourne, and i spend most of my free time building small web apps, usually from something that annoyed me that week.</p>
+<p>retro camera started because every photo app felt the same. i wanted one that felt like holding an actual camera: press the button, wait for the photo, keep the good ones.</p>
+<p>outside code, i have a soft spot for football, stories that stay with you, and a certain number 10 from rosario.</p>
+<p>next, i want to join a product team where i can design and ship things people use every day, and keep building my own ideas on the side.</p>
+</div>
+<div class="sign"><b>shreeyjan</b><span>frontend developer · student</span></div>
+</div>
+</section>
+
+<style>
+.faq{max-width:560px;margin:32px auto 0;text-align:left;padding:4px 0}
+.faq details+details{border-top:1px solid var(--line)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 20px;font-size:14px;cursor:pointer;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:18px;line-height:1;color:var(--ink-2);transition:transform .25s var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0;padding:0 20px 16px;font-size:14px;color:var(--ink-2)}
+</style>
+<section id="faq" class="wrap sec fade">
+<h2>questions, <i>answered</i>.</h2>
+<div class="card faq">
+<details><summary>who are you?</summary><p>shreejan bhattarai, also known as shreeyjan. a frontend developer and ui enthusiast, currently a student at ravensbourne.</p></details>
+<details><summary>what are you working on right now?</summary><p>finishing my tutormark research project and polishing kiko, my red panda mac app. then more small, playful apps.</p></details>
+<details><summary>what tools do you use?</summary><p>html, css and javascript for the web, react native and typescript for apps, swift for mac apps, python for back-end experiments, draw.io for diagrams, and claude as my pair programmer.</p></details>
+<details><summary>are you open to work?</summary><p>yes. i'm open to graduate frontend and ui roles, internships, and small freelance projects.</p></details>
+<details><summary>how do i reach you?</summary><p>email is quickest: shreeyjan@gmail.com. i'm also on github, linkedin and instagram.</p></details>
+<details><summary>messi or ronaldo?</summary><p>messi. always. ⚽ no further questions.</p></details>
+</div>
+</section>
+
+<style>
+.ending{padding:112px 32px 0;text-align:center}
+.ending h2{font-size:40px;line-height:1.1;letter-spacing:-.03em}
+.ending .row2{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:24px}
+</style>
+<p class="secret fade"><span>you made it this far.</span><span>there's one more thing i care about.</span><a href="10.html">a little something for the number 10 ↗</a></p>
+<style>.secret{margin:72px auto 0;max-width:420px;padding:0 24px;text-align:center;font-size:13px;color:rgba(0,0,0,.4);display:flex;flex-direction:column;gap:2px}.secret a{margin-top:6px;color:rgba(0,0,0,.56);text-decoration-color:rgba(0,0,0,.2);text-underline-offset:3px}.secret a:hover{color:#000;text-decoration-color:#ffe066}</style>
+<section id="contact" class="ending fade">
+<h2>let's build<br>something <i>together</i>.</h2>
+<p class="sub">got an idea, a role or a question? my inbox is open.</p>
+<div class="row2"><a class="pill pill-dark" href="mailto:shreeyjan@gmail.com">email me</a><button class="pill pill-light" id="copy" type="button">copy email</button></div>
+<p class="meta" style="margin-top:12px">shreeyjan@gmail.com</p>
+</section>
 </main>
+
+<style>
+.foot{padding:64px 24px 0;text-align:center;font-size:12px;color:var(--ink-3);overflow:hidden}
+.foot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px}
+.foot nav a{text-underline-offset:3px;text-decoration-color:rgba(0,0,0,.2)}
+.mark-big{font:700 clamp(80px,19vw,240px)/.8 var(--display);letter-spacing:-.06em;color:rgba(0,0,0,.045);margin-top:40px;user-select:none;white-space:nowrap}
+</style>
+<footer class="foot">
+<nav aria-label="elsewhere"><a href="https://github.com/Shreey001">github</a>·<a href="https://www.linkedin.com/in/shreejan-bhattarai/">linkedin</a>·<a href="https://www.instagram.com/i_am_shreey001">instagram</a>·<a href="https://retrocymera.vercel.app/index.html">retro camera</a>·<a href="https://kiko-khaki.vercel.app/">kiko</a>·<span>© 2026 shreejan bhattarai</span></nav>
+<div class="mark-big" aria-hidden="true">shreeyjan</div>
+</footer>
+
 <script>
 {
-const $=i=>document.getElementById(i),nav=$('nav'),room=$('room'),links=[...nav.querySelectorAll('a')],parts=links.map(a=>document.querySelector(a.getAttribute('href')));
-const spy=()=>{let on=0;parts.forEach((p,i)=>{if(i&&p.getBoundingClientRect().top<innerHeight*.45)on=i});if(innerHeight+scrollY>document.documentElement.scrollHeight-60)on=links.length-1;links.forEach((a,i)=>i===on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));nav.classList.toggle('down',scrollY>40)};
-addEventListener('scroll',spy,{passive:true});addEventListener('resize',spy);spy();
-room.addEventListener('pointermove',e=>{const r=room.getBoundingClientRect();room.style.setProperty('--x',e.clientX-r.left+'px');room.style.setProperty('--y',e.clientY-r.top+'px')},{passive:true});
-let t;$('panda2').onclick=()=>{$('shh2').classList.add('on');clearTimeout(t);t=setTimeout(()=>$('shh2').classList.remove('on'),2200)};
-const c=$('copy'),mail='shreeyjan@gmail.com';c.onclick=async()=>{try{await navigator.clipboard.writeText(mail);c.textContent='Copied'}catch(e){c.textContent=mail}setTimeout(()=>c.textContent='Copy '+mail,2000)};
+const $ = id => document.getElementById(id);
+const icon = {
+  folder: c => `<svg class="fi" viewBox="0 0 26 22" aria-hidden="true"><path d="M1 4a3 3 0 0 1 3-3h6l3 3h9a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3z" fill="${c}"/><path d="M1 8h24" stroke="rgba(0,0,0,.1)"/></svg>`,
+  doc: c => `<svg class="fi" viewBox="0 0 22 26" aria-hidden="true"><path d="M2 3a2 2 0 0 1 2-2h9l7 7v15a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z" fill="#fff" stroke="#c7c7cc"/><path d="M13 1v7h7" fill="none" stroke="#c7c7cc"/><path d="M6 13h10M6 17h10M6 21h6" stroke="${c}" stroke-width="1.6"/></svg>`,
+  link: c => `<svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="${c}"/><path d="M10.5 13.5l3-3M9.5 11 8 12.5a2.5 2.5 0 0 0 3.5 3.5l1.5-1.5M14.5 13l1.5-1.5a2.5 2.5 0 0 0-3.5-3.5L11 9.5" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`
+};
+const F = '#5aa9f5';
+const folders = {
+  projects: [
+    { n: 'kiko', t: 'folder', c: F, w: 'desktop pet for macos', d: 'dec 2026', desc: 'a red panda who walks your screen, naps, dances to music and alerts you when claude code, gemini or codex finish.', href: 'https://kiko-khaki.vercel.app/' },
+    { n: 'lazy-throw', t: 'folder', c: F, w: 'browser game', d: 'dec 2026', desc: 'throw rubbish into a bin without leaving your chair. 16 levels, an endless mode and a red panda who helps.', href: 'https://lazy-throw.vercel.app/' },
+    { n: 'piss-and-miss', t: 'folder', c: F, w: 'silly browser game', d: 'dec 2026', desc: 'a very hard toilet aiming game. 12 bathrooms, no aiming guide.', href: 'https://piss-and-miss-azure.vercel.app/' },
+    { n: 'retro-camera', t: 'folder', c: F, w: 'vintage camera in the browser', d: 'live', desc: 'snap photos, swap filters, make film-strip collages and pin them to a public gallery.', href: 'https://retrocymera.vercel.app/index.html' },
+    { n: 'real-estate-nepal', t: 'folder', c: F, w: 'property listings for nepal', d: 'live', desc: 'find, buy or rent property across nepal. full-stack listings site.', href: 'https://real-estate-nepal.vercel.app/' },
+    { n: 'e-tea-nepal', t: 'folder', c: F, w: 'multi-vendor tea shop', d: 'live', desc: 'buyers, sellers and admins, with order management and payments.', href: 'https://e-tea-nepal.vercel.app/' },
+    { n: 'tutormark', t: 'folder', c: F, w: 'peer tutoring with verifiable badges', d: 'dec 2026', desc: 'students earn signed, verifiable badges and credits for teaching each other.', go: '#work' },
+    { n: 'portfolio', t: 'folder', c: F, w: 'this website', d: 'today', desc: 'the page you are on.', go: '#top' }
+  ],
+  bench: [
+    { n: 'group-chat-wrapped', t: 'folder', c: F, w: 'wrapped for group chats', d: 'concept', desc: 'drop in a whatsapp export and get wrapped-style awards for your friends.', go: '#work' },
+    { n: 'procrastination-dungeon', t: 'folder', c: F, w: 'to-do list as an rpg', d: 'concept', desc: 'overdue tasks turn into boss fights.', go: '#work' },
+    { n: 'teach-me-im-clueless', t: 'folder', c: F, w: 'learn by teaching an ai', d: 'concept', desc: 'claude plays a confused student. you learn by explaining.', go: '#work' }
+  ],
+  notes: [
+    { n: 'why-i-build.txt', t: 'doc', c: '#8e8e93', w: 'a short note about me', d: 'dec 2026', desc: 'apps that feel like objects, built small first.', go: '#about' },
+    { n: 'how-i-work.txt', t: 'doc', c: '#8e8e93', w: 'sketch, build small, polish', d: 'dec 2026', desc: 'sketch the flow, build the smallest version, polish once it survives a week.', go: '#how' }
+  ],
+  links: [
+    { n: 'email', t: 'link', c: '#1d1d1f', w: 'shreeyjan@gmail.com', d: 'open', desc: 'the quickest way to reach me.', href: 'mailto:shreeyjan@gmail.com' },
+    { n: 'github', t: 'link', c: '#1d1d1f', w: 'github.com/Shreey001', d: 'open', desc: 'where my code lives.', href: 'https://github.com/Shreey001' },
+    { n: 'linkedin', t: 'link', c: '#0a66c2', w: 'shreejan-bhattarai', d: 'open', desc: 'work history and education.', href: 'https://www.linkedin.com/in/shreejan-bhattarai/' },
+    { n: 'instagram', t: 'link', c: '#e1306c', w: '@i_am_shreey001', d: 'open', desc: 'photos and the odd build log.', href: 'https://www.instagram.com/i_am_shreey001' }
+  ]
+};
+let openedAt = 0, cur = 'projects', sel = 0, view = 'list', q = '', shown = [];
+const list = $('list'), win = $('win');
+$('side').insertAdjacentHTML('beforeend', Object.keys(folders).map(k =>
+  `<button data-f="${k}" aria-current="${k === cur}"><svg viewBox="0 0 26 22" aria-hidden="true"><path d="M1 4a3 3 0 0 1 3-3h6l3 3h9a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3z" fill="none" stroke="${F}" stroke-width="2.2"/></svg>${k}</button>`).join(''));
+
+function render() {
+  shown = folders[cur].filter(it => !q || (it.n + ' ' + it.w).toLowerCase().includes(q));
+  if (sel >= shown.length) sel = shown.length - 1; if (sel < 0 && shown.length) sel = 0;
+  $('ttl').textContent = cur;
+  $('count').textContent = shown.length + (shown.length === 1 ? ' item' : ' items');
+  $('crumb').textContent = shown[sel] ? shown[sel].n : '';
+  document.querySelectorAll('#side button').forEach(b => b.setAttribute('aria-current', b.dataset.f === cur));
+  if (!shown.length) { list.innerHTML = `<div class="empty">no results</div>`; return; }
+  list.innerHTML = view === 'list'
+    ? `<div class="row head" aria-hidden="true"><span>name</span><span class="w">what it is</span><span class="d">updated</span></div>` + shown.map((it, i) => `<div class="row${i === sel ? ' sel' : ''}" role="option" id="fx${i}" aria-selected="${i === sel}" data-i="${i}"><span class="n">${icon[it.t](it.c)}${it.n}</span><span class="w">${it.w}</span><span class="d">${it.d}</span></div>`).join('')
+    : `<div class="grid">` + shown.map((it, i) => `<div class="ico${i === sel ? ' sel' : ''}" role="option" id="fx${i}" aria-selected="${i === sel}" data-i="${i}">${icon[it.t](it.c)}<span>${it.n}</span></div>`).join('') + `</div>`;
+  list.setAttribute('aria-activedescendant', 'fx' + sel);
 }
-</script>
-<script>
-{
-// The picture is 1211 x 1299, plus 760 of wall and desk added on its left for wide screens (x from -760).
-// scene: everything. behind: what shows when his head or finger moves away. mask: r head, g finger, b where "behind" is used.
-// move: r how much the head's motion applies, g Kiko's breath, b plant. eyes: r inside an eye, g 0 at the top lid to 1 at the bottom.
-const $=i=>document.getElementById(i),hero=$('hero'),cv=$('scene'),deco=$('deco'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const gl=cv.getContext('webgl',{antialias:false,alpha:false}),PW=1211,PH=1299;
-const tall=matchMedia('(max-width:760px),(max-aspect-ratio:88/100)');
-const load=s=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=s});
-// every line of code on the laptop: height, start and end, measured on the flattened screen
-const ROWS=[[20,0,127],[48,0,60],[104,11,90],[131,32,138],[158,42,259],[192,46,135],[223,48,108],[255,54,198],[287,54,334],[317,55,199],[346,54,133],[398,36,193],[428,36,326],[458,64,201],[488,57,206],[564,41,151],[607,67,295],[634,76,221],[661,58,368],[692,78,231],[721,44,182],[777,67,131],[806,49,151],[833,69,175],[865,83,320]];
-const vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}',fs=`precision highp float;
-uniform sampler2D scene,behind,mask,move,eyes,iris;uniform vec2 res,off,look,gaze,caret;uniform float scale,blink,breath,sway,tap,time,fade,on;uniform mat3 flat_;
-const vec2 S=vec2(1211.,1299.);
-vec3 pic(vec2 q){return texture2D(scene,clamp((q+vec2(760.,0.))/vec2(1971.,1299.),.0004,.9996)).rgb;}
-vec3 mv(vec2 q){return texture2D(move,clamp((q+vec2(760.,0.))/vec2(1971.,1299.),.001,.999)).rgb;}
-float bump(vec2 q,vec2 c,vec2 r){vec2 d=(q-c)/r;return exp(-dot(d,d));}
-vec2 turn(vec2 q,vec2 c,float a){vec2 d=q-c;return vec2(-a*d.y-a*a*.5*d.x,a*d.x-a*a*.5*d.y);}
-vec2 head(vec2 x){vec2 d=turn(x,vec2(915.,790.),look.x*.021)+look*vec2(5.,6.)+vec2(0.,breath*.35);d+=look*vec2(7.,6.)*bump(x,vec2(838.,625.),vec2(95.,105.));d-=look*vec2(4.,3.)*bump(x,vec2(1030.,510.),vec2(90.,130.));return d*mv(x).r;}
-vec4 irisAt(vec2 q,vec2 c,float k){vec2 u=(q-c)/(36.*k)+.5;if(u.x<0.||u.y<0.||u.x>1.||u.y>1.)return vec4(0.);return texture2D(iris,u);}
-float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}
-float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y);}
-void main(){vec2 px=vec2(gl_FragCoord.x,res.y-gl_FragCoord.y);vec2 q=(px-off)/scale;
- vec3 m=mv(q);vec2 b=q;b.x-=sway*m.b;b.y+=breath*m.g+breath*.45*bump(q,vec2(930.,930.),vec2(150.,130.));
- vec3 c=pic(b);
- if(q.x>415.&&q.x<1200.&&q.y>250.&&q.y<960.){
-  float near=texture2D(mask,q/S).b;if(near>.003)c=mix(c,texture2D(behind,q/S).rgb,near);
-  if(q.x<520.){vec2 h=q;for(int i=0;i<2;i++)h=q-turn(h,vec2(478.,914.),-tap*.075)*smoothstep(916.,876.,h.y);c=mix(c,pic(h),texture2D(mask,h/S).g);}
-  else if(q.x>640.&&q.y<835.){vec2 x=q;for(int i=0;i<3;i++)x=q-head(x);
-   vec3 h=pic(x);vec2 e=(x-vec2(760.,520.))/vec2(200.,100.);
-   if(e.x>0.&&e.y>0.&&e.x<1.&&e.y<1.){vec4 t=texture2D(eyes,e);if(t.r>.01){float left=step(x.x,845.);
-    vec2 r=gaze*vec2(gaze.x<0.?mix(13.,14.,left):mix(9.,5.,left),gaze.y<0.?6.:6.5);vec4 i=irisAt(x,mix(vec2(902.4,589.4),vec2(804.,555.),left)+r,mix(1.,.94,left));
-    vec3 w=mix(h,i.rgb/max(i.a,.001),i.a);w*=1.-smoothstep(.3,.0,t.g)*.28*i.a;
-    float shut=smoothstep(blink+.05,blink-.03,t.g)*step(.01,blink);vec3 skin=mix(mix(vec3(.72,.38,.29),vec3(.68,.34,.27),left),mix(vec3(.90,.58,.48),vec3(.86,.51,.43),left),t.g);
-    float lash=exp(-pow((t.g-blink)/.055,2.))*step(.01,blink);w=mix(w,skin,shut);w=mix(w,vec3(.09,.05,.07),lash*.95*smoothstep(1.2,.9,blink)+.9*smoothstep(.9,1.1,blink)*smoothstep(.8,.97,t.g));
-    h=mix(h,w,smoothstep(mix(.25,.02,smoothstep(.8,1.1,blink)),mix(.75,.3,smoothstep(.8,1.1,blink)),t.r));}}
-   c=mix(c,h,texture2D(mask,x/S).r);}
- }
- // the code types itself: hide what is not written yet
- if(q.x>280.&&q.x<490.&&q.y>600.&&q.y<850.){vec3 f=flat_*vec3(q,1.);vec2 k=f.xy/f.z;float in_=smoothstep(-6.,0.,k.x)*smoothstep(432.,424.,k.x)*smoothstep(2.,8.,k.y)*smoothstep(884.,878.,k.y);
-  float hid=max(smoothstep(caret.y+12.,caret.y+16.,k.y),step(abs(k.y-caret.y),14.)*smoothstep(caret.x-3.,caret.x+3.,k.x));c=mix(c,vec3(.102,.070,.231),hid*in_*on);
-  vec2 d=abs(k-caret-vec2(9.,0.));c=mix(c,vec3(.80,.66,1.),smoothstep(6.5,4.5,d.x)*smoothstep(13.,10.,d.y)*on*step(.45,fract(time*1.4)+step(.02,tap)));}
- // steam from the mug
- vec2 st=q-vec2(270.,992.);if(st.y<0.&&st.y>-190.&&abs(st.x)<90.){float up=-st.y;float x=st.x+sin(up*.035-time*.9)*up*.11+(noise(vec2(up*.03-time*.5,3.))-.5)*up*.3;
-  float n=noise(vec2(x*.055,up*.022-time*.42))*.65+noise(vec2(x*.12+7.,up*.05-time*.8))*.35;c+=vec3(.70,.55,.95)*.42*smoothstep(.36,.85,n)*exp(-pow(x/(20.+up*.13),2.))*smoothstep(0.,34.,up)*smoothstep(188.,60.,up);}
- c=mix(vec3(.047,.031,.125),c,fade>0.?smoothstep(fade*.1,fade,q.y):1.);
- gl_FragColor=vec4(c,1.);}`;
-let seen=true,going=false,U,W=1,H=1,s=1,ox=0,oy=0,D=1,fade=0,mx=.45,my=.45,lx=0,ly=0,gx=0,gy=0,idle=0,next=2,bl=0,twice=false,last=0,nod=9,tap=0,line=0,col=0,wait=1.2,fixed=null;
-function size(){const r=hero.getBoundingClientRect();W=r.width;H=r.height;D=Math.min(2,devicePixelRatio||1);cv.width=W*D;cv.height=H*D;
- if(tall.matches){s=W/1180;ox=W-PW*s;oy=H-1235*s;fade=330}
- else{const v=Math.max(1060,Math.min(PH,PW*H/W));s=Math.max(H/v,W/(PW+760));ox=W-PW*s;oy=-22*s*(PH-v)/239;fade=0;hero.style.setProperty('--u',s*(1+.35*Math.max(0,Math.min(1,(W/H-1.3)/.45)))+'px')}
- deco.style.transform=`translate(${ox}px,${oy}px) scale(${s})`;
- const put=(e,x,y,w,h)=>{const p=$(e).style;p.left=ox+x*s+'px';p.top=oy+y*s+'px';p.width=w*s+'px';p.height=h*s+'px'};put('panda',-80,800,345,215);put('hi',745,330,340,410);put('mac',215,590,330,270);put('ten',900,78,270,230)}
-function tex(n,img,u){const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+n);gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);for(const[k,v]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v);gl.uniform1i(U(u),n)}
-function type(dt,t){ // writes a line, breathes, writes the next; a finished screen rests a while, then starts again
- if(wait>0){wait-=dt;tap+=(0-tap)*Math.min(1,dt*10);return}
- if(line>=ROWS.length){line=0;col=ROWS[0][1];wait=.5;return}
- col+=dt*300;tap=Math.max(0,Math.sin(t*23))*(.6+.4*Math.sin(t*5.3));
- if(col>=ROWS[line][2]){line++;if(line>=ROWS.length){wait=16;return}const gap=ROWS[line][0]-ROWS[line-1][0];col=ROWS[line][1];wait=gap>45?.55:.1}}
-function frame(ms){const t=ms/1000,dt=Math.min(.05,Math.max(0,t-last));last=t;idle+=dt;nod+=dt;
- let tx=mx,ty=my;if(idle>5&&!calm){tx=.52+Math.sin(t*.55)*.42;ty=.48+Math.sin(t*.83+1)*.3} // quiet for a while: he looks around by himself
- const lim=v=>Math.max(-1,Math.min(1,v)),vx=lim((tx-(ox+860*s)/W)*W/(W*.45)),vy=lim((ty-(oy+575*s)/H)*H/(H*.45));
- const k=1-Math.pow(.006,dt),e=1-Math.pow(.00002,dt),g=Math.hypot(vx,vy)>1?1/Math.hypot(vx,vy):1;lx+=(vx-lx)*k;ly+=(vy-ly)*k;gx+=(vx*g-gx)*e;gy+=(vy*g-gy)*e;if(fixed){lx=gx=fixed[0];ly=gy=fixed[1]}
- next-=dt;if(!calm&&next<0){const q=-next/.2;bl=q<1?Math.sin(q*Math.PI):0;if(q>=1){bl=0;next=twice?2.4+Math.random()*3:Math.random()<.22?(twice=true,.12):2.4+Math.random()*3;if(next>1)twice=false}}
- if(!calm)type(dt,t);const dip=nod<1.1?Math.sin(nod/1.1*Math.PI*2)*1.1*(1-nod/1.1):0,f=(n,...v)=>gl['uniform'+v.length+'f'](U(n),...v),row=ROWS[Math.min(line,ROWS.length-1)];
- gl.viewport(0,0,cv.width,cv.height);f('res',cv.width,cv.height);f('off',ox*D,oy*D);f('scale',s*D);f('look',lx,ly+dip);f('gaze',gx,gy);f('blink',bl*1.16);f('breath',calm?0:Math.sin(t*1.5)*3);f('sway',calm?0:Math.sin(t*.9)*3+lx*1.5);f('tap',calm?0:tap);f('time',calm?0:t%600);f('fade',fade);f('on',calm?0:1);f('caret',line>=ROWS.length?row[2]:col,row[0]);gl.drawArrays(gl.TRIANGLES,0,3);
- for(const d of deco.children)if(d.dataset.d)d.style.translate=`${-lx*d.dataset.d}px ${-ly*d.dataset.d*.7+(calm?0:Math.sin(t*.9)*2)}px`;
- if(seen)requestAnimationFrame(frame);else going=false}
-const move=(x,y)=>{const r=hero.getBoundingClientRect();mx=(x-r.left)/r.width;my=(y-r.top)/r.height;idle=0};
-addEventListener('pointermove',e=>move(e.clientX,e.clientY));addEventListener('pointerdown',e=>move(e.clientX,e.clientY));
-const timer={},say=i=>{$(i).classList.add('on');clearTimeout(timer[i]);timer[i]=setTimeout(()=>$(i).classList.remove('on'),2200)};
-$('panda').onclick=()=>say('shh');$('hi').onclick=()=>{say('hey');nod=0;next=Math.min(next,.1)};$('mac').onclick=()=>{line=0;col=ROWS[0][1];wait=.3};
-line=ROWS.length;wait=2.5; // the screen starts full, clears, then he writes it again
-size();new ResizeObserver(size).observe(hero);
-const names={scene:'scene.webp',behind:'behind.webp',mask:'mask.png',move:'move.png',eyes:'eyes.png',iris:'iris.png'};
-Promise.all(Object.values(names).map(n=>load('img/room/'+n))).then(a=>{
- if(!gl){cv.style.background='url(img/room/scene.webp) right top/cover';return}
- const P=gl.createProgram();for(const[t,x]of[[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){const o=gl.createShader(t);gl.shaderSource(o,x);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));gl.attachShader(P,o)}
- gl.linkProgram(P);gl.useProgram(P);const m={};U=n=>m[n]??=gl.getUniformLocation(P,n);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const l=gl.getAttribLocation(P,'p');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
- gl.uniformMatrix3fv(U('flat_'),false,[3.234828,1.784112,-0.0005172723,-1.163084,4.460281,0.0002300248,-175.5167,-3484.372,1]);
- Object.keys(names).forEach((n,i)=>tex(i,a[i],n));going=true;requestAnimationFrame(frame);
- new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(seen&&!going){going=true;requestAnimationFrame(frame)}}).observe(hero);cv.classList.add('on');window.heroReady=true}).catch(e=>console.error('art did not load',e));
-window.heroTest={look(x,y){fixed=x===undefined?null:[x,y]},hold(v){next=99;bl=v},code(n){line=n;col=ROWS[n]?ROWS[n][1]+60:0;wait=99}};
+function select(i) {
+  if (i < 0 || i >= shown.length) return; sel = i;
+  list.querySelectorAll('[data-i]').forEach(el => { const on = +el.dataset.i === sel; el.classList.toggle('sel', on); el.setAttribute('aria-selected', on); });
+  $('crumb').textContent = shown[sel].n; list.setAttribute('aria-activedescendant', 'fx' + sel);
+  const el = $('fx' + sel); if (el) el.scrollIntoView({ block: 'nearest' });
+}
+function openQL(i) {
+  const it = shown[i]; if (!it) return;
+  const ext = it.href ? `<a class="pill pill-dark" href="${it.href}">open ↗</a>` : '';
+  const go = it.go ? `<button class="pill pill-light" id="qlgo">show on page</button>` : '';
+  $('qlin').innerHTML = `${icon[it.t](it.c)}<h3 id="qlname">${it.n}</h3><p>${it.desc}</p><p class="meta">${it.w} · ${it.d}</p><div style="display:flex;gap:8px;justify-content:center;margin-top:10px">${ext}${go}</div>`;
+  $('ql').hidden = false; openedAt = Date.now(); $('qlx').focus();
+  const g = $('qlgo'); if (g) g.addEventListener('click', () => { closeQL(); document.querySelector(it.go).scrollIntoView({ behavior: 'smooth' }); });
+}
+function closeQL() { $('ql').hidden = true; list.focus({ preventScroll: true }); }
+list.addEventListener('click', e => {
+  const r = e.target.closest('[data-i]'); if (!r) return; const i = +r.dataset.i;
+  if (i === sel && e.detail === 1 && list.dataset.armed === '1' && matchMedia('(pointer: coarse)').matches) { openQL(i); return; }
+  select(i); list.dataset.armed = '1'; list.focus({ preventScroll: true });
+});
+list.addEventListener('dblclick', e => { const r = e.target.closest('[data-i]'); if (r && $('ql').hidden) openQL(+r.dataset.i); });
+list.addEventListener('keydown', e => {
+  const cols = view === 'icon' ? Math.max(1, Math.floor((list.clientWidth - 16) / 108)) : 1, k = e.key;
+  if (k === 'ArrowDown') { e.preventDefault(); select(Math.min(shown.length - 1, sel + cols)); }
+  else if (k === 'ArrowUp') { e.preventDefault(); select(Math.max(0, sel - cols)); }
+  else if (k === 'ArrowRight' && view === 'icon') { e.preventDefault(); select(Math.min(shown.length - 1, sel + 1)); }
+  else if (k === 'ArrowLeft' && view === 'icon') { e.preventDefault(); select(Math.max(0, sel - 1)); }
+  else if (k === 'Enter' || k === ' ') { e.preventDefault(); openQL(sel); }
+});
+$('ql').addEventListener('click', e => { if (e.target.id === 'ql' && Date.now() - openedAt > 450) closeQL(); });
+$('ql').addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); closeQL(); } });
+$('qlx').addEventListener('click', closeQL);
+$('side').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; cur = b.dataset.f; sel = 0; q = ''; $('q').value = ''; render(); });
+$('q').addEventListener('input', e => { q = e.target.value.trim().toLowerCase(); sel = 0; render(); });
+const setView = v => { view = v; $('vList').setAttribute('aria-pressed', v === 'list'); $('vIcon').setAttribute('aria-pressed', v === 'icon'); render(); };
+$('vList').addEventListener('click', () => setView('list'));
+$('vIcon').addEventListener('click', () => setView('icon'));
+const hideWin = () => { win.classList.add('gone'); setTimeout(() => { win.hidden = true; $('dock').hidden = false; $('fhint').hidden = true; }, 340); };
+$('bClose').addEventListener('click', hideWin); $('bMin').addEventListener('click', hideWin);
+$('bZoom').addEventListener('click', () => { const f = $('finder'); f.style.maxWidth = f.style.maxWidth ? '' : '1160px'; });
+$('reopen').addEventListener('click', () => { $('dock').hidden = true; $('fhint').hidden = false; win.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => win.classList.remove('gone'))); });
+render();
+
+
+/* hanging badge */
+(() => {
+  const lan = $('lan'), sw = $('swing'), card = $('badge'), hint = $('hint');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let th = .07, om = 0, L0 = parseFloat(getComputedStyle(sw).getPropertyValue('--L')) || 150, L = L0, vl = 0;
+  let drag = null, last = performance.now(), sleeping = false;
+  const set = () => { sw.style.transform = `rotate(${-th}rad)`; sw.style.setProperty('--L', L + 'px'); };
+  const anchor = () => { const r = lan.getBoundingClientRect(); return { x: r.left, y: r.top }; };
+  card.addEventListener('pointerdown', e => {
+    card.setPointerCapture(e.pointerId); const a = anchor();
+    const dx = e.clientX - a.x, dy = e.clientY - a.y, d = Math.hypot(dx, dy);
+    drag = { off: d - L }; if (hint) hint.style.opacity = 0; wake();
+  });
+  card.addEventListener('pointermove', e => {
+    if (!drag) return; const a = anchor();
+    const dx = e.clientX - a.x, dy = Math.max(20, e.clientY - a.y);
+    const nt = Math.atan2(dx, dy), nl = Math.min(L0 * 1.6, Math.max(L0 * .7, Math.hypot(dx, dy) - drag.off));
+    om = (nt - th) * 30; th = nt; L = nl; set();
+  });
+  const up = () => { drag = null; };
+  card.addEventListener('pointerup', up); card.addEventListener('pointercancel', up);
+  card.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') { om -= 3; wake(); e.preventDefault(); }
+    if (e.key === 'ArrowRight') { om += 3; wake(); e.preventDefault(); }
+  });
+  function wake() { if (sleeping) { sleeping = false; last = performance.now(); requestAnimationFrame(step); } }
+  function step(now) {
+    const dt = Math.min(.032, (now - last) / 1000); last = now;
+    if (!drag) {
+      const g = 2600 / Math.max(60, L);
+      om += -g * Math.sin(th) * dt; om *= Math.pow(.25, dt); th += om * dt;
+      vl += (L0 - L) * 120 * dt; vl *= Math.pow(.02, dt); L += vl * dt;
+      set();
+      if (Math.abs(om) < .002 && Math.abs(th) < .002 && Math.abs(L - L0) < .2) { sleeping = true; th = 0; L = L0; set(); return; }
+    }
+    requestAnimationFrame(step);
+  }
+  set();
+  if (reduce) { th = 0; set(); sleeping = true; } else requestAnimationFrame(step);
+  addEventListener('resize', () => { L0 = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--x')) || (innerWidth <= 860 ? 100 : 120); L = L0; set(); });
+})();
+
+/* nav highlight */
+const links = [...document.querySelectorAll('.nav a[href^="#"]:not(.me)')];
+const secs = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const me = document.querySelector('.nav .me');
+const spy = () => { let on = null; secs.forEach((s, i) => { if (s.getBoundingClientRect().top < 160) on = links[i]; }); links.forEach(a => a.classList.toggle('on', a === on)); me.classList.toggle('on', !on); };
+addEventListener('scroll', spy, { passive: true }); spy();
+
+/* fade-in */
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { threshold: .1 }) : null;
+document.querySelectorAll('.fade').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+
+/* copy */
+const btn = $('copy');
+btn.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText('shreeyjan@gmail.com'); btn.textContent = 'copied'; } catch (e) { btn.textContent = 'shreeyjan@gmail.com'; }
+  setTimeout(() => { btn.textContent = 'copy email'; }, 2000);
+});
 }
 </script>
 </body>
