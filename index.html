@@ -161,10 +161,19 @@ html[data-theme=dark] .phero{--hi:#f7f2e6;}
    --c is his height in letter sizes; the size follows the window so everything fits on one screen */
 .phero .word{--c:2.3;display:flex;align-items:flex-end;justify-content:center;font:400 clamp(72px,min(17vw,calc((100svh - 312px)/2.54)),330px)/.7 "Bebas Neue",Impact,sans-serif;letter-spacing:0;height:calc(var(--c)*1.104em);margin:10px 0 0;position:relative;z-index:1}
 .word>span:not(.slot){margin-bottom:calc(var(--c)*.37em - .05em)}
-.slot{cursor:pointer;-webkit-tap-highlight-color:transparent;position:relative;width:calc(var(--c)*.43em);height:calc(var(--c)*1em);transition:width .35s cubic-bezier(.22,1,.36,1)}
+.slot{cursor:pointer;-webkit-tap-highlight-color:transparent;position:relative;width:calc(var(--c)*.43em);height:calc(var(--c)*1em);transition:width .85s cubic-bezier(.42,.05,.45,1)}
 .slot.slim{width:calc(var(--c)*.36em)}
 html[data-theme=dark] .slot::before{content:"";position:absolute;z-index:-1;inset:-6% -75%;background:radial-gradient(closest-side,rgba(178,190,255,.30),rgba(150,165,245,.10) 60%,transparent)}
-.slot img{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:100%;width:auto;max-width:none;transition:opacity .35s}
+.slot img{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:100%;width:auto;max-width:none}
+.slot img.off{visibility:hidden}
+/* outfit change: the new look builds up pixel by pixel from his shoes to his hair while the old one goes the same way */
+.slot img.in,.slot img.out{-webkit-mask:var(--mk) 50% 0 repeat-x;mask:var(--mk) 50% 0 repeat-x;-webkit-mask-size:auto var(--ms);mask-size:auto var(--ms);animation:rise .85s cubic-bezier(.42,.05,.45,1) both}
+.slot img.in{z-index:1}
+@keyframes rise{from{-webkit-mask-position:50% 0;mask-position:50% 0}to{-webkit-mask-position:50% 100%;mask-position:50% 100%}}
+.scan{position:absolute;z-index:2;left:-22%;right:-22%;top:100%;height:33.334%;pointer-events:none;opacity:0;background:radial-gradient(closest-side,rgba(255,236,170,.55),rgba(255,226,140,.16) 55%,transparent)}
+.scan.go{animation:scan .85s cubic-bezier(.42,.05,.45,1)}
+@keyframes scan{0%{top:100%;opacity:0}18%,78%{opacity:1}100%{top:-33.334%;opacity:0}}
+.spark{position:absolute;z-index:3;width:6px;height:6px;pointer-events:none}
 .ground{align-self:stretch;height:2px;margin:1px -16px 0;background:var(--hi);opacity:.2}
 .bits{position:absolute;inset:0;z-index:-1;pointer-events:none}
 .bits i{position:absolute;width:8px;height:8px;background:var(--b,#a9c5e3);animation:bit 9s ease-in-out infinite alternate}
@@ -515,29 +524,52 @@ $('reopen').addEventListener('click', () => { $('dock').hidden = true; $('fhint'
 render();
 
 
-/* pixel hero: a new outfit every 3.2 seconds, waits while the pointer is on it, a tap on him goes to the next one */
+/* pixel hero: a new outfit every 2 seconds in a shuffled order, a tap on him goes to the next one */
 (() => {
-  const looks = [['Football - Messi 10', 'football-messi-10', 1], ['Barcelona - Messi 10', 'barcelona', 1], ['Miami - Messi 10', 'miami', 1], ['Orange Jacket', 'orange', 1], ['Winter Puffer', 'puffer', 1], ['Work', 'work'], ['Casual', 'casual'], ['London', 'london']]; /* 1: drawn in the same pose, so only the clothes change */
-  const hero = $('hero'), img = $('char'), cap = $('caption'), slot = $('slot');
+  const looks = [['Football - Messi 10', 'football-messi-10', 1], ['Barcelona - Messi 10', 'barcelona', 1], ['Miami - Messi 10', 'miami', 1], ['Orange Jacket', 'orange', 1], ['Winter Puffer', 'puffer', 1], ['Work', 'work'], ['Casual', 'casual'], ['London', 'london']]; /* 1: the slimmer pose */
+  const EVERY = 2000, LAST = 850;
+  const hero = $('hero'), cap = $('caption'), slot = $('slot'), colors = ['#7cc7ff', '#ffc94a', '#ff8fb2', '#7ee2a0', 'var(--hi)'];
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, src = n => `img/me/${looks[n][1]}.webp`;
-  let i = 0, timer, typing, swap, over = false;
-  function type(t) { clearInterval(typing); if (calm) { cap.textContent = t; return; } cap.textContent = ''; let k = 0; typing = setInterval(() => { cap.textContent = t.slice(0, ++k); if (k >= t.length) clearInterval(typing); }, 28); }
-  function confetti() {
-    if (calm) return; const c = ['#7cc7ff', '#ffc94a', '#ff8fb2', '#7ee2a0', 'var(--hi)'];
-    for (let n = 0; n < 26; n++) {
-      const s = document.createElement('span'); s.className = 'confetti'; s.style.cssText = `background:${c[n % c.length]};left:50%;bottom:45%`; slot.appendChild(s);
-      s.animate([{ transform: 'translate(0,0)' }, { transform: `translate(${(Math.random() - .5) * 420}px,${-Math.random() * 320 - 40}px) rotate(${Math.random() * 540}deg)`, opacity: 0 }], { duration: 750, easing: 'cubic-bezier(.2,.8,.3,1)' }).onfinish = () => s.remove();
-    }
+  let front = $('char'), back = front.cloneNode(), i = 0, bag = [], turn = 0, timer, typing, ending;
+  const scan = document.createElement('span'); scan.className = 'scan';
+  back.removeAttribute('id'); back.className = 'off'; slot.append(back, scan);
+
+  /* two masks, one the opposite of the other: clear, then a band of loose pixels, then solid. The old look lets go a moment later so no gaps show */
+  const R = 60, T = 20, C = 26, P = 6;
+  const masks = calm || !(window.CSS && (CSS.supports('mask-size', 'auto') || CSS.supports('-webkit-mask-size', 'auto'))) ? null : (() => {
+    const r = Array.from({ length: T * C }, Math.random);
+    return [0, 1].map(old => {
+      const c = document.createElement('canvas'); c.width = C * P; c.height = (R * 2 + T) * P; const x = c.getContext('2d');
+      for (let n = 0; n < T * C; n++) { const row = n / C | 0, k = (row + .5) / T - (old ? .22 : 0), on = r[n] < k; if (on !== !!old) x.fillRect(n % C * P, (R + row) * P, P, P); }
+      x.fillRect(0, old ? 0 : (R + T) * P, C * P, R * P); return `url(${c.toDataURL()})`;
+    });
+  })();
+  slot.style.setProperty('--ms', (R * 2 + T) / R * 100 + '%');
+
+  function type(t) { clearInterval(typing); if (calm) { cap.textContent = t; return; } cap.textContent = ''; let k = 0; typing = setInterval(() => { cap.textContent = t.slice(0, ++k); if (k >= t.length) clearInterval(typing); }, 22); }
+  function fly(cls, css, frames, opts) { const s = document.createElement('span'); s.className = cls; s.style.cssText = css; slot.appendChild(s); s.animate(frames, opts).onfinish = () => s.remove(); }
+  function sparks() { /* a few pixels come loose as the light goes up */
+    for (let n = 0; n < 9; n++) { const t = (n + .5) / 9, e = t * t * (3 - 2 * t), side = n % 2 ? 1 : -1;
+      fly('spark', `background:${colors[n % 5]};left:${50 + side * (18 + Math.random() * 22)}%;top:${100 - e * 104}%;opacity:0`, [{ transform: 'none', opacity: 1 }, { transform: `translate(${side * (14 + Math.random() * 46)}px,${-24 - Math.random() * 52}px)`, opacity: 0 }], { duration: 620, delay: t * LAST * .9, easing: 'cubic-bezier(.2,.7,.3,1)' }); }
   }
-  function show(n) {
-    const still = looks[i][2] && looks[n][2]; i = n; clearTimeout(swap); if (!still) img.style.opacity = 0;
-    swap = setTimeout(() => { img.src = src(n); slot.classList.toggle('slim', !!looks[n][2]); img.style.opacity = 1; type(`${n + 1} / ${looks.length}  ${looks[n][0]}`); confetti(); }, still ? 0 : 180);
+  function confetti() { for (let n = 0; n < 26; n++) fly('confetti', `background:${colors[n % 5]};left:50%;bottom:45%`, [{ transform: 'translate(0,0)' }, { transform: `translate(${(Math.random() - .5) * 420}px,${-Math.random() * 320 - 40}px) rotate(${Math.random() * 540}deg)`, opacity: 0 }], { duration: 750, easing: 'cubic-bezier(.2,.8,.3,1)' }); }
+  const label = () => type(`${i + 1} / ${looks.length}  ${looks[i][0]}`);
+  const settle = () => { clearTimeout(ending); front.className = ''; back.className = 'off'; scan.className = 'scan'; };
+  const next = () => { /* everyone gets a turn before anyone comes back, and never the same one twice in a row */
+    if (!bag.length) { bag = looks.map((l, k) => k).filter(k => k !== i); for (let k = bag.length - 1; k > 0; k--) { const j = Math.random() * (k + 1) | 0; [bag[k], bag[j]] = [bag[j], bag[k]]; } }
+    return bag.pop();
+  };
+  async function show(n, tap) {
+    const mine = ++turn; settle(); void slot.offsetWidth; back.src = src(n); try { await back.decode(); } catch (e) {} if (mine !== turn) return;
+    [front, back] = [back, front]; i = n; slot.classList.toggle('slim', !!looks[n][2]); label(); if (tap && !calm) confetti();
+    if (!masks) { settle(); return; }
+    front.style.setProperty('--mk', masks[0]); back.style.setProperty('--mk', masks[1]); front.className = 'in'; back.className = 'out'; scan.className = 'scan go'; sparks();
+    ending = setTimeout(settle, LAST + 30);
   }
-  function restart() { clearInterval(timer); if (!calm) timer = setInterval(() => { if (!document.hidden && hero.getBoundingClientRect().bottom > 120) show((i + 1) % looks.length); }, 3200); }
-  hero.addEventListener('pointerenter', () => { over = true; clearInterval(timer); }); hero.addEventListener('pointerleave', () => { over = false; restart(); });
-  slot.addEventListener('click', () => { show((i + 1) % looks.length); if (!over) restart(); });
+  function restart() { clearInterval(timer); if (!calm) timer = setInterval(() => { if (!document.hidden && hero.getBoundingClientRect().bottom > 120) show(next()); }, EVERY); }
+  slot.addEventListener('click', () => { show(next(), true); restart(); });
   addEventListener('load', () => looks.forEach((l, n) => { new Image().src = src(n); }));
-  show(0); restart();
+  label(); restart();
 })();
 
 /* the walk: he only moves when the page moves, and turns round when you scroll back up */
