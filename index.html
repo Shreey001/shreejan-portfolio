@@ -119,13 +119,18 @@ html[data-theme=dark] .mark-big{color:rgba(196,208,255,.10)}
 </style>
 <style>
 /* why i build things: a two step walk along the top of the note, driven by the scroll */
-.track{position:relative;max-width:560px;height:158px;margin:18px auto 0}
-.track+.fn{margin-top:0}
-.walker{position:absolute;left:0;bottom:-2px;height:156px;width:76px;will-change:transform;pointer-events:none;user-select:none}
-.walker img{position:absolute;inset:0;height:100%;width:auto}
-.walker img+img,.walker.b img{opacity:0}.walker.b img+img{opacity:1}
-html[data-theme=dark] .walker{filter:drop-shadow(0 0 16px rgba(178,190,255,.24))}
-@media (max-width:640px){.track{height:134px}.walker{height:130px;width:63px}}
+/* the empty strip on top of a card where he walks */
+.track{height:154px;margin-top:16px}.track+.card{margin-top:0}
+/* one character for the whole page. he sits above the sections and never takes a click */
+body{position:relative}
+.stage{position:absolute;inset:0;z-index:5;overflow:hidden;overflow:clip;pointer-events:none;user-select:none}
+.guy{position:absolute;left:0;top:0;width:0;height:0;visibility:hidden;will-change:transform}
+.guy.on{visibility:visible}
+.guy i{position:absolute;background:url(img/pose/shreey.webp) 0 0/800% 300% no-repeat}
+html[data-theme=dark] .guy i{filter:drop-shadow(0 0 14px rgba(178,190,255,.26))}
+.lastline{height:2px;margin:26px -32px 0;background:var(--hi,var(--ink));opacity:.24}
+@media (max-width:860px){.lastline{margin-top:158px}}
+@media (max-width:640px){.track{height:128px}.lastline{margin:140px -20px 0}}
 </style>
 </head>
 <body>
@@ -286,10 +291,7 @@ html[data-theme=dark] .board>a,html[data-theme=dark] .board>i{filter:brightness(
 .board>i{position:absolute;bottom:0;left:21%;width:14px;height:var(--leg);background:linear-gradient(90deg,#94714d 64%,#79583a 0)}
 .board>i+i{left:auto;right:21%}
 .scene::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--hi,var(--ink));opacity:.24}
-.strider{position:absolute;z-index:2;left:min(calc(50% + var(--bw)*.47),calc(100% - var(--m)*.2423 - 4px));bottom:-2px;height:var(--m);width:calc(var(--m)*.4846);margin-left:calc(var(--m)*-.2423);pointer-events:none;user-select:none}
-.strider img{position:absolute;inset:0;height:100%;width:auto}
-.strider img+img,.strider.b img{opacity:0}.strider.b img+img{opacity:1}
-html[data-theme=dark] .strider{filter:drop-shadow(0 0 16px rgba(178,190,255,.22))}
+.strider{position:absolute;z-index:2;left:min(calc(50% + var(--bw)*.47),calc(100% - var(--m)*.2423 - 4px));bottom:-2px;height:var(--m);width:calc(var(--m)*.4846);margin-left:calc(var(--m)*-.2423);pointer-events:none}
 .panel3{position:relative;max-width:996px;margin:18px auto 0;padding:0 32px;display:grid}
 .info{grid-area:1/1;display:flex;flex-direction:column;align-items:center;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
 .info.on{opacity:1;visibility:visible}
@@ -320,7 +322,7 @@ html[data-theme=light] .walked{background:#c98a1b}
 <div class="scene">
 <ul class="road" id="road" aria-label="projects"><li class="board"><span class="post start" aria-hidden="true"><b>start</b></span><a href="kiko.html" draggable="false" aria-label="kiko: read the story →"><img src="img/work/kiko.webp" alt="kiko peeking over a laptop" width="960" height="600" draggable="false"></a><i></i><i></i></li><li class="board"><a href="https://lazy-throw.vercel.app/" draggable="false" aria-label="lazy throw: play it ↗"><img src="img/work/lazythrow.webp" alt="a boy in a gaming chair throwing rubbish into a bin" width="960" height="600" draggable="false"></a><i></i><i></i></li><li class="board"><a href="https://retrocymera.vercel.app/index.html" draggable="false" aria-label="retro camera: try it ↗"><img src="img/work/retro.webp" alt="a brown instant camera on a wooden desk" width="960" height="600" draggable="false" loading=lazy></a><i></i><i></i></li><li class="board"><a href="tutormark.html" draggable="false" aria-label="tutormark: read the story →"><img src="img/work/tutormark.webp" alt="a signed badge that says nobody has changed it" width="960" height="600" draggable="false" loading=lazy></a><i></i><i></i></li><li class="board"><a href="/memory-line" draggable="false" aria-label="the memory line: open it ↗"><img src="img/work/memoryline.webp" alt="a cork board full of pixel posters and polaroids" width="960" height="600" draggable="false" loading=lazy></a><i></i><i></i></li><li class="board"><a href="https://real-estate-nepal.vercel.app/" draggable="false" aria-label="real estate nepal: see it live ↗"><img src="img/work/realestate.webp" alt="a property site with a modern house" width="960" height="600" draggable="false" loading=lazy></a><i></i><i></i></li><li class="board"><a href="https://e-tea-nepal.vercel.app/" draggable="false" aria-label="e-tea nepal: see it live ↗"><img src="img/work/etea.webp" alt="a tea shop home page with a cup of green tea" width="960" height="600" draggable="false" loading=lazy></a><i></i><i></i></li><li class="board"><a href="https://piss-and-miss-azure.vercel.app/" draggable="false" aria-label="piss and miss: play it ↗"><img src="img/work/pissandmiss.webp" alt="a cartoon boy aiming over a shelf of bottles into a toilet" width="960" height="600" draggable="false" loading=lazy></a><i></i><i></i><a class="post end" href="#contact" draggable="false"><b>say hi</b></a></li></ul>
 <div class="walked" id="walked" aria-hidden="true"></div>
-<div class="strider" id="strider" aria-hidden="true"><img src="img/pose/walk1.webp" width="252" height="520" alt="" draggable="false"><img src="img/pose/walk2.webp" width="252" height="520" alt="" draggable="false"></div>
+<div class="strider" id="strider" aria-hidden="true"></div>
 </div>
 <div class="panel3"><button class="step l" id="stepL" aria-label="walk to the last project"><svg width="18" height="16" viewBox="0 0 18 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8H3M8 2 2 8l6 6"/></svg></button><button class="step r" id="stepR" aria-label="walk to the next project"><svg width="18" height="16" viewBox="0 0 18 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h13M10 2l6 6-6 6"/></svg></button><div class="info on"><h3>kiko</h3><dl><div><dt>what it is</dt><dd>a red panda on your mac who tells you when claude code is done.</dd></div><div><dt>what was hard</dt><dd>she danced to every message sound. now only real songs work.</dd></div><div><dt>made with</dt><dd>swift, swiftui, and claude as my pair programmer</dd></div></dl><a class="go2" href="kiko.html">read the story →</a></div><div class="info"><h3>lazy throw</h3><dl><div><dt>what it is</dt><dd>throw rubbish into a bin without ever leaving your chair.</dd></div><div><dt>how big</dt><dd>16 levels, from the ground floor to outer space.</dd></div><div><dt>made with</dt><dd>javascript and canvas</dd></div></dl><a class="go2" href="https://lazy-throw.vercel.app/">play it ↗</a></div><div class="info"><h3>retro camera</h3><dl><div><dt>what it is</dt><dd>a vintage camera in your browser. press it and wait for the print.</dd></div><div><dt>why i made it</dt><dd>every photo app felt the same. this one feels like a real camera.</dd></div><div><dt>made with</dt><dd>javascript and the camera api</dd></div></dl><a class="go2" href="https://retrocymera.vercel.app/index.html">try it ↗</a></div><div class="info"><h3>tutormark</h3><dl><div><dt>what it is</dt><dd>students teach each other, and earn badges that anyone can check.</dd></div><div><dt>what is hard</dt><dd>a badge can prove who taught, but not that the lesson was good.</dd></div><div><dt>made with</dt><dd>python, open badges 3.0 and draw.io</dd></div></dl><a class="go2" href="tutormark.html">read the story →</a></div><div class="info"><h3>the memory line</h3><dl><div><dt>what it is</dt><dd>21 of my own memories in pixels, pinned to a cork board.</dd></div><div><dt>how it works</dt><dd>take one down and read the story behind it.</dd></div><div><dt>made with</dt><dd>javascript, css and pixel art</dd></div></dl><a class="go2" href="/memory-line">open it ↗</a></div><div class="info"><h3>real estate nepal</h3><dl><div><dt>what it is</dt><dd>find, buy or rent a home anywhere in nepal.</dd></div><div><dt>what's inside</dt><dd>search on a map, and live chat between buyers and sellers.</dd></div><div><dt>made with</dt><dd>react, node.js, prisma and socket.io</dd></div></dl><a class="go2" href="https://real-estate-nepal.vercel.app/">see it live ↗</a></div><div class="info"><h3>e-tea nepal</h3><dl><div><dt>what it is</dt><dd>an online tea shop with many sellers.</dd></div><div><dt>what's inside</dt><dd>buyer, seller and admin accounts, and card payments.</dd></div><div><dt>made with</dt><dd>react, express, mongodb and stripe</dd></div></dl><a class="go2" href="https://e-tea-nepal.vercel.app/">see it live ↗</a></div><div class="info"><h3>piss and miss</h3><dl><div><dt>what it is</dt><dd>a very silly, very hard toilet aiming game.</dd></div><div><dt>how hard</dt><dd>12 bathrooms, one on a moving train, and no aiming guide.</dd></div><div><dt>made with</dt><dd>javascript and canvas</dd></div></dl><a class="go2" href="https://piss-and-miss-azure.vercel.app/">play it ↗</a></div></div>
 </section>
@@ -337,7 +339,7 @@ html[data-theme=light] .walked{background:#c98a1b}
 </style>
 <section id="about" class="wrap sec fade">
 <h2>why i <i>build</i> things.</h2>
-<div class="track" id="track" aria-hidden="true"><div class="walker" id="walker"><img src="img/pose/walk1.webp" width="252" height="520" alt="" loading="lazy" draggable="false"><img src="img/pose/walk2.webp" width="252" height="520" alt="" loading="lazy" draggable="false"></div></div>
+<div class="track" aria-hidden="true"></div>
 <div class="card fn">
 <div class="fnbar"><span class="tl" aria-hidden="true"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></span>notes</div>
 <div class="fnin">
@@ -362,6 +364,7 @@ html[data-theme=light] .walked{background:#c98a1b}
 </style>
 <section id="faq" class="wrap sec fade">
 <h2>questions, <i>answered</i>.</h2>
+<div class="track" aria-hidden="true"></div>
 <div class="card faq">
 <details><summary>who are you?</summary><p>shreejan bhattarai, also known as shreeyjan. a frontend developer and ui enthusiast, currently finishing my msc at ravensbourne university london.</p></details>
 <details><summary>what are you working on right now?</summary><p>finishing tutormark, my msc research project, and polishing kiko, my red panda mac app. then more small, playful apps.</p></details>
@@ -384,11 +387,13 @@ html[data-theme=light] .walked{background:#c98a1b}
 <p class="sub">got an idea, a role or a question? my inbox is open.</p>
 <div class="row2"><a class="pill pill-dark" href="mailto:shreeyjan@gmail.com">email me</a><button class="pill pill-light" id="copy" type="button">copy email</button><a class="pill pill-light" href="shreejan-bhattarai-cv.pdf" download>download cv</a></div>
 <p class="meta" style="margin-top:12px">shreeyjan@gmail.com</p>
+<div class="lastline" id="lastline" aria-hidden="true"></div>
 </section>
 </main>
+<div class="stage" aria-hidden="true"><div class="guy" id="guy"><i></i></div></div>
 
 <style>
-.foot{padding:56px 24px 0;text-align:center;font-size:12px;color:var(--ink-3);overflow:hidden}
+.foot{padding:32px 24px 0;text-align:center;font-size:12px;color:var(--ink-3);overflow:hidden}
 .foot .ld{font-style:normal}@media (max-width:600px){.foot .ld{display:none}.foot nav span{flex-basis:100%}.ending{padding-left:20px;padding-right:20px}.ending .row2 .pill{padding:0 14px}}
 .foot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px}
 .foot nav a{text-underline-offset:3px;text-decoration-color:rgba(0,0,0,.2)}
@@ -521,15 +526,106 @@ render();
   label(); restart();
 })();
 
+/* him, on every section. scrolling decides where he should be, and he walks, turns or hops to get there.
+   nothing scrolls, he goes nowhere: he stands, blinks, looks at his phone */
+const guy = (() => {
+  const el = $('guy'), skin = el.firstElementChild, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const STAND = 8, BLINK = 9, CROUCH = 10, RISE = 11, AIR = 12, FALL = 13, LAND = 14, FRONT = 15, PHONE = 16, THUMB = 18, ARMS = 19, STRETCH = 20, SMILE = 21, WAVE = 22, SIDE = 23;
+  const win = document.querySelector('#finder .win'), cta = [...document.querySelectorAll('#hero a')].pop(), mark = $('strider'), note = document.querySelector('#about .card'), qs = document.querySelector('#faq .card'), say = document.querySelector('#contact .sub'), row = document.querySelector('#contact .row2'), end = $('lastline');
+  let spots = [], vw = 0, vh = 0, at = -1, x = 0, y = 0, h = 150, face = 1, mode = 'off', from = null, to = -1, t0 = 0, v = 0, step = 7, going = false, raf = 0, prev = 0, nap = 0, ready = false, cur = -1, flip = 0, quiet = 0, hold = null;
+  const top = e => { let t = 0; for (; e; e = e.offsetParent) t += e.offsetTop; return t; }, clamp = (n, a, b) => Math.min(b, Math.max(a, n)), S = () => scrollY;
+  function frame(k) { if (k === cur) return; cur = k; skin.style.backgroundPosition = `${(k % 8) / 7 * 100}% ${Math.floor(k / 8) * 50}%`; }
+  function place(cut) { el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`; const c = `${h.toFixed(1)}/${face}/${cut || 0}`; if (place.c === c) return; place.c = c; const w = h * .72; skin.style.cssText = `width:${w}px;height:${h * 1.08}px;left:${-w / 2}px;bottom:${-h * .016}px;transform:scaleX(${face});background-position:${skin.style.backgroundPosition};${cut ? `clip-path:inset(0 0 ${cut}px 0)` : ''}`; }
+  function measure() {
+    vw = document.documentElement.clientWidth; vh = innerHeight; const small = vw <= 640, H = small ? 122 : 148, in_ = H * .3, R = e => e.getBoundingClientRect(), max = document.documentElement.scrollHeight - vh;
+    const f = R(win), fy = top(win), c = R(cta), gap = fy - top(cta) - cta.offsetHeight, H0 = small && gap >= 100 ? Math.min(H, gap - 4) : H, clear = gap > H0, m = R(mark), n = R(note), q = R(qs), words = document.createRange(); words.selectNodeContents(say); const right = Math.max(words.getBoundingClientRect().right, row.lastElementChild.getBoundingClientRect().right), side = vw > 860, fb = f.right - in_, ry = top(mark) + mark.offsetHeight - 2, ny = top(note), qy = top(qs), ey = top(end);
+    /* he leaves before the page takes him under the menu, as soon as the next place is on screen */
+    const early = (y, last) => Math.max(y - vh * .97, Math.min(y - vh * .86, last - H - 50));
+    spots = [
+      { y: fy, h: H0, a: clear ? f.left + in_ : Math.min(fb, c.right + H * .42), b: fb, s0: fy - vh * .62, s1: fy - vh * .28, does: [PHONE, STRETCH] },
+      { y: ry, h: mark.offsetHeight, a: m.left + m.width / 2, b: m.left + m.width / 2, s0: ry - vh * .97, s1: ry, does: [THUMB, PHONE] },
+      { y: ny, h: H, a: n.right - in_, b: n.left + in_, s0: Math.max(ny - vh * .86, ry - mark.offsetHeight * 1.1), s1: ny - vh * .3, does: [SMILE, STRETCH] },
+      { y: qy, h: H, a: q.left + in_, b: q.right - in_, s0: early(qy, ny), s1: qy - vh * .3, does: [ARMS, THUMB] },
+      { y: ey, h: H, a: side ? Math.min(vw - in_, right + H * 2.6) : vw - in_, b: side ? right + H * .5 : vw / 2, s0: Math.min(early(ey, qy), max - 90), s1: Math.min(ey - vh * .5, max - 6), does: [WAVE] }
+    ];
+    /* very small phones: no free room above the window, so he starts at the billboards and never covers a button */
+    if (!clear && fb < c.right + H * .42) spots[0].s0 = spots[0].s1 = spots[1].s0;
+  }
+  const goal = i => { const p = spots[i]; return p.a + (p.b - p.a) * (calm ? 1 : clamp((S() - p.s0) / Math.max(1, p.s1 - p.s0), 0, 1)); };
+  function want() { const s = S(); if (hold !== null) { if (Math.abs(s - hold) < 40) return 1; hold = null; } let i = -1; spots.forEach((p, k) => { if (s >= p.s0) i = k; }); return i < at && at >= 0 && s > spots[at].s0 - 70 ? at : i; }
+  const seen = () => y > S() && y - h < S() + vh;
+  function hop(i) {
+    clearTimeout(nap); going = false; v = 0; const s = S(), p = spots[i], gx = goal(i), high = at < 0 || y < s + 4, low = y - h > s + vh;
+    if (at < 0) { x = gx; h = p.h; } if (high) { y = s - 6; x += (gx - x) * .6; } else if (low) { y = s + vh + h; x += (gx - x) * .6; }
+    el.classList.add('on'); if (Math.abs(gx - x) > h * .3 && (high || low)) face = gx > x ? 1 : -1; from = { x, y, h, crouch: high || low || mode === 'hop' ? 0 : .1, lift: high && p.y > y ? 3 : .3 * h }; to = i; mode = 'hop'; t0 = 0;
+  }
+  /* the projects window: he comes up from behind it, and ducks back when you return to the top */
+  function pop(up) { clearTimeout(nap); going = false; v = 0; const p = spots[0]; h = p.h; if (up) { x = goal(0); at = 0; face = 1; } el.classList.add('on'); mode = up ? 'pop' : 'duck'; t0 = 0; }
+  function off() { clearTimeout(nap); el.classList.remove('on'); at = -1; mode = 'off'; }
+  function choose() {
+    const w = want(); if (w === at) return;
+    if (calm) { if (w < 0) return off(); at = w; mode = 'go'; const p = spots[w]; x = goal(w); y = p.y; h = p.h; face = 1; el.classList.add('on'); frame(w === 4 ? FRONT : STAND); return place(); }
+    if (w < 0) { if (at === 0 && seen()) pop(false); else if (!seen()) off(); else hop(0); }
+    else if (w === 0 && at < 0 && spots[0].y > S() + 40) pop(true); else hop(w);
+  }
+  const arc = (a, b, u, lift) => { const t = Math.min(a, b) - lift, r = Math.sqrt(a - t), f = Math.sqrt(b - t), k = r / (r + f); return u < k ? t + (a - t) * (1 - u / k) ** 2 : t + (b - t) * ((u - k) / (1 - k)) ** 2; };
+  function tick(now) {
+    const dt = Math.min(.04, (now - prev) / 1000); prev = now; t0 += dt; let busy = true;
+    if (mode === 'hop') {
+      const w = want(), p = spots[to], T = clamp(.4 + Math.abs(p.y - from.y) / 1500, .46, .86), u = (t0 - from.crouch) / T;
+      if (u < 0) frame(CROUCH);
+      else if (u < 1) {
+        if (w !== to && w >= 0 && u > .3) { at = to; hop(w); }
+        else { const e = u * u * (3 - 2 * u), oy = y, gx = goal(to); x = from.x + (gx - from.x) * e; h = from.h + (p.h - from.h) * e; y = arc(from.y, p.y, u, from.lift); frame(y < oy - 1 ? (u < .3 ? RISE : AIR) : u < .45 && from.lift > 3 ? AIR : FALL); }
+      } else { x = goal(to); y = p.y; h = p.h; frame(LAND); if (t0 > from.crouch + T + .11) { at = to; mode = 'go'; step = 7; if (at === 1) face = 1; } }
+      place();
+    } else if (mode === 'pop' || mode === 'duck') {
+      const p = spots[0], u = Math.min(1, t0 / .46), k = mode === 'pop' ? u : 1 - u; y = arc(p.y + p.h * 1.06, p.y, k, p.h * .16); frame(k > .97 ? LAND : k > .6 ? FALL : AIR); place(Math.max(0, y - p.y) + (k < .97 ? 1 : 0) + (y > p.y ? p.h * .016 : 0));
+      if (mode === 'duck' ? u === 1 : t0 > .58) { if (mode === 'duck') off(); else { mode = 'go'; y = p.y; step = 7; place(); } }
+    } else if (mode === 'turn') {
+      const u = t0 / .2; if (u > .5 && from.f === face) { face = -face; } frame(u < .28 || u > .74 ? SIDE : FRONT); if (u >= 1) { mode = 'go'; step = 7; } place();
+    } else if (mode === 'go') {
+      if (want() !== at) choose();
+      else if (at === 1) { if (quiet && now - quiet < 120) { /* the road is moving him */ } else { quiet = 0; frame(STAND); x = goal(1); y = spots[1].y; h = spots[1].h; place(); busy = false; } }
+      else {
+        const d = goal(at) - x, far = Math.abs(d); if (!going && far > h * .2) going = true;
+        if (going) {
+          const dir = Math.sign(d); if (far > 3 && dir !== face) { mode = 'turn'; from = { f: face }; t0 = 0; v = 0; }
+          else { v += (dir * Math.min(h * 2.4, Math.max(h * .4, far * 3.4)) - v) * Math.min(1, dt * 10); const m = v * dt; if (Math.abs(m) >= far || far < .8) { x += d; going = false; v = 0; frame(cur === 3 || cur === 7 ? cur : 7); t0 = 0; } else { x += m; step += Math.abs(m) / (h * .95 / 8); frame(Math.floor(step) % 8); } }
+          place();
+        } else if (t0 > .07) { frame(STAND); busy = false; } else frame(cur < 8 ? cur : STAND);
+      }
+    } else { choose(); busy = mode !== 'off' && !calm; }
+    if (busy) raf = requestAnimationFrame(tick); else { raf = 0; rest(); }
+  }
+  function wake() { if (!ready) return; if (calm) return choose(); if (raf) return; if (mode === 'go' && want() === at && (at === 1 ? !quiet : Math.abs(goal(at) - x) <= h * .2)) return; if (mode === 'off' && want() < 0) return; clearTimeout(nap); prev = performance.now(); t0 = 0; raf = requestAnimationFrame(tick); }
+  /* standing still: small things, on the spot */
+  function rest() {
+    clearTimeout(nap); if (calm || mode !== 'go' || at < 0) return; const p = spots[at], last = at === 4 && Math.abs(p.b - x) < h * .3, base = last ? FRONT : STAND; let n = last ? 2 : 0, g = 0;
+    const show = (list, then) => { if (!list.length) return then(); const [k, ms] = list.shift(); frame(k); nap = setTimeout(show, ms, list, then); };
+    const beat = () => { if (document.hidden || !seen()) { nap = setTimeout(beat, 1200); return; } n++; let l = [[base, 60]]; if (last) { if (n % 3 === 0) l = [[WAVE, 260], [FRONT, 170], [WAVE, 260], [FRONT, 170], [WAVE, 620]]; } else if (n % 3) l = [[BLINK, 130]]; else { const k = p.does[g++ % p.does.length]; l = [[k, k === STRETCH ? 1300 : k === PHONE ? 3200 : 2100]]; } show(l, () => { frame(base); nap = setTimeout(beat, 1300 + Math.random() * 1500); }); };
+    nap = setTimeout(() => { frame(base); nap = setTimeout(beat, last ? 220 : 1300); }, last ? 180 : 0);
+  }
+  /* the billboards: his legs follow the road, not the page */
+  function road(d) {
+    if (!ready || calm) return; const r = mark.getBoundingClientRect(); if (at !== 1 && mode !== 'hop' && r.bottom > 0 && r.top < vh) { hold = S(); wake(); return; } if (at !== 1 || mode !== 'go') return;
+    const n = performance.now(), dir = d > 0 ? 1 : -1; clearTimeout(nap); if (dir !== face) { face = dir; flip = n; } quiet = n; step += Math.abs(d) / (h * .95 / 8); frame(n - flip < 60 ? SIDE : n - flip < 130 ? FRONT : Math.floor(step) % 8); place(); if (!raf) { prev = n; raf = requestAnimationFrame(tick); }
+  }
+  function fit() { const w = vw; measure(); if (mode === 'go' && at >= 0) { const p = spots[at]; y = p.y; h = p.h; if (w !== vw || at === 1) x = goal(at); place(); } wake(); }
+  measure(); addEventListener('scroll', wake, { passive: true }); addEventListener('resize', fit); if ('ResizeObserver' in window) new ResizeObserver(fit).observe(document.body);
+  const load = () => { const i = new Image(); i.onload = () => { ready = true; fit(); }; i.src = 'img/pose/shreey.webp'; }; if (document.readyState === 'complete') load(); else addEventListener('load', load);
+  return { road, get now() { return { at, mode, x, y, h, face, cur, going, spots, seen: seen() }; } };
+})();
+
 /* selected work: he walks when you press the arrow keys, swipe, drag or tap an arrow. hold a key and he keeps going */
 (() => {
-  const road = $('road'), him = $('strider'), boards = [...road.children], infos = [...document.querySelectorAll('#work .info')], L = $('stepL'), R = $('stepR'), scene = road.parentNode, line = $('walked'), N = boards.length;
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches; let pos = 0, last = 0, dist = 0, now = -1, key = 0, goal = -1, v = 0, raf = 0, prev = 0, drag = null, still = 0;
+  const road = $('road'), boards = [...road.children], infos = [...document.querySelectorAll('#work .info')], L = $('stepL'), R = $('stepR'), scene = road.parentNode, line = $('walked'), N = boards.length;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches; let pos = 0, last = 0, now = -1, key = 0, goal = -1, v = 0, raf = 0, prev = 0, drag = null, still = 0;
   const X = n => boards[n].offsetLeft + boards[n].offsetWidth / 2 - road.clientWidth / 2, near = p => boards.reduce((b, _, n) => Math.abs(X(n) - p) < Math.abs(X(b) - p) ? n : b, 0);
   const ahead = (p, d) => { if (d > 0) { for (let n = 0; n < N; n++) if (X(n) > p + 3) return n; } else for (let n = N - 1; n >= 0; n--) if (X(n) < p - 3) return n; return -1; };
   function pick(n) { if (n === now) return; now = n; boards.forEach((b, k) => { b.classList.toggle('on', k === n); b.querySelector('a:not(.post)').tabIndex = k === n ? 0 : -1; }); infos.forEach((q, k) => q.classList.toggle('on', k === n)); L.disabled = n === 0; R.disabled = n === N - 1; [n - 1, n + 1].forEach(k => { if (boards[k]) boards[k].querySelector('img').loading = 'eager'; }); }
   /* every kind of sideways move ends up here, so his legs always match the road */
-  function moved() { const p = road.scrollLeft, d = p - last; if (Math.abs(d) < .4) return; last = p; dist += Math.abs(d); const s = him.offsetHeight * .2, b = Math.floor(dist / s) % 2 === 1; him.classList.toggle('b', b); him.style.transform = `translateY(${b ? -2 : 0}px) scaleX(${d > 0 ? 1 : -1})`; line.style.transform = `scaleX(${Math.min(1, p / X(N - 1)).toFixed(4)})`; pick(near(p)); }
+  function moved() { const p = road.scrollLeft, d = p - last; if (Math.abs(d) < .4) return; last = p; guy.road(d); line.style.transform = `scaleX(${Math.min(1, p / X(N - 1)).toFixed(4)})`; pick(near(p)); }
   function stop() { cancelAnimationFrame(raf); raf = 0; goal = -1; v = 0; road.style.scrollSnapType = ''; }
   function walk(n) { if (n < 0 || n >= N) return; if (calm) { road.style.scrollSnapType = 'none'; road.scrollLeft = X(n); road.style.scrollSnapType = ''; pick(n); return; } goal = n; if (!raf) { pos = road.scrollLeft; v = 0; road.style.scrollSnapType = 'none'; prev = performance.now(); raf = requestAnimationFrame(tick); } }
   function tick(t) {
@@ -557,18 +653,6 @@ render();
   addEventListener('pointerup', () => { if (!drag) return; const d = drag.d; drag = null; if (!road.classList.contains('drag')) return; still = performance.now(); road.classList.remove('drag'); const p = road.scrollLeft, n = near(p), o = Math.sign(d), h = ahead(p, o); walk(Math.abs(d) > 70 && Math.sign(X(n) - p) !== o && h >= 0 ? h : n); });
   boards.forEach((b, n) => b.querySelector('a:not(.post)').addEventListener('click', e => { if (performance.now() - still < 250) { e.preventDefault(); return; } if (n !== near(road.scrollLeft)) { e.preventDefault(); walk(n); } }));
   addEventListener('resize', () => { if (now >= 0) { stop(); road.style.scrollSnapType = 'none'; road.scrollLeft = X(now); last = road.scrollLeft; road.style.scrollSnapType = ''; } }); pick(0);
-})();
-
-/* the walk: he only moves when the page moves, and turns round when you scroll back up */
-(() => {
-  const track = $('track'), w = $('walker'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches; let last = null, face = 1;
-  const walk = () => {
-    const r = track.getBoundingClientRect(), h = innerHeight; if (r.bottom < -200 || r.top > h + 200) return;
-    const p = calm ? .5 : Math.min(1, Math.max(0, (h * .92 - r.top) / (h * .85))), x = p * (r.width - w.offsetWidth);
-    if (last !== null && Math.abs(x - last) > .5) face = x > last ? 1 : -1; last = x;
-    const b = !calm && Math.floor(x / 24) % 2 === 1; w.classList.toggle('b', b); w.style.transform = `translate(${x.toFixed(1)}px,${b ? -2 : 0}px) scaleX(${face})`;
-  };
-  addEventListener('scroll', walk, { passive: true }); addEventListener('resize', walk); walk();
 })();
 
 /* nav highlight */
