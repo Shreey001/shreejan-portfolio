@@ -6,7 +6,7 @@
 <title>10. — a little appreciation</title>
 <meta name="claude:search" content="A hidden fan tribute page inside a personal portfolio: a minimal editorial page about a footballer's journey from his childhood city to a World Cup win. A giant 10 that turns into the player's name, a drawn striped number 10 shirt, four short story notes, three stat cards and a thank-you line. Light grey page, black type, yellow and sky-blue accents.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#ccc09f">
+<meta name="theme-color" content="#efe8d8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffe066'/%3E%3Ctext x='32' y='44' font-family='-apple-system,Helvetica,Arial' font-weight='800' font-size='30' text-anchor='middle' fill='%23000'%3E10%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,12 +15,15 @@
 /* VOICE: quiet, personal, editorial — a fan's note, not a sports site
    IDEA: a back page of a matchday programme: a big number, a shirt, a short story
    PICTURE: a drawn sky-blue and white striped shirt with a 10 on the back
-   COLOUR and TYPE: #ccc09f sand page, black ink, yellow #ffe066 for the person's own brand, one sky blue #75aadb accent; system sans / Inter, Caveat for handwriting
+   COLOUR and TYPE: torn paper collage over cream #efe8d8, black ink, yellow #ffe066 for the person's own brand, one sky blue #75aadb accent; system sans / Inter, Caveat for handwriting
    LAYOUT: small back pill, giant 10 that becomes the name, shirt, four numbered notes, three stats, thank-you footer */
-:root{color-scheme:light;--bg:#ccc09f;--ink:#000;--ink-2:rgba(0,0,0,.64);--ink-3:rgba(0,0,0,.64);--line:rgba(0,0,0,.08);--mark:#ffe066;--sky:#75aadb;
+:root{color-scheme:light;--bg:#efe8d8;--ink:#000;--ink-2:rgba(0,0,0,.64);--ink-3:rgba(0,0,0,.64);--line:rgba(0,0,0,.08);--mark:#ffe066;--sky:#75aadb;
 --font:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Helvetica Neue",Arial,sans-serif;--display:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,"Helvetica Neue",Arial,sans-serif;--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;min-width:0}
-html{background:var(--bg);scroll-behavior:smooth}
+html{background:url(img/paper/top.webp) 50% 0/2600px 420px no-repeat,url(img/paper/bottom.webp) 50% 100%/2600px 690px no-repeat,url(img/paper/right.webp) calc(50% + 910px) 60px/780px 1240px no-repeat,url(img/paper/left.webp) calc(50% - 860px) 1340px/880px 960px no-repeat,url(img/paper/right2.webp) calc(50% + 860px) 2560px/880px 900px no-repeat,url(img/paper/paper.webp) 50% 0/640px 640px,var(--bg);scroll-behavior:smooth}
+/* phones: torn strips along the top and bottom, and only a sliver down the sides so nothing sits behind the words */
+@media (max-width:860px){html{background:url(img/paper/top-s.webp) 50% 0/900px 190px no-repeat,url(img/paper/bottom.webp) left 50% bottom -70px/2600px 690px no-repeat,url(img/paper/right.webp) right -724px top 60px/780px 1240px no-repeat,url(img/paper/paper.webp) 50% 0/640px 640px,var(--bg)}}
+@media (min-width:2600px){html{background-size:100vw auto,100vw auto,780px 1240px,880px 960px,880px 900px,640px 640px}}
 body{margin:0;color:var(--ink);font:16px/1.55 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}
 :focus-visible{outline:2px solid #0a64d9;outline-offset:2px;border-radius:6px}

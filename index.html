@@ -8,7 +8,7 @@
 <meta name="description" content="Shreejan Bhattarai (Shreeyjan): frontend developer who builds small, playful apps like Kiko and Retro Camera.">
 <meta property="og:title" content="Shreeyjan — portfolio">
 <meta property="og:description" content="Frontend developer. Small, playful web apps.">
-<meta name="theme-color" content="#ccc09f">
+<meta name="theme-color" content="#efe8d8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffe066'/%3E%3Ctext x='32' y='44' font-family='-apple-system,Helvetica,Arial' font-weight='700' font-size='34' text-anchor='middle' fill='%23000'%3Es%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,12 +17,15 @@
 /* VOICE: quiet, lowercase, indie-maker — after helumi
    IDEA: one person's small studio page: a finder of projects, a note from the maker
    PICTURE: a white mac finder window of projects under the hero
-   COLOUR and TYPE: #ccc09f sand page, white surfaces, black ink at 64% / 56% for secondary, one yellow highlight; system sans (SF Pro / Inter), Caveat for the signature
+   COLOUR and TYPE: torn paper collage over cream #efe8d8, white surfaces, black ink at 64% / 56% for secondary, one yellow highlight; system sans (SF Pro / Inter), Caveat for the signature
    LAYOUT: floating pill nav, centred hero, finder, centred sections at 560–720px, accordion faq, ending, small footer with watermark */
-:root{color-scheme:light;--bg:#ccc09f;--surface:#fff;--fill:#e9e8ea;--ink:#000;--ink-2:rgba(0,0,0,.64);--ink-3:rgba(0,0,0,.64);--line:rgba(0,0,0,.08);--mark:#ffe066;--sel:#0a64d9;
+:root{color-scheme:light;--bg:#efe8d8;--surface:#fff;--fill:#e9e8ea;--ink:#000;--ink-2:rgba(0,0,0,.64);--ink-3:rgba(0,0,0,.64);--line:rgba(0,0,0,.08);--mark:#ffe066;--sel:#0a64d9;
 --font:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Helvetica Neue",Arial,sans-serif;--display:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,"Helvetica Neue",Arial,sans-serif;--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;min-width:0}
-html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:80px}
+html{background:url(img/paper/top.webp) 50% 0/2600px 420px no-repeat,url(img/paper/bottom.webp) 50% 100%/2600px 690px no-repeat,url(img/paper/right.webp) calc(50% + 910px) 60px/780px 1240px no-repeat,url(img/paper/left.webp) calc(50% - 860px) 1340px/880px 960px no-repeat,url(img/paper/right2.webp) calc(50% + 860px) 2560px/880px 900px no-repeat,url(img/paper/paper.webp) 50% 0/640px 640px,var(--bg);scroll-behavior:smooth;scroll-padding-top:80px}
+/* phones: torn strips along the top and bottom, and only a sliver down the sides so nothing sits behind the words */
+@media (max-width:860px){html{background:url(img/paper/top-s.webp) 50% 0/900px 190px no-repeat,url(img/paper/bottom.webp) left 50% bottom -70px/2600px 690px no-repeat,url(img/paper/right.webp) right -724px top 60px/780px 1240px no-repeat,url(img/paper/paper.webp) 50% 0/640px 640px,var(--bg)}}
+@media (min-width:2600px){html{background-size:100vw auto,100vw auto,780px 1240px,880px 960px,880px 900px,640px 640px}}
 body{margin:0;color:var(--ink);font:16px/1.5 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--sel);outline-offset:2px;border-radius:6px}
@@ -348,7 +351,7 @@ a.wk .go{color:var(--ink);font-weight:600}
 .foot{padding:64px 24px 0;text-align:center;font-size:12px;color:var(--ink-3);overflow:hidden}
 .foot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px}
 .foot nav a{text-underline-offset:3px;text-decoration-color:rgba(0,0,0,.2)}
-.mark-big{font:700 clamp(80px,19vw,240px)/.8 var(--display);letter-spacing:-.06em;color:rgba(0,0,0,.045);margin-top:40px;user-select:none;white-space:nowrap}
+.mark-big{font:700 clamp(80px,19vw,240px)/.8 var(--display);letter-spacing:-.06em;color:rgba(60,34,14,.11);margin-top:40px;user-select:none;white-space:nowrap}
 </style>
 <footer class="foot">
 <nav aria-label="elsewhere"><a href="https://github.com/Shreey001">github</a>·<a href="https://www.linkedin.com/in/shreejan-bhattarai/">linkedin</a>·<a href="https://www.instagram.com/i_am_shreey001">instagram</a>·<a href="https://retrocymera.vercel.app/index.html">retro camera</a>·<a href="https://kiko-khaki.vercel.app/">kiko</a>·<span>© 2026 shreejan bhattarai</span></nav>
