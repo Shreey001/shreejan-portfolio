@@ -1,14 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shreeyjan — portfolio</title>
-<meta name="claude:search" content="A minimal one-page personal portfolio for a frontend developer and UI designer. Visitors browse a small clickable Finder-style projects window, a short project list, a how-I-work list, a founder-style note, an accordion FAQ and a contact call to action. Light grey page, white cards, small lowercase system type, a floating pill navigation and dark pill buttons.">
+<meta name="claude:search" content="A minimal one-page personal portfolio for a frontend developer and UI designer. Visitors browse a small clickable Finder-style projects window, a short project list, a how-I-work list, a founder-style note, an accordion FAQ and a contact call to action. Soft night hills with a moon by default, or the same hills by day, matching cards, small lowercase system type, a floating pill navigation and dark pill buttons.">
 <meta name="description" content="Shreejan Bhattarai (Shreeyjan): frontend developer who builds small, playful apps like Kiko and Retro Camera.">
 <meta property="og:title" content="Shreeyjan — portfolio">
 <meta property="og:description" content="Frontend developer. Small, playful web apps.">
-<meta name="theme-color" content="#efe8d8">
+<meta name="theme-color" content="#0f1631">
+<script>
+/* dark is the default. if someone picked light last time, keep it, and set it before anything is drawn */
+try { if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffe066'/%3E%3Ctext x='32' y='44' font-family='-apple-system,Helvetica,Arial' font-weight='700' font-size='34' text-anchor='middle' fill='%23000'%3Es%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,15 +21,12 @@
 /* VOICE: quiet, lowercase, indie-maker — after helumi
    IDEA: one person's small studio page: a finder of projects, a note from the maker
    PICTURE: a white mac finder window of projects under the hero
-   COLOUR and TYPE: torn paper collage over cream #efe8d8, white surfaces, black ink at 64% / 56% for secondary, one yellow highlight; system sans (SF Pro / Inter), Caveat for the signature
+   COLOUR and TYPE: soft hills by night (default) or by day, white surfaces, black ink at 64% / 56% for secondary, one yellow highlight; system sans (SF Pro / Inter), Caveat for the signature
    LAYOUT: floating pill nav, centred hero, finder, centred sections at 560–720px, accordion faq, ending, small footer with watermark */
-:root{color-scheme:light;--bg:#efe8d8;--surface:#fff;--fill:#e9e8ea;--ink:#000;--ink-2:rgba(0,0,0,.64);--ink-3:rgba(0,0,0,.64);--line:rgba(0,0,0,.08);--mark:#ffe066;--sel:#0a64d9;
+:root{color-scheme:light;--bg:#ebdfc6;--surface:#fff;--fill:#e9e8ea;--ink:#000;--ink-2:rgba(0,0,0,.70);--ink-3:rgba(0,0,0,.70);--line:rgba(0,0,0,.08);--mark:#ffe066;--sel:#0a64d9;
 --font:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Helvetica Neue",Arial,sans-serif;--display:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,"Helvetica Neue",Arial,sans-serif;--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;min-width:0}
-html{background:url(img/paper/top.webp) 50% 0/2600px 420px no-repeat,url(img/paper/bottom.webp) 50% 100%/2600px 690px no-repeat,url(img/paper/right.webp) calc(50% + 910px) 60px/780px 1240px no-repeat,url(img/paper/left.webp) calc(50% - 860px) 1340px/880px 960px no-repeat,url(img/paper/right2.webp) calc(50% + 860px) 2560px/880px 900px no-repeat,url(img/paper/paper.webp) 50% 0/640px 640px,var(--bg);scroll-behavior:smooth;scroll-padding-top:80px}
-/* phones: torn strips along the top and bottom, and only a sliver down the sides so nothing sits behind the words */
-@media (max-width:860px){html{background:url(img/paper/top-s.webp) 50% 0/900px 190px no-repeat,url(img/paper/bottom.webp) left 50% bottom -70px/2600px 690px no-repeat,url(img/paper/right.webp) right -724px top 60px/780px 1240px no-repeat,url(img/paper/paper.webp) 50% 0/640px 640px,var(--bg)}}
-@media (min-width:2600px){html{background-size:100vw auto,100vw auto,780px 1240px,880px 960px,880px 900px,640px 640px}}
+html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;color:var(--ink);font:16px/1.5 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--sel);outline-offset:2px;border-radius:6px}
@@ -47,8 +48,74 @@ h2 i,h1 i{font-style:italic;font-weight:500}
 .fade.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.fade{opacity:1;transform:none}}
 </style>
+<style>
+/* the same soft hills by day and by night. dark is the default, the sun/moon button switches */
+.sky{position:fixed;left:0;right:0;top:0;height:100vh;height:100lvh;z-index:-2;pointer-events:none;background:url(img/hills/night.webp) 50% 100%/cover}
+html[data-theme=light] .sky{background-image:url(img/hills/day.webp)}
+.moon{position:fixed;z-index:-1;pointer-events:none;left:clamp(28px,11vw,220px);top:19vh;width:clamp(84px,8.4vw,132px);aspect-ratio:1;background:url(img/hills/moon.webp) 50% 50%/contain}
+.moon::before{content:"";position:absolute;inset:-150%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,236,184,.26),rgba(214,205,240,.10) 45%,transparent)}
+html[data-theme=light] .moon{display:none}
+@media (max-width:1060px){.moon{position:absolute}}
+@media (max-width:860px){.sky{background-image:url(img/hills/night-m.webp)}html[data-theme=light] .sky{background-image:url(img/hills/day-m.webp)}.moon{position:absolute;left:0;right:0;top:0;width:auto;height:240px;aspect-ratio:auto;background:url(img/hills/moon.webp) right 20px top 72px/50px 50px no-repeat,radial-gradient(circle 118px at calc(100% - 45px) 97px,rgba(255,236,184,.26),rgba(214,205,240,.10) 45%,transparent)}.moon::before{display:none}}
+.theme{flex:none;display:grid;place-items:center;border:0;padding:0;cursor:pointer;color:var(--ink);background:transparent}
+.theme svg{width:17px;height:17px;transition:transform .5s var(--ease)}
+.theme:hover svg{transform:rotate(-24deg) scale(1.08)}
+.nav .theme{width:34px;border-radius:999px;color:var(--ink)}.nav .theme:hover{background:var(--fill)}
+@media (max-width:480px){html .nav{gap:0}html .nav a{padding:6px 8px}html .nav a.me{padding-left:4px;gap:5px}html .nav a.ten{padding:6px 7px}.nav .theme{width:32px}}
+@media (max-width:374px){html .nav a{padding:6px 5px}}
+.theme .s{display:block}.theme .m{display:none}
+html[data-theme=light] .theme .s{display:none}html[data-theme=light] .theme .m{display:block}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.55s}
+@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none!important}}
+html[data-theme=dark]{color-scheme:dark;--bg:#0f1631;--surface:#1b2342;--fill:rgba(255,255,255,.11);--ink:#f7f2e6;--ink-2:rgba(247,242,230,.86);--ink-3:rgba(247,242,230,.84);--line:rgba(255,255,255,.11);--sel:#2b63d6}
+html[data-theme=dark] :focus-visible{outline-color:#8fb8ff}
+html[data-theme=dark] mark{color:#000}
+html[data-theme=dark] .pill-dark{background:linear-gradient(#ffeb9c,#ffdb57);color:#1a1608;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 8px 24px -12px rgba(0,0,0,.6)}
+html[data-theme=dark] .pill-dark:hover{background:linear-gradient(#fff2bd,#ffe06a);color:#000}
+html[data-theme=dark] .card{box-shadow:0 0 0 1px var(--line),0 18px 44px -28px rgba(0,0,0,.7)}
+html[data-theme=dark] .nav{box-shadow:0 0 0 1px var(--line),0 10px 28px -12px rgba(0,0,0,.6)}
+html[data-theme=dark] .nav-av{background:#465182;box-shadow:0 0 0 1.5px rgba(255,255,255,.55)}
+html[data-theme=dark] .nav .me:hover .nav-av{background:#ffe066}
+html[data-theme=dark] .dot{background:#4ade80}
+html[data-theme=dark] .nav .ten svg>circle{stroke:#fff;stroke-width:2.6}
+html[data-theme=dark] .strap{background:repeating-linear-gradient(180deg,#4b5689 0 18px,#5b679d 18px 36px)}
+html[data-theme=dark] .lan::before,html[data-theme=dark] .lan::after{background:#dfe4f5}
+html[data-theme=dark] .lan .hint{color:rgba(247,242,230,.82)}
+html[data-theme=dark] .badge{color:#000;box-shadow:0 0 0 .5px rgba(0,0,0,.2),0 24px 48px -16px rgba(0,0,0,.7)}
+html[data-theme=dark] .win,html[data-theme=dark] .fn,html[data-theme=dark] .qlbox{box-shadow:0 0 0 1px rgba(255,255,255,.15),0 28px 70px -20px rgba(0,0,0,.75)}
+html[data-theme=dark] .tb,html[data-theme=dark] .qlbar,html[data-theme=dark] .fnbar{background:#232c50}
+html[data-theme=dark] .seg button{color:#aab3d4}
+html[data-theme=dark] .seg button[aria-pressed=true]{color:#fff}
+html[data-theme=dark] .search input{color:var(--ink)}
+html[data-theme=dark] .search input::placeholder{color:#b3bad4}
+html[data-theme=dark] .side{background:#171e3a}
+html[data-theme=dark] .side small,html[data-theme=dark] .row.head,html[data-theme=dark] .status,html[data-theme=dark] .empty{color:#a4accb}
+html[data-theme=dark] .side button,html[data-theme=dark] .row{color:#f0ecdf}
+html[data-theme=dark] .side button[aria-current=true]{background:rgba(255,255,255,.11)}
+html[data-theme=dark] .row:nth-child(even):not(.head){background:rgba(255,255,255,.035)}
+html[data-theme=dark] .row.head{background:var(--surface)}
+html[data-theme=dark] .row .w,html[data-theme=dark] .row .d{color:#b4bbd6}
+html[data-theme=dark] .row.sel,html[data-theme=dark] .row.sel:nth-child(even){background:var(--sel);color:#fff}
+html[data-theme=dark] .row.sel .w,html[data-theme=dark] .row.sel .d{color:rgba(255,255,255,.88)}
+html[data-theme=dark] .list:not(:focus) .row.sel{background:rgba(255,255,255,.15);color:#fff}
+html[data-theme=dark] .list:not(:focus) .row.sel .w,html[data-theme=dark] .list:not(:focus) .row.sel .d{color:#d3d8ec}
+html[data-theme=dark] .ico.sel{background:rgba(255,255,255,.09)}
+html[data-theme=dark] .fi circle[fill="#1d1d1f"]{fill:#5a669c}
+html[data-theme=dark] .ql{background:rgba(5,8,22,.6)}
+html[data-theme=dark] .qlbox{background:var(--surface)}
+html[data-theme=dark] a.wk:hover{background:rgba(255,255,255,.045)}
+html[data-theme=dark] .wk .tags i{background:rgba(255,255,255,.08)}
+html[data-theme=dark] .wk .more img{background:#2a3358}
+html[data-theme=dark] .fnin{color:var(--ink)}
+html[data-theme=dark] .secret{color:var(--ink-2)}
+html[data-theme=dark] .secret a{color:var(--ink);text-decoration-color:rgba(255,255,255,.35)}
+html[data-theme=dark] .secret a:hover{color:#fff}
+html[data-theme=dark] .foot nav a{text-decoration-color:rgba(255,255,255,.35)}
+html[data-theme=dark] .mark-big{color:rgba(196,208,255,.10)}
+</style>
 </head>
 <body>
+<div class="sky" aria-hidden="true"></div><div class="moon" aria-hidden="true"></div>
 
 <style>
 .nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:40;display:flex;gap:2px;padding:4px;background:var(--surface);border-radius:999px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px -12px rgba(0,0,0,.18);font-size:14px;max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none}
@@ -66,7 +133,7 @@ h2 i,h1 i{font-style:italic;font-weight:500}
 .nav .ten i{position:absolute;left:50%;bottom:2px;width:16px;height:2px;margin-left:-8px;border-radius:2px;background:#75aadb}
 </style>
 <nav class="nav" aria-label="main">
-<a class="me" href="#top"><span class="nav-av" aria-hidden="true"><img src="img/me-cut.png" alt=""></span>shreeyjan</a><a href="#work">work</a><a class="opt" href="#how">how i work</a><a href="#about">about</a><a href="#faq">faq</a><a class="hi" href="#contact">say hi</a><a class="ten" href="10.html" aria-label="a little something for the number 10"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><defs><clipPath id="bc"><circle cx="12" cy="12" r="10"/></clipPath></defs><circle cx="12" cy="12" r="10" fill="#fff"/><g fill="#000" clip-path="url(#bc)"><polygon points="12.00,8.30 15.52,10.86 14.17,14.99 9.83,14.99 8.48,10.86"/><polygon points="18.87,7.22 15.07,5.99 15.07,1.99 18.87,0.76 21.22,3.99"/><polygon points="18.66,17.06 18.66,13.06 22.47,11.83 24.82,15.06 22.47,18.29"/><polygon points="9.25,19.90 13.05,18.67 15.40,21.90 13.05,25.13 9.25,23.90"/><polygon points="3.64,11.83 5.98,15.06 3.64,18.29 -0.17,17.06 -0.17,13.06"/><polygon points="9.58,3.99 7.23,7.22 3.43,5.99 3.43,1.99 7.23,0.76"/></g><circle cx="12" cy="12" r="10" fill="none" stroke="#000" stroke-width="2"/></svg><i aria-hidden="true"></i></a>
+<a class="me" href="#top"><span class="nav-av" aria-hidden="true"><img src="img/me-cut.png" alt=""></span>shreeyjan</a><a href="#work">work</a><a class="opt" href="#how">how i work</a><a href="#about">about</a><a href="#faq">faq</a><a class="hi" href="#contact">say hi</a><a class="ten" href="10.html" aria-label="a little something for the number 10"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><defs><clipPath id="bc"><circle cx="12" cy="12" r="10"/></clipPath></defs><circle cx="12" cy="12" r="10" fill="#fff"/><g fill="#000" clip-path="url(#bc)"><polygon points="12.00,8.30 15.52,10.86 14.17,14.99 9.83,14.99 8.48,10.86"/><polygon points="18.87,7.22 15.07,5.99 15.07,1.99 18.87,0.76 21.22,3.99"/><polygon points="18.66,17.06 18.66,13.06 22.47,11.83 24.82,15.06 22.47,18.29"/><polygon points="9.25,19.90 13.05,18.67 15.40,21.90 13.05,25.13 9.25,23.90"/><polygon points="3.64,11.83 5.98,15.06 3.64,18.29 -0.17,17.06 -0.17,13.06"/><polygon points="9.58,3.99 7.23,7.22 3.43,5.99 3.43,1.99 7.23,0.76"/></g><circle cx="12" cy="12" r="10" fill="none" stroke="#000" stroke-width="2"/></svg><i aria-hidden="true"></i></a><button class="theme" id="theme" type="button" aria-label="switch to the light look"><svg class="s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.4" fill="#ffd84d" stroke="#ffd84d"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M18.6 5.4l-1.5 1.5M6.9 17.1l-1.5 1.5" stroke="#ffd84d"/></svg><svg class="m" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 14.6A8.6 8.6 0 0 1 9.4 3.6a.6.6 0 0 0-.8-.7 9.6 9.6 0 1 0 12.5 12.5.6.6 0 0 0-.7-.8z" fill="#2f3a6b"/></svg></button>
 </nav>
 
 <main id="top">
@@ -516,6 +583,20 @@ btn.addEventListener('click', async () => {
   try { await navigator.clipboard.writeText('shreeyjan@gmail.com'); btn.textContent = 'copied'; } catch (e) { btn.textContent = 'shreeyjan@gmail.com'; }
   setTimeout(() => { btn.textContent = 'copy email'; }, 2000);
 });
+}
+</script>
+<script>
+/* sun and moon button: remembers the choice, fades between day and night */
+{
+const root = document.documentElement, btn = document.getElementById('theme'), bar = document.querySelector('meta[name=theme-color]');
+const label = () => { const light = root.dataset.theme === 'light'; btn.setAttribute('aria-label', light ? 'switch to the dark look' : 'switch to the light look'); if (bar) bar.content = light ? '#ece6d9' : '#0f1631'; };
+const pic = t => { const im = new Image(); im.src = 'img/hills/' + (t === 'light' ? 'day' : 'night') + (matchMedia('(max-width:860px)').matches ? '-m' : '') + '.webp'; return Promise.race([im.decode().catch(() => {}), new Promise(r => setTimeout(r, 900))]); };
+const go = t => { root.dataset.theme = t; label(); try { localStorage.setItem('theme', t); } catch (e) {} };
+btn.addEventListener('click', async () => {
+  const t = root.dataset.theme === 'light' ? 'dark' : 'light'; await pic(t);
+  if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(() => go(t)); else go(t);
+});
+label();
 }
 </script>
 </body>
