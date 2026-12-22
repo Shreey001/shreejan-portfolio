@@ -283,7 +283,6 @@ a.wk .go{color:var(--ink);font-weight:600}
 .wk .tags i{font-style:normal;font-size:11px;color:var(--ink-2);padding:3px 9px;border-radius:999px;background:#f2f2f2;box-shadow:0 0 0 1px var(--line)}
 .wk:hover .more,.wk:focus-visible .more,.wk:focus-within .more{grid-template-rows:1fr;opacity:1;margin-top:12px}
 @media (hover:none){.wk .more{grid-template-rows:1fr;opacity:1;margin-top:12px}}
-.lbl{max-width:560px;margin:28px auto 8px;text-align:left;font-size:12px;color:var(--ink-3);padding:0 4px}
 </style>
 <section id="work" class="wrap sec fade">
 <h2>selected <i>work</i>.</h2>
@@ -298,12 +297,6 @@ a.wk .go{color:var(--ink);font-weight:600}
 <a class="wk" href="https://e-tea-nepal.vercel.app/"><div><b>e-tea nepal</b><p>multi-vendor tea shop with buyer, seller and admin roles and payments.</p></div><span class="go">live ↗</span><div class="more"><div><img src="img/work/etea.webp" alt="e-tea nepal home page: bringing nepal's best tea to your doorstep" width="960" height="600" loading="lazy"><p>buyers shop teas from many sellers, sellers manage their own stock and orders, and admins look after the whole shop, with payments built in.</p><div class="tags"><i>full-stack</i><i>multi-vendor</i><i>payments</i></div></div></div></a>
 <a class="wk" href="tutormark.html"><div><b>tutormark</b><p>peer tutoring where students earn verifiable badges. my msc research project.</p></div><span class="go">the story →</span><div class="more"><div><p>students teach each other and earn signed, verifiable badges and credits for it. my msc research project.</p><div class="tags"><i>research</i><i>verifiable badges</i></div></div></div></a>
 </div>
-<p class="lbl">on the bench</p>
-<div class="card works" style="margin-top:0">
-<div class="wk"><div><b>group chat wrapped</b><p>wrapped-style awards for your group chat.</p></div><span>concept</span></div>
-<div class="wk"><div><b>procrastination dungeon</b><p>your to-do list as an rpg.</p></div><span>concept</span></div>
-<div class="wk"><div><b>teach me, i'm clueless</b><p>learn by explaining things to a confused ai.</p></div><span>concept</span></div>
-</div>
 </section>
 
 <style>
@@ -313,7 +306,7 @@ a.wk .go{color:var(--ink);font-weight:600}
 .nh i{font-style:normal;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;background:var(--surface);box-shadow:0 0 0 1px var(--line);font-size:11px;font-weight:600}
 .note h3{margin:14px 0 0;font:500 20px/1.35 var(--display);letter-spacing:-.02em}
 .note p{margin:10px 0 0;color:var(--ink-2)}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
 .stats div{padding:16px}
 .stats b{display:block;font:600 24px/1.1 var(--display);letter-spacing:-.03em}
 .stats span{font-size:12px;color:var(--ink-3)}
@@ -332,7 +325,7 @@ a.wk .go{color:var(--ink);font-weight:600}
 <div class="nh"><i>2</i>how i work</div>
 <p>i sketch the flow first, draw the diagrams myself, then build the smallest version that proves the idea works.</p>
 <p>if it survives a week on my own phone, it's worth polishing.</p>
-<div class="stats"><div class="card"><b>4</b><span>apps shipped, one for the mac</span></div><div class="card"><b>1</b><span>research project</span></div><div class="card"><b>3</b><span>ideas on the bench</span></div></div>
+<div class="stats"><div class="card"><b>4</b><span>apps shipped, one for the mac</span></div><div class="card"><b>1</b><span>research project</span></div></div>
 </div>
 <div class="note">
 <div class="nh"><i>3</i>what i use</div>
@@ -440,11 +433,6 @@ const folders = {
     { n: 'e-tea-nepal', t: 'folder', c: F, w: 'multi-vendor tea shop', d: 'live', desc: 'buyers, sellers and admins, with order management and payments.', href: 'https://e-tea-nepal.vercel.app/' },
     { n: 'tutormark', t: 'folder', c: F, w: 'peer tutoring with verifiable badges', d: 'dec 2026', desc: 'students earn signed, verifiable badges and credits for teaching each other.', href: 'tutormark.html' },
     { n: 'portfolio', t: 'folder', c: F, w: 'this website', d: 'today', desc: 'the page you are on.', go: '#top' }
-  ],
-  bench: [
-    { n: 'group-chat-wrapped', t: 'folder', c: F, w: 'wrapped for group chats', d: 'concept', desc: 'drop in a whatsapp export and get wrapped-style awards for your friends.', go: '#work' },
-    { n: 'procrastination-dungeon', t: 'folder', c: F, w: 'to-do list as an rpg', d: 'concept', desc: 'overdue tasks turn into boss fights.', go: '#work' },
-    { n: 'teach-me-im-clueless', t: 'folder', c: F, w: 'learn by teaching an ai', d: 'concept', desc: 'claude plays a confused student. you learn by explaining.', go: '#work' }
   ],
   notes: [
     { n: 'why-i-build.txt', t: 'doc', c: '#8e8e93', w: 'a short note about me', d: 'dec 2026', desc: 'apps that feel like objects, built small first.', go: '#about' },
