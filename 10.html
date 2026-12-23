@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>10. — a little appreciation</title>
-<meta name="claude:search" content="A hidden fan tribute page inside a personal portfolio: a minimal editorial page about a footballer's journey from his childhood city to a World Cup win. A giant 10 that turns into the player's name, a drawn striped number 10 shirt, four short story notes, three stat cards and a thank-you line. Soft hills by night or by day, yellow and sky-blue accents.">
+<meta name="claude:search" content="A hidden fan page inside a personal portfolio, in pixel art: the owner stands between a giant 1 and 0 in three of the shirts, four billboards tell the footballer's story from Rosario to Miami, and it ends with a small shirt tribute.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0f1631">
 <script>
@@ -16,11 +16,7 @@ try { if (localStorage.getItem('theme') === 'light') document.documentElement.da
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..800;1,14..32,400..700&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: quiet, personal, editorial — a fan's note, not a sports site
-   IDEA: a back page of a matchday programme: a big number, a shirt, a short story
-   PICTURE: a drawn sky-blue and white striped shirt with a 10 on the back
-   COLOUR and TYPE: soft hills by night (default) or by day, black ink, yellow #ffe066 for the person's own brand, one sky blue #75aadb accent; system sans / Inter, Caveat for handwriting
-   LAYOUT: small back pill, giant 10 that becomes the name, shirt, four numbered notes, three stats, thank-you footer */
+/* the same world as the home page: night hills, big letters on a line, wooden billboards, and him standing next to them. as few words as possible */
 :root{color-scheme:light;--bg:#ebdfc6;--ink:#000;--ink-2:rgba(0,0,0,.70);--ink-3:rgba(0,0,0,.70);--line:rgba(0,0,0,.08);--mark:#ffe066;--sky:#75aadb;
 --font:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Helvetica Neue",Arial,sans-serif;--display:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,"Helvetica Neue",Arial,sans-serif;--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;min-width:0}
@@ -57,22 +53,7 @@ html[data-theme=dark] mark{color:#000}
 html[data-theme=dark] .back{background:var(--surface);box-shadow:0 0 0 1px var(--line),0 10px 28px -12px rgba(0,0,0,.6)}
 html[data-theme=dark] .back span{color:#000}
 html[data-theme=dark] .theme.solo{background:var(--surface);box-shadow:0 0 0 1px var(--line),0 10px 28px -12px rgba(0,0,0,.6)}
-html[data-theme=dark] .shirt svg{filter:drop-shadow(0 24px 34px rgba(0,0,0,.5))}
-html[data-theme=dark] .row+.row{border-color:rgba(255,255,255,.12)}
-html[data-theme=dark] .ph{box-shadow:0 0 0 1px rgba(255,255,255,.10),0 22px 46px -22px rgba(0,0,0,.8);background:#2a3358}
-html[data-theme=dark] .lb,html[data-theme=dark] .end .ten{color:#a9d2f7}
-html[data-theme=dark] .vr{background:rgba(255,255,255,.2)}
-html[data-theme=dark] .yr{color:rgba(247,242,230,.62)}
-html[data-theme=dark] .qf .q{color:var(--ink)}
-html[data-theme=dark] .qsign,html[data-theme=dark] .end .sign{filter:invert(1)}
-html[data-theme=dark] .end .ln::before,html[data-theme=dark] .end .ln::after{background:rgba(255,255,255,.25)}
-html[data-theme=dark] .end a{background:linear-gradient(#ffeb9c,#ffdb57);color:#1a1608}
-html[data-theme=dark] .end a:hover{color:#000}
-html[data-theme=dark] .end small.credit{color:var(--ink-3)}
-html[data-theme=dark] .end small.credit a{color:inherit;background:none}
-html[data-theme=dark] .end small.credit a:hover{color:#fff}
-html[data-theme=dark] .bars{opacity:.35}
-</style>
+html[data-theme=dark] .qsign,</style>
 </head>
 <body>
 <div class="sky" aria-hidden="true"></div><div class="moon" aria-hidden="true"></div>
@@ -87,133 +68,166 @@ html[data-theme=dark] .bars{opacity:.35}
 
 <main>
 <style>
-.hero{padding:120px 24px 0;text-align:center}
-.num{position:relative;height:clamp(150px,30vw,260px);display:grid;place-items:center}
-.num span{grid-area:1/1;font:800 clamp(150px,30vw,260px)/1 var(--display);letter-spacing:-.07em;transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease)}
-.num .ten{color:var(--ink)}
-.num .ten i{font-style:normal;color:var(--sky)}
-.num .nm{font-size:clamp(70px,15vw,150px);opacity:0;transform:translateY(20px) scale(.96);filter:blur(6px)}
-.num.swap .ten{opacity:0;transform:translateY(-20px) scale(1.04);filter:blur(6px)}
-.num.swap .nm{opacity:1;transform:none;filter:none}
-.hero h1{margin-top:28px;font-size:clamp(28px,4.4vw,40px);line-height:1.1;letter-spacing:-.035em;font-weight:600}
-.hero h1 em{font:600 1.25em/1 Caveat,cursive;letter-spacing:0;position:relative;white-space:nowrap}
-.hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.02em;height:.16em;border-radius:99px;background:var(--mark);z-index:-1}
-.hero p{margin:14px auto 0;max-width:460px;color:var(--ink-2)}
-.replay{margin-top:14px;border:0;background:none;font:600 18px Caveat,cursive;color:var(--ink-3);cursor:pointer;min-height:44px}
+@font-face{font-family:"Bebas Years";src:url(fonts/bebas-years.woff2) format("woff2");font-display:swap}
+:root{--sp:clamp(76px,7vw,96px)}
+html[data-theme=light]{--surface:#fff}
+.line{height:2px;background:var(--ink);opacity:.24}
+/* the top: he stands in the middle of the 10, and the number wears the same shirt as him */
+.top{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:70px 0 30px;text-align:center;--d:min(100svh - 356px,56vw,620px);--p:calc(var(--d)*1.02)}
+.top .label{font:800 12px/1.4 var(--font);letter-spacing:.35em;margin-right:-.35em;text-transform:uppercase;opacity:.72}
+.pitch{position:relative;display:flex;justify-content:center;gap:calc(var(--p)*.37);height:var(--d);margin-top:22px}
+.dg{position:relative;display:block;height:var(--d)}
+.dg svg{position:absolute;inset:0;width:100%;height:100%;visibility:hidden}
+.dg svg.on{visibility:visible}
+.dg svg.in{visibility:visible;z-index:1;animation:up .9s cubic-bezier(.35,.2,.6,.85) both}
+@keyframes up{from{clip-path:inset(100% 0 0)}to{clip-path:inset(0)}}
+.kit{position:absolute;left:calc(50% - var(--d)*.078);bottom:0;height:var(--p);width:calc(var(--p)*.34);transform:translateX(-50%);border:0;padding:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.kit img{position:absolute;left:50%;bottom:0;height:100%;width:auto;max-width:none;transform:translateX(-50%);visibility:hidden}
+.kit img.on{visibility:visible}
+.kit img.in,.kit img.out{visibility:visible;--m:linear-gradient(transparent 38%,#000 62%);-webkit-mask:var(--m) 50% 0/100% 265% no-repeat;mask:var(--m) 50% 0/100% 265% no-repeat;animation:melt .9s cubic-bezier(.35,.2,.6,.85) both}
+.kit img.out{--m:linear-gradient(#000 52%,transparent 64%)}.kit img.in{z-index:1}
+@keyframes melt{from{-webkit-mask-position:50% 0;mask-position:50% 0}to{-webkit-mask-position:50% 100%;mask-position:50% 100%}}
+.top .line{align-self:stretch}
+.cap{margin-top:14px;font:14px/20px ui-monospace,Menlo,Consolas,monospace}
+.top h1{margin:16px 24px 0;font-size:clamp(28px,4vw,40px);line-height:1.12;letter-spacing:-.03em;font-weight:600}
+.top p{margin:10px 24px 0;color:var(--ink-2)}
+/* four billboards. he stands next to each one */
+.ch{padding-top:var(--sp);--bw:min(470px,100vw - 48px);--leg:66px;--m:248px}
+.ch .in{max-width:1080px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:44px;align-items:end}
+.ch.rev .in{grid-template-columns:minmax(0,1fr) auto}.ch.rev .scene{order:2;flex-direction:row-reverse}
+.scene{display:flex;align-items:flex-end}
+.board{position:relative;flex:none;width:var(--bw);margin:0;padding-bottom:var(--leg)}
+.board>div{position:relative;border-radius:9px;background:#c79a68;padding:12px;box-shadow:inset 0 0 0 3px #8a6540,0 26px 40px -20px rgba(0,0,0,.6)}
+.board img,.board .pink{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:2px;background:#2a3358}
+.board .pink{background:#f7a8c6;display:grid;place-items:center}.board .pink svg{height:62%;fill:#141414}
+.board>i{position:absolute;bottom:0;left:21%;width:14px;height:var(--leg);background:linear-gradient(90deg,#94714d 64%,#79583a 0)}.board>i+i{left:auto;right:21%}
+.fig{position:relative;flex:none;height:var(--m);margin:0 0 -1px -38px;border:0;padding:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rev .fig{margin:0 -38px -1px 0}
+.fig img{display:block;height:100%;width:auto;max-width:none;user-select:none;-webkit-user-drag:none}
+html[data-theme=dark] .fig,html[data-theme=dark] .kit{filter:drop-shadow(0 0 16px rgba(178,190,255,.2))}
+.kneel{width:calc(var(--m)*.6162);background:url(img/ten/kneel.webp) 0 100%/300% 100% no-repeat;margin-bottom:-6px}
+.scarf{height:calc(var(--m)*1.1);transform-origin:50% 100%}.rev .scarf{margin-right:-72px}
+.jump{height:calc(var(--m)*.94)}
+.scarf.go{animation:sway 1.15s ease-in-out 3}@keyframes sway{25%{transform:rotate(-2.6deg)}75%{transform:rotate(2.6deg)}}
+.jump.go{animation:hop .66s cubic-bezier(.3,0,.7,1) 4}@keyframes hop{45%{transform:translateY(-17%);animation-timing-function:cubic-bezier(.3,0,.8,.6)}}
+.ball{position:absolute;left:87.05%;top:33.26%;height:11.75%!important;transform:translate(-50%,-50%)}
+.miami.go .ball{animation:keep .7s cubic-bezier(.2,.7,.5,1) 6}@keyframes keep{50%{transform:translate(-50%,-265%);animation-timing-function:cubic-bezier(.5,0,.8,.3)}}
+.tx{padding-bottom:34px}
+.yr{font:400 96px/.76 "Bebas Years",Impact,sans-serif;white-space:nowrap}
+.tx h2{margin-top:20px;font-size:26px;line-height:1.2;letter-spacing:-.03em;font-weight:600}
+.tx p{margin:8px 0 0;max-width:380px;color:var(--ink-2)}
+/* his words, and his signature */
+.words{padding:var(--sp) 24px 0;text-align:center;margin:0}
+.words blockquote{margin:0;font:600 clamp(32px,4vw,46px)/1.1 Caveat,cursive}
+.words img{display:block;width:136px;height:auto;margin:10px auto 0}html[data-theme=dark] .words img{filter:invert(1)}
+.words figcaption{margin-top:8px;font-size:13px;color:var(--ink-3)}
+.bye{padding:24px 24px 48px;text-align:center}
+.pill{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:999px;font-size:14.5px;font-weight:600;text-decoration:none;background:linear-gradient(#3a3a3c,#000);color:#fff}
+html[data-theme=dark] .pill{background:linear-gradient(#ffeb9c,#ffdb57);color:#1a1608}
+.bye small{display:block;margin-top:22px;font-size:12px;color:var(--ink-3)}.bye small+small{margin-top:4px}
+/* leo messi: big letters standing on the line, and him next to them with the shirt. the letters fill with sky blue and white when he lifts it */
+.leo{padding-top:var(--sp);text-align:center}
+.leolink{display:block;color:inherit;text-decoration:none}
+.leorow{--spot:122px;display:flex;align-items:flex-end;justify-content:center;height:154px}
+.leoword{position:relative;display:block;width:min(600px,calc(100vw - var(--spot) - 48px));aspect-ratio:3052/720;margin-bottom:-1px;transform:translateX(calc(var(--spot)*.5));transition:transform .5s cubic-bezier(.3,.9,.3,1)}
+.leo.here .leoword{transform:none}
+.leoword svg{position:absolute;inset:0;width:100%;height:100%;fill:var(--ink)}
+.leoword>span{position:absolute;inset:-1px;clip-path:inset(calc(100% - var(--f,0)*100%) 0 0);transition:clip-path .6s cubic-bezier(.4,.1,.4,1)}
+.leoword>span svg{inset:1px;width:calc(100% - 2px);height:calc(100% - 2px)}
+html[data-theme=light] .leoword>span svg{filter:drop-shadow(0 0 .7px rgba(20,40,80,.75))}
+.leospot{flex:none;width:var(--spot);height:100%}
+.tenline{height:2px;background:var(--hi,var(--ink));opacity:.24}
+.leo .pill{margin-top:20px}
+@media (hover:hover){.leolink:hover .leoword{--f:1!important}}
+@media (max-width:640px){.leorow{--spot:86px;height:128px}.leoword{width:calc(100vw - var(--spot) - 40px)}}
+.leolink{cursor:pointer}.leorow{position:relative}
+.tman{position:absolute;left:50%;bottom:-2.4px;width:106.56px;height:159.84px;margin-left:-53.28px;background:url(img/pose/shreey.webp) 0 0/800% 400% no-repeat;visibility:hidden}
+.leospot{position:relative}html[data-theme=dark] .tman{filter:drop-shadow(0 0 14px rgba(178,190,255,.26))}
+@media (max-width:640px){.tman{width:87.84px;height:131.76px;margin-left:-43.92px;bottom:-2px}}
+@media (max-width:920px){.ch .in,.ch.rev .in{grid-template-columns:minmax(0,1fr);justify-items:center;gap:0;padding:0}.ch.rev .scene{order:0;flex-direction:row}.scene{position:relative;justify-content:center;width:100%}
+.ch{--bw:min(520px,100vw - 48px);--m:clamp(190px,30vw,250px)}.fig,.rev .fig,.rev .scarf{position:absolute;right:max(4px,calc(50% - var(--bw)*.5 - 60px));bottom:0;margin:0 0 -1px}
+.ch{display:flex;flex-direction:column}.ch .in{width:100%;display:contents}.scene{order:0}.ch>.line{order:1;width:100%}.tx{order:2;padding:26px 24px 0;text-align:center}.tx p{margin-left:auto;margin-right:auto}.tx h2{margin-top:14px}.yr{font-size:min(84px,23vw)}
+.board{margin-right:auto;margin-left:max(12px,calc(50% - var(--bw)*.5 - 14px))}}
+@media (max-width:640px){.top{--d:min(100svh - 380px,68vw);--p:calc(var(--d)*1.22)}.pitch{margin-top:calc(22px + var(--d)*.22)}}
+@media (prefers-reduced-motion:reduce){.leoword{--f:1}.leo .leoword{transform:none}}
 </style>
-<section class="hero">
-<div class="num" id="num" aria-label="10, then messi"><span class="ten" aria-hidden="true">1<i>0</i>.</span><span class="nm" aria-hidden="true">messi.</span></div>
-<h1>some stories are bigger than <em>football.</em></h1>
-<p>a little appreciation for the magician from rosario. from a fan who grew up watching him.</p>
+<section class="top" id="top">
+<div class="label">For Leo Messi</div>
+<div class="pitch"><span class="dg" style="aspect-ratio:225/720"><svg viewBox="0 0 225 720" class="k on"><clipPath id="da0"><path d="M115 176H0V98Q47 98 76 90Q104 82 121 64Q138 45 151 10H225V710H115Z"/></clipPath><g clip-path="url(#da0)"><rect x="0.0" width="76.0" height="720" fill="#71a3dd"/><rect x="75.0" width="76.0" height="720" fill="#fff"/><rect x="150.0" width="76.0" height="720" fill="#71a3dd"/></g></svg><svg viewBox="0 0 225 720" class="k"><clipPath id="da1"><path d="M115 176H0V98Q47 98 76 90Q104 82 121 64Q138 45 151 10H225V710H115Z"/></clipPath><g clip-path="url(#da1)"><rect x="0.0" width="76.0" height="720" fill="#a3203f"/><rect x="75.0" width="76.0" height="720" fill="#1f4a9c"/><rect x="150.0" width="76.0" height="720" fill="#a3203f"/></g></svg><svg viewBox="0 0 225 720" class="k"><clipPath id="da2"><path d="M115 176H0V98Q47 98 76 90Q104 82 121 64Q138 45 151 10H225V710H115Z"/></clipPath><g clip-path="url(#da2)"><rect x="0.0" width="226.0" height="720" fill="#f7a8c6"/></g></svg></span><span class="dg" style="aspect-ratio:334/720"><svg viewBox="0 0 334 720" class="k on"><clipPath id="db0"><path d="M0 544V176Q0 92 43 46Q86 0 167 0Q248 0 291 46Q334 92 334 176V544Q334 628 291 674Q248 720 167 720Q86 720 43 674Q0 628 0 544ZM224 551V169Q224 100 167 100Q110 100 110 169V551Q110 620 167 620Q224 620 224 551Z"/></clipPath><g clip-path="url(#db0)"><rect x="0.0" width="67.8" height="720" fill="#71a3dd"/><rect x="66.8" width="67.8" height="720" fill="#fff"/><rect x="133.6" width="67.8" height="720" fill="#71a3dd"/><rect x="200.4" width="67.8" height="720" fill="#fff"/><rect x="267.2" width="67.8" height="720" fill="#71a3dd"/></g></svg><svg viewBox="0 0 334 720" class="k"><clipPath id="db1"><path d="M0 544V176Q0 92 43 46Q86 0 167 0Q248 0 291 46Q334 92 334 176V544Q334 628 291 674Q248 720 167 720Q86 720 43 674Q0 628 0 544ZM224 551V169Q224 100 167 100Q110 100 110 169V551Q110 620 167 620Q224 620 224 551Z"/></clipPath><g clip-path="url(#db1)"><rect x="0.0" width="67.8" height="720" fill="#a3203f"/><rect x="66.8" width="67.8" height="720" fill="#1f4a9c"/><rect x="133.6" width="67.8" height="720" fill="#a3203f"/><rect x="200.4" width="67.8" height="720" fill="#1f4a9c"/><rect x="267.2" width="67.8" height="720" fill="#a3203f"/></g></svg><svg viewBox="0 0 334 720" class="k"><clipPath id="db2"><path d="M0 544V176Q0 92 43 46Q86 0 167 0Q248 0 291 46Q334 92 334 176V544Q334 628 291 674Q248 720 167 720Q86 720 43 674Q0 628 0 544ZM224 551V169Q224 100 167 100Q110 100 110 169V551Q110 620 167 620Q224 620 224 551Z"/></clipPath><g clip-path="url(#db2)"><rect x="0.0" width="335.0" height="720" fill="#f7a8c6"/></g></svg></span><button class="kit" id="kit" type="button" aria-label="change the shirt"><img src="img/me/football-messi-10.webp" alt="" class=on><img src="img/me/barcelona.webp" alt=""><img src="img/me/miami.webp" alt=""></button></div>
+<div class="line" aria-hidden="true"></div>
+<div class="cap" id="cap">Argentina - Messi 10</div>
+<h1>some stories are bigger than <i>football</i>.</h1>
+<p>from a fan who grew up watching him.</p>
 </section>
 
-<style>
-.shirt{display:grid;place-items:center;padding:48px 24px 0}
-.shirt svg{width:min(320px,78vw);height:auto;filter:drop-shadow(0 24px 30px rgba(0,0,0,.14));transition:transform .6s var(--ease)}
-.shirt svg:hover{transform:rotate(-3deg) scale(1.02)}
-.shirt figcaption{margin-top:14px;font:600 18px Caveat,cursive;color:var(--ink-3)}
-</style>
-<figure class="shirt fade" style="margin:0">
-<svg viewBox="0 0 300 320" role="img" aria-label="a drawn sky-blue and white striped football shirt with the number 10 on the back">
-<defs>
-<clipPath id="body"><path d="M78 22 Q150 46 222 22 L292 66 L262 132 L232 116 L232 304 Q150 316 68 304 L68 116 L38 132 L8 66 Z"/></clipPath>
-<pattern id="stripes" width="44" height="10" patternUnits="userSpaceOnUse"><rect width="22" height="10" fill="#fff"/><rect x="22" width="22" height="10" fill="#75aadb"/></pattern>
-</defs>
-<g clip-path="url(#body)">
-<rect x="0" y="0" width="300" height="320" fill="url(#stripes)" transform="translate(8 0)"/>
-<path d="M8 66 L78 22 L68 116 L38 132 Z M292 66 L222 22 L232 116 L262 132 Z" fill="rgba(0,0,0,.05)"/>
-</g>
-<path d="M78 22 Q150 46 222 22 L292 66 L262 132 L232 116 L232 304 Q150 316 68 304 L68 116 L38 132 L8 66 Z" fill="none" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
-<path d="M112 30 Q150 54 188 30" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round"/>
-<text x="150" y="118" text-anchor="middle" font-family="-apple-system,Inter,Arial,sans-serif" font-weight="800" font-size="22" letter-spacing="3" fill="#000">MESSI</text>
-<text x="150" y="250" text-anchor="middle" font-family="-apple-system,Inter,Arial,sans-serif" font-weight="800" font-size="124" letter-spacing="-8" fill="#000">10</text>
-</svg>
-<figcaption>hover the shirt ↑</figcaption>
-</figure>
+<section class="ch fade"><div class="in">
+<div class="scene"><figure class="board"><div><img src="img/m-kid.jpg" alt="a young boy in a red and black kit with his arms out, next to a football"></div><i></i><i></i></figure><button class="fig kneel" type="button" aria-label="kneel with the shirt"></button></div>
+<div class="tx"><div class="yr">1987</div><h2>a dream began early.</h2><p>born in rosario. at thirteen he moved to barcelona, which paid for the treatment he needed to grow.</p></div>
+</div><div class="line" aria-hidden="true"></div></section>
+<section class="ch rev fade"><div class="in">
+<div class="scene"><figure class="board"><div><img src="img/m-barca.jpg" alt="messi in the blue and red striped shirt, celebrating" loading="lazy"></div><i></i><i></i></figure><button class="fig scarf" type="button" aria-label="wave the barcelona scarf"><img src="img/ten/scarf.webp" width="630" height="760" alt="me holding up an fc barcelona scarf"></button></div>
+<div class="tx"><div class="yr">2004–2021</div><h2>a journey of greatness.</h2><p>a debut at seventeen, then seventeen seasons in blue and red. six of his record eight ballon d'ors came here.</p></div>
+</div><div class="line" aria-hidden="true"></div></section>
+<section class="ch fade"><div class="in">
+<div class="scene"><figure class="board"><div><img src="img/m-trophy.jpg" alt="messi kissing the world cup trophy" loading="lazy"></div><i></i><i></i></figure><button class="fig jump" type="button" aria-label="jump for joy"><img src="img/ten/jump.webp" width="333" height="700" alt="me jumping in an argentina shirt"></button></div>
+<div class="tx"><div class="yr">2022</div><h2>a dream completed.</h2><p>two goals in the final, a calm penalty in the shootout, and the world cup at last, at thirty-five.</p></div>
+</div><div class="line" aria-hidden="true"></div></section>
+<section class="ch rev fade"><div class="in">
+<div class="scene"><figure class="board"><div><span class="pink"><svg viewBox="0 0 687 720" aria-hidden="true"><path d="M115 176H0V98Q47 98 76 90Q104 82 121 64Q138 45 151 10H225V710H115ZM353 544V176Q353 92 396 46Q439 0 520 0Q601 0 644 46Q687 92 687 176V544Q687 628 644 674Q601 720 520 720Q439 720 396 674Q353 628 353 544ZM577 551V169Q577 100 520 100Q463 100 463 169V551Q463 620 520 620Q577 620 577 551Z"/></svg></span></div><i></i><i></i></figure><button class="fig miami" type="button" aria-label="keep the ball up"><img src="img/ten/miami.webp" width="398" height="760" alt="me in a pink number 10 shirt, keeping a ball up"><img class="ball" src="img/ten/ball.webp" width="119" height="120" alt=""></button></div>
+<div class="tx"><div class="yr">2023</div><h2>still going.</h2><p>inter miami's first mls cup in 2025. then, at thirty-nine, one more world cup final with argentina.</p></div>
+</div><div class="line" aria-hidden="true"></div></section>
 
-<style>
-.tl{max-width:1120px;margin:0 auto;padding:110px 24px 0}
-.row{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr) 1px 230px;gap:32px;align-items:center;padding:28px 0}
-.row.rev{grid-template-columns:230px 1px minmax(0,1fr) minmax(0,340px)}
-.row+.row{border-top:1px solid rgba(0,0,0,.07)}
-.ph{margin:0;border-radius:16px;overflow:hidden;aspect-ratio:16/10;box-shadow:0 18px 40px -22px rgba(0,0,0,.45);background:#ddd}
-.ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
-.ph:hover img{transform:scale(1.04)}
-.lb{font-size:13px;font-weight:600;color:#194877;letter-spacing:.02em;text-transform:uppercase}
-.row h2{margin-top:6px;font-size:26px;line-height:1.2;letter-spacing:-.03em;font-weight:600}
-.row p{margin:8px 0 0;color:var(--ink-2);font-size:15px;max-width:440px}
-.vr{width:1px;height:80px;background:rgba(0,0,0,.1);justify-self:center}
-.yr{font:300 clamp(34px,4vw,52px)/1 var(--display);letter-spacing:-.04em;color:rgba(0,0,0,.54);text-align:right;white-space:nowrap}
-.row.rev .yr{text-align:left}
-.row.quote{grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr)}
-.qf{margin:0;text-align:center}
-.qf .q{margin:0;font:600 clamp(30px,3.4vw,42px)/1.1 Caveat,cursive;color:#000}
-.qf .qsign{display:block;width:120px;height:auto;margin:8px auto 0}
-.qf figcaption{margin-top:6px;font-size:12px;color:var(--ink-3)}
-.row .q small{display:block;margin-top:10px;font:400 13px var(--font);color:var(--ink-3)}
-@media (max-width:820px){.row,.row.rev,.row.quote{grid-template-columns:minmax(0,1fr);gap:14px}.row.rev .ph{order:-2}.row.rev .yr{order:1}.vr{display:none}.yr,.row.rev .yr{text-align:left;font-size:34px}.qf,.qf .q{text-align:left}.qf .qsign{margin-left:0}}
-</style>
-<section class="tl">
-<article class="row fade">
-<figure class="ph"><img src="img/m-kid.jpg" alt="a young boy in a red and black kit with his arms out, next to a football"></figure>
-<div><div class="lb">the boy from rosario</div><h2>a dream began early.</h2><p>born on 24 june 1987 in rosario, argentina. at around ten he was diagnosed with a growth hormone deficiency. at thirteen he moved to barcelona, which paid for his treatment.</p></div>
-<span class="vr" aria-hidden="true"></span><div class="yr">1987</div>
-</article>
-<article class="row rev fade">
-<div class="yr">2004–2021</div><span class="vr" aria-hidden="true"></span>
-<div><div class="lb">the years of believing</div><h2>a journey of greatness.</h2><p>from a seventeen-year-old debutant in october 2004 to eight ballon d'ors, more than any player in history. records, magic and resilience.</p></div>
-<figure class="ph"><img src="img/m-barca.jpg" alt="a footballer in a blue and red striped shirt, celebrating"></figure>
-</article>
-<article class="row fade">
-<figure class="ph"><img src="img/m-trophy.jpg" alt="a footballer kissing the world cup trophy"></figure>
-<div><div class="lb">the night in qatar</div><h2>a dream completed.</h2><p>18 december 2022. two goals in the final, a calm penalty in the shootout, and the world cup at last, at thirty-five.</p></div>
-<span class="vr" aria-hidden="true"></span><div class="yr">2022</div>
-</article>
-<article class="row quote fade">
-<div><div class="lb">what he reminds me of</div><h2>more than just a player.</h2><p>he reminds me to keep going, to stay humble, and to believe, even when it's hard.</p></div>
-<span class="vr" aria-hidden="true"></span>
-<figure class="qf"><blockquote class="q">“i dreamed it so many times,<br>i wanted it so much…”</blockquote><img class="qsign" src="img/messi-sign.svg" alt="Lionel Messi's signature" width="120" height="91"><figcaption>lionel messi, on instagram after the 2022 world cup final (translated from spanish)</figcaption></figure>
-</article>
+<figure class="words fade"><blockquote>“i dreamed it so many times,<br>i wanted it so much…”</blockquote><img src="img/messi-sign.svg" alt="lionel messi's signature" width="136" height="103"><figcaption>lionel messi, after the 2022 final (translated from spanish)</figcaption></figure>
+
+<section class="leo fade" id="ten" aria-label="leo messi">
+<div class="leolink" id="again"><span class="leorow"><span class="leoword" id="leoword"><svg viewBox="0 0 3052 720" aria-hidden="true"><path d="M0 10H110V610H291V710H0ZM344 10H644V110H454V295H605V395H454V610H644V710H344ZM699 544V176Q699 92 742 46Q785 0 866 0Q947 0 990 46Q1033 92 1033 176V544Q1033 628 990 674Q947 720 866 720Q785 720 742 674Q699 628 699 544ZM923 551V169Q923 100 866 100Q809 100 809 169V551Q809 620 866 620Q923 620 923 551ZM1297 10H1454L1524 511H1526L1596 10H1753V710H1649V180H1647L1567 710H1475L1395 180H1393V710H1297ZM1835 10H2135V110H1945V295H2096V395H1945V610H2135V710H1835ZM2179 544V504H2283V552Q2283 620 2340 620Q2368 620 2382 604Q2397 587 2397 550Q2397 506 2377 472Q2357 439 2303 392Q2235 332 2208 284Q2181 235 2181 174Q2181 91 2223 46Q2265 0 2345 0Q2424 0 2464 46Q2505 91 2505 176V205H2401V169Q2401 133 2387 116Q2373 100 2346 100Q2291 100 2291 167Q2291 205 2312 238Q2332 271 2386 318Q2455 378 2481 427Q2507 476 2507 542Q2507 628 2464 674Q2422 720 2341 720Q2261 720 2220 674Q2179 629 2179 544ZM2551 544V504H2655V552Q2655 620 2712 620Q2740 620 2754 604Q2769 587 2769 550Q2769 506 2749 472Q2729 439 2675 392Q2607 332 2580 284Q2553 235 2553 174Q2553 91 2595 46Q2637 0 2717 0Q2796 0 2836 46Q2877 91 2877 176V205H2773V169Q2773 133 2759 116Q2745 100 2718 100Q2663 100 2663 167Q2663 205 2684 238Q2704 271 2758 318Q2827 378 2853 427Q2879 476 2879 542Q2879 628 2836 674Q2794 720 2713 720Q2633 720 2592 674Q2551 629 2551 544ZM2942 10H3052V710H2942Z"/></svg><span><svg viewBox="0 0 3052 720" aria-hidden="true"><clipPath id="cleo"><path d="M0 10H110V610H291V710H0ZM344 10H644V110H454V295H605V395H454V610H644V710H344ZM699 544V176Q699 92 742 46Q785 0 866 0Q947 0 990 46Q1033 92 1033 176V544Q1033 628 990 674Q947 720 866 720Q785 720 742 674Q699 628 699 544ZM923 551V169Q923 100 866 100Q809 100 809 169V551Q809 620 866 620Q923 620 923 551ZM1297 10H1454L1524 511H1526L1596 10H1753V710H1649V180H1647L1567 710H1475L1395 180H1393V710H1297ZM1835 10H2135V110H1945V295H2096V395H1945V610H2135V710H1835ZM2179 544V504H2283V552Q2283 620 2340 620Q2368 620 2382 604Q2397 587 2397 550Q2397 506 2377 472Q2357 439 2303 392Q2235 332 2208 284Q2181 235 2181 174Q2181 91 2223 46Q2265 0 2345 0Q2424 0 2464 46Q2505 91 2505 176V205H2401V169Q2401 133 2387 116Q2373 100 2346 100Q2291 100 2291 167Q2291 205 2312 238Q2332 271 2386 318Q2455 378 2481 427Q2507 476 2507 542Q2507 628 2464 674Q2422 720 2341 720Q2261 720 2220 674Q2179 629 2179 544ZM2551 544V504H2655V552Q2655 620 2712 620Q2740 620 2754 604Q2769 587 2769 550Q2769 506 2749 472Q2729 439 2675 392Q2607 332 2580 284Q2553 235 2553 174Q2553 91 2595 46Q2637 0 2717 0Q2796 0 2836 46Q2877 91 2877 176V205H2773V169Q2773 133 2759 116Q2745 100 2718 100Q2663 100 2663 167Q2663 205 2684 238Q2704 271 2758 318Q2827 378 2853 427Q2879 476 2879 542Q2879 628 2836 674Q2794 720 2713 720Q2633 720 2592 674Q2551 629 2551 544ZM2942 10H3052V710H2942Z"/></clipPath><g clip-path="url(#cleo)"><rect y="0.0" width="3052" height="241.0" fill="#71a3dd"/><rect y="240.0" width="3052" height="241.0" fill="#fff"/><rect y="480.0" width="3052" height="241.0" fill="#71a3dd"/></g></svg></span></span><span class="leospot"><span class="tman" id="tman" aria-hidden="true"></span></span></span>
+<div class="tenline" aria-hidden="true"></div></div>
 </section>
-
-<style>
-.end{position:relative;padding:96px 24px 64px;text-align:center;overflow:hidden}
-.end .ln{display:flex;align-items:center;gap:24px;max-width:860px;margin:0 auto}
-.end .ln::before,.end .ln::after{content:"";flex:1;height:1px;background:rgba(0,0,0,.18)}
-.stars{display:flex;justify-content:center;gap:8px}
-.stars svg{width:24px;height:24px;color:#75aadb}
-.end p{margin:12px 0 0;font-size:16px}
-.end .ten{margin-top:6px;color:#194877;font-weight:600}
-.end a{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;margin-top:32px;border-radius:999px;font-size:14px;font-weight:500;text-decoration:none;background:linear-gradient(#3a3a3c,#000);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
-.end a:hover{color:#fff}
-.end small{display:block;margin-top:20px;font-size:12px;color:var(--ink-3)}
-.end .sign{display:block;width:150px;height:auto;margin:6px auto 0}
-.end small.credit{margin-top:6px;font-size:11px;color:rgba(0,0,0,.64)}
-.end small.credit a{display:inline;height:auto;padding:0;margin:0;background:none;box-shadow:none;color:inherit;font-size:inherit;font-weight:400;text-decoration:underline;text-underline-offset:2px}
-.end small.credit a:hover{color:#000}
-.bars{position:absolute;bottom:0;width:68px;height:130px;background:linear-gradient(90deg,#b8d3ee 0 24px,transparent 24px 44px,#b8d3ee 44px 68px)}
-.bars.l{left:0}.bars.r{right:0;transform:scaleX(-1)}
-@media (max-width:820px){.bars{display:none}}
-</style>
-<section class="end fade">
-<div class="ln"><div class="stars" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.6l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.3 6.1 20.5l1.3-6.5L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.6l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.3 6.1 20.5l1.3-6.5L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.6l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.3 6.1 20.5l1.3-6.5L2.5 9.4l6.6-.8z"/></svg></div></div>
-<p>thank you for making millions believe.</p>
-<p class="ten">— 10.</p>
-<a href="index.html">back to shreeyjan's world ↗</a>
+<div class="bye"><a class="pill" href="index.html">back to shreeyjan's world</a>
 <small>a personal fan page. not affiliated with any player, club or brand.</small>
-<small class="credit">signature: by Lionel Messi, extracto de su firma, <a href="https://commons.wikimedia.org/wiki/Special:Redirect/page/113219397">Firma de Lionel Messi</a>, public domain, via Wikimedia Commons.</small>
-<span class="bars l" aria-hidden="true"></span><span class="bars r" aria-hidden="true"></span>
-</section>
+<small>signature: <a href="https://commons.wikimedia.org/wiki/Special:Redirect/page/113219397">firma de lionel messi</a>, public domain, via wikimedia commons.</small></div>
 </main>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" fill-opacity="0.2" fill-rule="evenodd" d="M10.69 2.56Q10.53 2.74 10.42 2.96L8.27 7.46A0.25 0.25 0 0 1 8.07 7.6L3.13 8.26A1.75 1.75 0 0 0 2.15 11.26L5.76 14.7A0.25 0.25 0 0 1 5.84 14.93L4.94 19.83A1.75 1.75 0 0 0 7.49 21.69L11.88 19.32A0.25 0.25 0 0 1 12.12 19.32L16.51 21.69A1.75 1.75 0 0 0 19.06 19.83L18.16 14.93A0.25 0.25 0 0 1 18.24 14.7L21.85 11.26A1.75 1.75 0 0 0 20.87 8.26L15.93 7.6A0.25 0.25 0 0 1 15.73 7.46L13.58 2.96A1.75 1.75 0 0 0 10.69 2.56Z"/><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M11.1 3.28A1 1 0 0 1 12.9 3.28L15.06 7.78A1 1 0 0 0 15.83 8.34L20.77 9A1 1 0 0 1 21.33 10.72L17.72 14.16A1 1 0 0 0 17.43 15.06L18.32 19.97A1 1 0 0 1 16.87 21.03L12.48 18.66A1 1 0 0 0 11.52 18.66L7.13 21.03A1 1 0 0 1 5.68 19.97L6.57 15.06A1 1 0 0 0 6.28 14.16L2.67 10.72A1 1 0 0 1 3.23 9L8.17 8.34A1 1 0 0 0 8.94 7.78Z"/></symbol></defs></svg>
 
 <script>
 {
-const num = document.getElementById('num');
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  setInterval(() => { if (!document.hidden) num.classList.toggle('swap'); }, 2600);
+const $ = id => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* the shirt changes, and the 10 changes with it. a tap goes to the next one */
+{
+  const imgs = [...$('kit').children], digits = [...document.querySelectorAll('.dg')], names = ['Argentina', 'Barcelona', 'Miami']; let i = 0, timer, end;
+  const set = (l, n, c) => l.forEach((e, k) => e.classList.toggle(c, k === n));
+  const clean = () => { clearTimeout(end); [imgs, ...digits.map(d => [...d.children])].forEach(l => { l.forEach(e => e.classList.remove('in', 'out')); set(l, i, 'on'); }); };
+  function next() { clean(); const was = i; i = (i + 1) % names.length; $('cap').textContent = names[i] + ' - Messi 10'; if (calm) return clean(); void $('kit').offsetWidth; imgs[was].classList.remove('on'); imgs[was].classList.add('out'); imgs[i].classList.add('in'); digits.forEach(d => d.children[i].classList.add('in')); end = setTimeout(clean, 930); }
+  const run = () => { clearInterval(timer); if (!calm) timer = setInterval(() => { if (!document.hidden && $('top').getBoundingClientRect().bottom > 120) next(); }, 2800); };
+  $('kit').addEventListener('click', () => { next(); run(); }); run();
 }
+
+/* next to the billboards: each one does his thing when you get there, or when you point at him or tap him */
+{
+  const kneel = f => { if (f.busy) return; f.busy = 1; let k = 0; const step = () => { f.style.backgroundPosition = `${k * 50}% 100%`; if (++k < 3) setTimeout(step, 620); else setTimeout(() => { f.busy = 0; }, 900); }; step(); };
+  const go = f => { if (calm) return; if (f.classList.contains('kneel')) return kneel(f); f.classList.add('go'); };
+  const figs = [...document.querySelectorAll('.fig')]; if (calm) document.querySelector('.kneel').style.backgroundPosition = '100% 100%';
+  figs.forEach(f => { f.addEventListener('animationend', e => { if (e.target === f || e.target.classList.contains('ball')) f.classList.remove('go'); }); f.addEventListener('pointerenter', () => go(f)); f.addEventListener('click', () => go(f)); });
+  const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) go(x.target); }), { threshold: .75 }); figs.forEach(f => io.observe(f));
+}
+
+/* the same tribute as on the home page: he walks in, takes the shirt out and lifts it, and the name fills with the flag */
+{
+  const man = $('tman'), leo = $('ten'), word = $('leoword'); let t = 0, raf = 0, on = false;
+  const frame = k => { man.style.backgroundPosition = `${k % 8 / 7 * 100}% ${Math.floor(k / 8) / 3 * 100}%`; }, put = (x, f) => { man.style.transform = `translateX(${x.toFixed(1)}px) scaleX(${f})`; }, fill = v => word.style.setProperty('--f', v);
+  const play = (l, then) => { if (!l.length) return then && then(); const [k, ms, go] = l.shift(); if (go) go(); frame(k); t = setTimeout(play, ms, l, then); };
+  const hold = () => { t = setTimeout(() => play([[30, 1700], [28, 900], [29, 260], [28, 260], [29, 260]], () => { frame(31); hold(); }), 5200); };
+  const stop = () => { clearTimeout(t); cancelAnimationFrame(raf); };
+  function start() {
+    stop(); fill(0); leo.classList.add('here'); man.style.visibility = 'visible'; const H = man.offsetHeight / 1.08; let x = Math.min(H * 2.4, innerWidth - man.parentNode.getBoundingClientRect().left + H * .2), step = 7, last = performance.now();
+    const walk = n => { const d = Math.min(.04, (n - last) / 1000) * Math.min(H * 2, Math.max(H * .5, x * 3)); last = n; x -= d; step += d / (H * .95 / 8); if (x > 1) { frame(Math.floor(step) % 8); put(x, -1); raf = requestAnimationFrame(walk); return; }
+      put(0, -1); play([[8, 160], [23, 70], [15, 110, () => put(0, 1)], [24, 380], [25, 420], [26, 620], [27, 620, () => fill(.55)], [28, 900, () => fill(1)], [29, 270], [28, 270], [29, 270], [28, 560], [30, 1500]], () => { frame(31); hold(); }); };
+    raf = requestAnimationFrame(walk);
+  }
+  if (calm) { leo.classList.add('here'); man.style.visibility = 'visible'; frame(31); put(0, 1); fill(1); }
+  else { new IntersectionObserver(es => { const v = es[es.length - 1].isIntersecting; if (v && !on) start(); else if (!v && on) { stop(); fill(0); leo.classList.remove('here'); man.style.visibility = 'hidden'; } on = v; }, { threshold: .2 }).observe(leo.querySelector('.leorow')); $('again').addEventListener('click', start); }
+}
+
 const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { threshold: .12 }) : null;
 document.querySelectorAll('.fade').forEach(el => io ? io.observe(el) : el.classList.add('in'));
 }
