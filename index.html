@@ -111,9 +111,6 @@ html[data-theme=dark] a.wk:hover{background:rgba(255,255,255,.045)}
 html[data-theme=dark] .wk .tags i{background:rgba(255,255,255,.08)}
 html[data-theme=dark] .wk .more img{background:#2a3358}
 html[data-theme=dark] .fnin{color:var(--ink)}
-html[data-theme=dark] .secret{color:var(--ink-2)}
-html[data-theme=dark] .secret a{color:var(--ink);text-decoration-color:rgba(255,255,255,.35)}
-html[data-theme=dark] .secret a:hover{color:#fff}
 html[data-theme=dark] .foot nav a{text-decoration-color:rgba(255,255,255,.35)}
 html[data-theme=dark] .mark-big{color:rgba(196,208,255,.10)}
 </style>
@@ -391,8 +388,6 @@ html[data-theme=light] .walked{background:#c98a1b}
 .ending h2{font-size:40px;line-height:1.1;letter-spacing:-.03em}
 .ending .row2{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:24px}
 </style>
-<p class="secret fade"><span>you made it this far.</span><span>there's one more thing i care about.</span><a href="10.html">a little something for the number 10 ↗</a></p>
-<style>.secret{margin:calc(var(--sp)*.7) auto 0;max-width:420px;padding:0 24px;text-align:center;font-size:13px;color:rgba(0,0,0,.62);display:flex;flex-direction:column;gap:2px}.secret a{margin-top:6px;color:rgba(0,0,0,.72);text-decoration-color:rgba(0,0,0,.2);text-underline-offset:3px}.secret a:hover{color:#000;text-decoration-color:#ffe066}</style>
 <section id="contact" class="ending fade">
 <h2>let's build<br>something <i>together</i>.</h2>
 <p class="sub">got an idea, a role or a question? my inbox is open.</p>
@@ -401,6 +396,53 @@ html[data-theme=light] .walked{background:#c98a1b}
 <div class="lastline" id="lastline" aria-hidden="true"></div>
 </section>
 </main>
+
+<style>
+/* the last stop: he kneels between a big 1 and 0, the way he stands inside his own name at the top.
+   the picture stays on the screen while you scroll, and every bit of scroll is one more moment of the tribute */
+.leo{position:relative;height:230vh;height:calc(100svh + 125vh);--d:min(max(44svh,100svh - 478px),620px,66vw);--p:calc(var(--d)*.91);--g:calc(var(--p)*.6)}
+.leo .pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;overflow:hidden;text-align:center}
+.leo section{flex:1 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:66px 0 0}
+.leo .foot{flex:0 1 auto;min-height:0;padding-top:26px}.leo .mark-big{margin-top:18px}
+.pitch{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:var(--g);height:var(--d)}
+.dg{position:relative;display:block;height:var(--d);transition:transform .55s cubic-bezier(.3,.9,.3,1)}
+.dg svg{position:absolute;inset:0;width:100%;height:100%;display:block;fill:rgba(60,34,14,.13)}
+html[data-theme=dark] .dg svg{fill:rgba(196,208,255,.13)}
+.dg>span{position:absolute;inset:-1px;clip-path:inset(calc(100% - var(--f,0)*100%) 0 0);transition:clip-path .3s linear}
+.dg>span svg{inset:1px;width:calc(100% - 2px);height:calc(100% - 2px)}
+.pitch.away .one{transform:translateX(calc(var(--g)*.5 - var(--d)*.03))}.pitch.away .zero{transform:translateX(calc(var(--g)*-.5 + var(--d)*.03))}
+.pitch::before{content:"";position:absolute;z-index:-1;left:50%;top:46%;width:calc(var(--p)*2.6);height:calc(var(--p)*1.8);transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(178,200,255,.30),rgba(150,170,245,.10) 60%,transparent);opacity:0;transition:opacity .8s}
+html[data-theme=light] .pitch::before{background:radial-gradient(closest-side,rgba(255,255,255,.75),rgba(255,255,255,.2) 60%,transparent)}
+.pitch.lit::before{opacity:1}
+.tenman{position:absolute;z-index:1;left:50%;bottom:calc(var(--p)*-.0196);width:calc(var(--p)*.6427);height:calc(var(--p)*1.1334);transform:translateX(-50%);background:url(img/pose/ten.webp) 0 0/400% 200% no-repeat}
+.pitch.away .tenman,.pitch.out .tenman{visibility:hidden}
+.pitch.roar .dg{animation:roar .5s cubic-bezier(.3,.7,.4,1) 2}.pitch.roar .zero{animation-delay:.12s}
+@keyframes roar{35%{translate:0 -3.5%}100%{translate:0 0}}
+.tenline{align-self:stretch;height:2px;background:var(--hi,var(--ink));opacity:.24}
+.says{display:grid;margin:18px 0 14px;padding:0 24px}
+.says p{grid-area:1/1;align-self:center;margin:0;font:600 32px/1.2 var(--display);letter-spacing:-.03em;text-wrap:balance;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s}
+.says p.on{opacity:1;transform:none;transition-delay:.08s}
+#contact{scroll-margin-top:max(0px,24svh - var(--sp))}
+.only-read{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (max-width:640px){#contact{scroll-margin-top:-24px}.leo{--p:min(40svh,72vw);--d:calc(var(--p)*.96);--g:calc(var(--p)*.46)}.says p{font-size:28px}}
+@media (max-height:520px){.says{margin:10px 0 8px}.says p{font-size:22px}.leo{--p:34svh;--d:calc(var(--p)*1.1);--g:calc(var(--p)*.6)}.leo section{padding-top:60px}.leo .foot{padding-top:12px}.leo .mark-big{margin-top:8px}}
+@media (prefers-reduced-motion:reduce){.leo{height:auto}.leo .pin{position:relative}}
+</style>
+<div class="leo" id="ten">
+<div class="pin">
+<section aria-label="a little something for the number 10">
+<div class="pitch away" id="pitch" aria-hidden="true"><span class="dg one" style="aspect-ratio:225/700"><svg viewBox="0 0 225 700"><path d="M115 166H0V88Q47 88 76 80Q104 72 121 54Q138 35 151 0H225V700H115Z"/></svg><span><svg viewBox="0 0 225 700"><clipPath id="cone"><path d="M115 166H0V88Q47 88 76 80Q104 72 121 54Q138 35 151 0H225V700H115Z"/></clipPath><g clip-path="url(#cone)"><rect x="0.0" width="76.0" height="700" fill="#71a3dd"/><rect x="75.0" width="76.0" height="700" fill="#fff"/><rect x="150.0" width="76.0" height="700" fill="#71a3dd"/></g></svg></span></span><div class="tenman" id="tenman"></div><span class="dg zero" style="aspect-ratio:334/720"><svg viewBox="0 0 334 720"><path d="M0 544V176Q0 92 43 46Q86 0 167 0Q248 0 291 46Q334 92 334 176V544Q334 628 291 674Q248 720 167 720Q86 720 43 674Q0 628 0 544ZM224 551V169Q224 100 167 100Q110 100 110 169V551Q110 620 167 620Q224 620 224 551Z"/></svg><span><svg viewBox="0 0 334 720"><clipPath id="czero"><path d="M0 544V176Q0 92 43 46Q86 0 167 0Q248 0 291 46Q334 92 334 176V544Q334 628 291 674Q248 720 167 720Q86 720 43 674Q0 628 0 544ZM224 551V169Q224 100 167 100Q110 100 110 169V551Q110 620 167 620Q224 620 224 551Z"/></clipPath><g clip-path="url(#czero)"><rect x="0.0" width="67.8" height="720" fill="#71a3dd"/><rect x="66.8" width="67.8" height="720" fill="#fff"/><rect x="133.6" width="67.8" height="720" fill="#71a3dd"/><rect x="200.4" width="67.8" height="720" fill="#fff"/><rect x="267.2" width="67.8" height="720" fill="#71a3dd"/></g></svg></span></span></div>
+<div class="tenline" aria-hidden="true"></div>
+<p class="only-read">one last thing i care about: the boy from rosario. he reminds me to keep going, to stay humble, and to believe, even when it's hard. gracias, leo. thank you for making millions believe.</p>
+<div class="says" id="says" aria-hidden="true"><p class="on">one last thing i <i>care</i> about.</p><p>the boy from <i>rosario</i>.</p><p>he reminds me to <i>keep going</i>,</p><p>to stay <i>humble</i>,</p><p>and to <i>believe</i>, even when it's hard.</p><p><i>gracias</i>, leo.</p><p>thank you for making <i>millions</i> believe.</p></div>
+<a class="pill pill-light" href="10.html">read the full story →</a>
+</section>
+<footer class="foot">
+<nav aria-label="elsewhere"><a href="https://github.com/Shreey001">github</a>·<a href="https://www.linkedin.com/in/shreejan-bhattarai/">linkedin</a>·<a href="https://www.instagram.com/i_am_shreey001">instagram</a>·<a href="https://retrocymera.vercel.app/index.html">retro camera</a>·<a href="https://kiko-khaki.vercel.app/">kiko</a><i class="ld">·</i><span>© 2026 shreejan bhattarai</span></nav>
+<div class="mark-big" aria-hidden="true">shreeyjan</div>
+</footer>
+</div>
+</div>
 <div class="stage" aria-hidden="true"><div class="guy" id="guy"><i></i><img alt="" draggable="false"></div></div>
 
 <style>
@@ -410,10 +452,6 @@ html[data-theme=light] .walked{background:#c98a1b}
 .foot nav a{text-underline-offset:3px;text-decoration-color:rgba(0,0,0,.2)}
 .mark-big{font:700 clamp(80px,19vw,240px)/.8 var(--display);letter-spacing:-.06em;color:rgba(60,34,14,.11);margin-top:40px;user-select:none;white-space:nowrap}
 </style>
-<footer class="foot">
-<nav aria-label="elsewhere"><a href="https://github.com/Shreey001">github</a>·<a href="https://www.linkedin.com/in/shreejan-bhattarai/">linkedin</a>·<a href="https://www.instagram.com/i_am_shreey001">instagram</a>·<a href="https://retrocymera.vercel.app/index.html">retro camera</a>·<a href="https://kiko-khaki.vercel.app/">kiko</a><i class="ld">·</i><span>© 2026 shreejan bhattarai</span></nav>
-<div class="mark-big" aria-hidden="true">shreeyjan</div>
-</footer>
 
 <script>
 {
@@ -536,7 +574,7 @@ const star = (() => {
   slot.addEventListener('click', () => { show(next()); restart(); });
   addEventListener('load', () => looks.forEach((l, n) => { new Image().src = src(n); }));
   label(); restart();
-  return { slot, word,
+  return { slot, word, at: -1, k: 1, foot: 0,
     look: () => front.src, onlook(f) { wearing = f; f(front.src); },
     leave() { turn++; clearInterval(timer); settle(); word.classList.add('out'); },
     gone() { word.classList.add('away'); word.classList.remove('out'); type('out for a walk'); },
@@ -545,24 +583,45 @@ const star = (() => {
     back() { word.classList.remove('out', 'away'); restart(); } };
 })();
 
+/* the tribute. where you are in the section decides the pose, the line and how far the 10 is filled.
+   it always goes through every pose on the way, and it plays backwards when you scroll back up */
+const ten = (() => {
+  const sec = $('ten'), pin = sec.firstElementChild, pitch = $('pitch'), man = $('tenman'), says = [...$('says').children], calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const AT = [-9, .06, .19, .33, .38, .53, .69, .84], LINE = [0, 1, 2, 3, 3, 4, 5, 6], FILL = [0, 0, .16, .42, .6, 1, 1, 1]; let pose = -1, goal = 0, here = false, timer = 0;
+  function show(k) {
+    const up = k > pose; pose = k; man.style.backgroundPosition = `${k % 4 / 3 * 100}% ${k > 3 ? 100 : 0}%`; says.forEach((p, n) => p.classList.toggle('on', n === LINE[k])); pitch.style.setProperty('--f', FILL[k]); pitch.classList.toggle('lit', k > 4);
+    if (k === 7 && up && !calm) { pitch.classList.remove('roar'); void pitch.offsetWidth; pitch.classList.add('roar'); } else if (k < 7) pitch.classList.remove('roar');
+  }
+  function go() { if (timer || pose === goal) return; show(pose + Math.sign(goal - pose)); timer = setTimeout(() => { timer = 0; go(); }, 110); }
+  function read() { if (calm) return; const r = sec.getBoundingClientRect(), p = -r.top / Math.max(1, r.height - pin.offsetHeight); goal = 0; if (here) AT.forEach((a, k) => { if (p >= a) goal = k; }); go(); }
+  if (calm) { here = true; pitch.className = 'pitch'; show(7); } else show(0);
+  addEventListener('scroll', read, { passive: true }); addEventListener('resize', read);
+  return { at: 5, k: 1.1334, foot: .0173, sec, src: 'img/pose/ten1.webp',
+    box() { const r = man.getBoundingClientRect(), h = r.height / 1.1334; return { x: r.left + r.width / 2, y: r.bottom + scrollY - r.height * .0173, h }; },
+    look() { return this.src; }, dress() { return this.src; },
+    leave() { here = false; pitch.classList.add('out'); read(); }, gone() { pitch.classList.add('away'); pitch.classList.remove('out'); },
+    open() { pitch.classList.add('out'); pitch.classList.remove('away'); }, back() { pitch.classList.remove('out', 'away'); here = true; read(); } };
+})();
+
 /* him, on every section. scrolling decides where he should be, and he walks, turns or hops to get there.
    nothing scrolls, he goes nowhere: he stands, blinks, looks at his phone */
 const guy = (() => {
   const el = $('guy'), skin = el.firstElementChild, suit = el.lastElementChild, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const STAND = 8, BLINK = 9, CROUCH = 10, RISE = 11, AIR = 12, FALL = 13, LAND = 14, FRONT = 15, PHONE = 16, THUMB = 18, ARMS = 19, STRETCH = 20, SMILE = 21, WAVE = 22, SIDE = 23;
   const win = document.querySelector('#finder .win'), cta = [...document.querySelectorAll('#hero a')].pop(), mark = $('strider'), note = document.querySelector('#about .card'), qs = document.querySelector('#faq .card'), say = document.querySelector('#contact .sub'), row = document.querySelector('#contact .row2'), end = $('lastline');
-  let spots = [], vw = 0, vh = 0, at = -1, x = 0, y = 0, h = 150, face = 1, mode = 'off', from = null, to = -1, t0 = 0, v = 0, step = 7, going = false, raf = 0, prev = 0, nap = 0, ready = false, cur = -1, flip = 0, quiet = 0, hold = null, sx = 1, sy = 1, home = null, hit = 0;
+  let spots = [], vw = 0, vh = 0, at = -1, x = 0, y = 0, h = 150, face = 1, mode = 'off', from = null, to = -1, t0 = 0, v = 0, step = 7, going = false, raf = 0, prev = 0, nap = 0, ready = false, cur = -1, flip = 0, quiet = 0, hold = null, sx = 1, sy = 1, home = null, hit = 0, body = star;
+  star.box = () => home;
   const top = e => { let t = 0; for (; e; e = e.offsetParent) t += e.offsetTop; return t; }, clamp = (n, a, b) => Math.min(b, Math.max(a, n)), S = () => scrollY;
   function frame(k) { if (k === cur) return; cur = k; skin.style.backgroundPosition = `${(k % 8) / 7 * 100}% ${Math.floor(k / 8) * 50}%`; }
   function place() {
     el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`; const on = el.classList.contains('suit'), c = `${h.toFixed(1)}/${face}/${sx.toFixed(3)}/${sy.toFixed(3)}/${on}`; if (place.c === c) return; place.c = c;
-    if (on) { suit.style.height = h + 'px'; suit.style.transform = `translateX(-50%) scale(${sx},${sy})`; return; }
+    if (on) { suit.style.height = h * body.k + 'px'; suit.style.bottom = -h * body.k * body.foot + 'px'; suit.style.transform = `translateX(-50%) scale(${sx},${sy})`; return; }
     const w = h * .72; skin.style.width = w + 'px'; skin.style.height = h * 1.08 + 'px'; skin.style.left = -w / 2 + 'px'; skin.style.bottom = -h * .016 + 'px'; skin.style.transform = `scale(${face * sx},${sy})`;
   }
-  star.onlook(u => { if (mode === 'off') { suit.src = u; suit.decode().catch(() => {}); } });
+  star.onlook(u => { if (mode === 'off' && at < 0) { suit.src = u; suit.decode().catch(() => {}); } });
   const wear = on => el.classList.toggle('suit', on);
   function measure() {
-    vw = document.documentElement.clientWidth; vh = innerHeight; const small = vw <= 640, H = small ? 122 : 148, in_ = H * .3, R = e => e.getBoundingClientRect(), max = document.documentElement.scrollHeight - vh;
+    vw = document.documentElement.clientWidth; vh = innerHeight; const small = vw <= 640, H = small ? 122 : 148, in_ = H * .3, R = e => e.getBoundingClientRect();
     const sl = R(star.slot), shut = win.hidden || win.classList.contains('gone'); home = { x: sl.left + sl.width / 2, y: top(star.slot) + star.slot.offsetHeight, h: star.slot.offsetHeight };
     const box = win.parentNode, br = R(box), pad = parseFloat(getComputedStyle(box).paddingLeft), f = { left: br.left + pad, right: br.right - pad }, fy = top(win), c = R(cta), gap = fy - top(cta) - cta.offsetHeight, H0 = small && gap >= 100 ? Math.min(H, gap - 4) : H, clear = gap > H0, m = R(mark), n = R(note), q = R(qs), words = document.createRange(); words.selectNodeContents(say); const right = Math.max(words.getBoundingClientRect().right, row.lastElementChild.getBoundingClientRect().right), side = vw > 860, fb = f.right - in_, ry = top(mark) + mark.offsetHeight - 2, ny = top(note), qy = top(qs), ey = top(end);
     /* he leaves before the page takes him under the menu, as soon as the next place is on screen */
@@ -572,7 +631,8 @@ const guy = (() => {
       { y: ry, h: mark.offsetHeight, a: m.left + m.width / 2, b: m.left + m.width / 2, s0: ry - vh * .97, s1: ry, does: [THUMB, PHONE] },
       { y: ny, h: H, a: n.right - in_, b: n.left + in_, on: note, s0: Math.max(ny - vh * .86, ry - mark.offsetHeight * 1.1), s1: ny - vh * .3, does: [SMILE, STRETCH] },
       { y: qy, h: H, a: q.left + in_, b: q.right - in_, on: qs, s0: early(qy, ny), s1: qy - vh * .3, does: [ARMS, THUMB] },
-      { y: ey, h: H, a: side ? Math.min(vw - in_, right + H * 2.6) : vw - in_, b: side ? right + H * .5 : vw / 2, s0: Math.min(early(ey, qy), max - 90), s1: Math.min(ey - vh * .5, max - 6), does: [WAVE] }
+      { y: ey, h: H, a: side ? Math.min(vw - in_, right + H * 2.6) : vw - in_, b: side ? right + H * .5 : vw / 2, s0: early(ey, qy), s1: ey - vh * .6, does: [WAVE] },
+      { g: ten, y: top(ten.sec) + vh * .7, h: H, s0: top(ten.sec) - vh * .34 }
     ];
     /* the window is closed, or there is no free room above it: he goes straight to the billboards and never covers a button */
     if (shut || (!clear && fb < c.right + H * .42)) { spots[0].s0 = spots[0].s1 = spots[1].s0; spots[0].none = true; }
@@ -580,20 +640,26 @@ const guy = (() => {
   const goal = i => { const p = spots[i]; return p.a + (p.b - p.a) * (calm ? 1 : clamp((S() - (p.w0 || p.s0)) / Math.max(1, p.s1 - (p.w0 || p.s0)), 0, 1)); };
   function want() { const s = S(); if (hold !== null) { if (Math.abs(s - hold) < 40) return 1; hold = null; } let i = -1; spots.forEach((p, k) => { if (s >= p.s0) i = k; }); return i < at && at >= 0 && !spots[at].none && s > (at ? spots[at].s0 - 70 : Math.min(24, spots[0].s0 * .4)) ? at : i; }
   const seen = () => y > S() && y - h < S() + vh;
+  /* leaving his name or the 10 without being seen: he just isn't there any more */
+  const slip = () => { const g = at < 0 ? star : ten; g.leave(); g.gone(); };
   function hop(i) {
-    clearTimeout(nap); going = false; v = 0; sx = sy = 1; wear(false); if (at < 0 && mode === 'off') { star.leave(); star.gone(); } const s = S(), p = spots[i], gx = goal(i), high = at < 0 || y < s + 4, low = y - h > s + vh;
-    if (at < 0) { x = gx; h = p.h; } if (high) { y = s - 6; x += (gx - x) * .6; } else if (low) { y = s + vh + h; x += (gx - x) * .6; }
+    clearTimeout(nap); going = false; v = 0; sx = sy = 1; wear(false); const s = S(), p = spots[i], gx = goal(i), hid = mode === 'off'; if (hid) { slip(); x = gx; h = p.h; y = at < 0 ? s - 6 : s + vh + h + 9; }
+    const high = y < s + 4, low = y - h > s + vh; if (high) { y = s - 6; x += (gx - x) * .6; } else if (low) { y = s + vh + h; x += (gx - x) * .6; }
     el.classList.add('on'); if (Math.abs(gx - x) > h * .3 && (high || low)) face = gx > x ? 1 : -1; from = { x, y, h, crouch: high || low || mode === 'hop' || mode === 'leap' ? 0 : .1, lift: high && p.y > y ? 3 : .3 * h }; to = i; mode = 'hop'; t0 = 0;
   }
-  /* out of the hero: the big one bends, leaps out of his name, spins, and comes out of the spin as the walking one */
-  function leap(i) { clearTimeout(nap); going = false; v = 0; x = home.x; y = home.y; h = home.h; face = 1; sx = sy = 1; if (suit.src !== star.look()) suit.src = star.look(); wear(true); place.c = ''; place(); el.classList.add('on'); star.leave(); from = { x, y, h, crouch: .15 }; to = i; mode = 'leap'; t0 = 0; }
-  /* and back up into his name, in a new outfit */
-  function back() { clearTimeout(nap); going = false; v = 0; sx = sy = 1; wear(false); suit.src = star.dress(); const s = S(), low = y - h > s + vh, high = y < s + 4; if (low) { y = s + vh + h; x = home.x + 90; } if (high) y = s - 6; from = { x, y, h, crouch: low || high || mode === 'hop' || mode === 'leap' ? 0 : .1, open: false }; mode = 'back'; t0 = 0; }
-  function off() { clearTimeout(nap); el.classList.remove('on'); wear(false); at = -1; mode = 'off'; }
+  /* out of his name, or out from between the 1 and the 0: he bends, leaps, spins, and comes out of the spin as the walking one */
+  function leap(i, g) { clearTimeout(nap); going = false; v = 0; body = g; ({ x, y, h } = g.box()); face = 1; sx = sy = 1; if (!suit.src.endsWith(g.look())) suit.src = g.look(); wear(true); place.c = ''; place(); el.classList.add('on'); g.leave(); from = { x, y, h, g, crouch: .15 }; to = i; mode = 'leap'; t0 = 0; }
+  /* and into them: up into his name in a new outfit, or down to the 10 with the shirt in his hands */
+  function back(g) {
+    clearTimeout(nap); going = false; v = 0; sx = sy = 1; wear(false); const s = S(); if (mode === 'off') { slip(); h = spots[4].h; y = at < 0 ? s - 6 : s + vh + h + 9; x = g.box().x; } body = g; suit.src = g.dress(); const low = y - h > s + vh, high = y < s + 4; if (low) { y = s + vh + h; x = g.box().x + 90; } if (high) y = s - 6;
+    el.classList.add('on'); from = { x, y, h, g, crouch: low || high || mode === 'hop' || mode === 'leap' ? 0 : .1, open: false }; mode = 'back'; t0 = 0;
+  }
+  function off(a) { clearTimeout(nap); el.classList.remove('on'); wear(false); at = a; mode = 'off'; }
   function choose() {
     const w = want(); if (w === at) return;
-    if (calm) { if (w < 0) { star.back(); return off(); } if (at < 0) { star.leave(); star.gone(); } at = w; mode = 'go'; const p = spots[w]; x = goal(w); y = p.y; h = p.h; face = 1; el.classList.add('on'); frame(w === 4 ? FRONT : STAND); return place(); }
-    if (w < 0) back(); else if (at < 0 && home.y > S() + vh * .12) leap(w); else hop(w);
+    if (calm) { if (w < 0) star.back(); if (w < 0 || w === 5) return off(w); if (at < 0) { star.leave(); star.gone(); } at = w; mode = 'go'; const p = spots[w]; x = goal(w); y = p.y; h = p.h; face = 1; el.classList.add('on'); frame(w === 4 ? FRONT : STAND); return place(); }
+    const b = at === 5 ? ten.box() : home, near = mode === 'off' && b.y > S() + vh * .12 && b.y - b.h < S() + vh * .8;
+    if (w < 0) back(star); else if (w === 5) back(ten); else if (near) leap(w, at < 0 ? star : ten); else hop(w);
   }
   /* what he lands on gives a little under his weight */
   const dip = p => { const k = clamp((t0 - hit) / .2, 0, 1), d = p.on ? Math.sin(Math.PI * k) * 5 : 0; if (p.on) p.on.style.translate = d > .05 ? `0 ${d.toFixed(1)}px` : ''; return d; };
@@ -605,7 +671,7 @@ const guy = (() => {
       const w = want(), p = spots[to], T = clamp(.4 + Math.abs(p.y - from.y) / 1500, .46, .86), u = (t0 - from.crouch) / T;
       if (u < 0) frame(CROUCH);
       else if (u < 1) {
-        if (w !== to && u > .3) { at = to; if (w < 0) back(); else hop(w); }
+        if (w !== to && u > .3) { at = to; if (w < 0) back(star); else if (w === 5) back(ten); else hop(w); }
         else { const e = u * u * (3 - 2 * u), oy = y, gx = goal(to); x = from.x + (gx - from.x) * e; h = from.h + (p.h - from.h) * e; y = arc(from.y, p.y, u, from.lift); frame(y < oy - 1 ? (u < .3 ? RISE : AIR) : u < .45 && from.lift > 3 ? AIR : FALL); }
       } else land(p, from.crouch + T);
       place();
@@ -613,8 +679,8 @@ const guy = (() => {
       const w = want(), p = spots[to], T = clamp(.62 + Math.abs(p.y - from.y) / 1500, .78, 1), u = (t0 - from.crouch) / T, q = Math.PI / 2;
       if (u < 0) { const k = Math.sin(clamp(t0 / from.crouch, 0, 1) * q); sy = 1 - .13 * k; sx = 1 + .06 * k; }
       else if (u < 1) {
-        if (!star.word.classList.contains('away')) star.gone();
-        if (w !== to && (u > .62 || y < S() + 40)) { at = to; if (w < 0) back(); else hop(w); }
+        if (!from.left) { from.left = true; from.g.gone(); }
+        if (w !== to && (u > .62 || y < S() + 40)) { at = to; if (w < 0) back(star); else if (w === 5) back(ten); else hop(w); }
         else {
           const e = u * u * (3 - 2 * u), z = clamp(u / .86, 0, 1); x = from.x + (goal(to) - from.x) * e; h = p.h + (from.h - p.h) * (1 - z) ** 1.7; y = arc(from.y, p.y, u, from.h * .12); wear(u < .28); const dir = goal(to) < from.x - 20 ? -1 : 1; face = dir; sy = 1; sx = 1;
           if (u < .14) { sy = 1.05; sx = .96; } else if (u < .28) sx = Math.cos((u - .14) / .14 * q); else if (u < .38) { frame(FRONT); sx = Math.sin((u - .28) / .1 * q); } else if (u < .47) { frame(AIR); face = -dir; sx = Math.cos((u - .38) / .09 * q * .9); } else if (u < .56) { frame(AIR); sx = Math.sin((u - .47) / .09 * q); } else frame(u < .66 ? AIR : FALL);
@@ -623,14 +689,14 @@ const guy = (() => {
       } else { sx = sy = 1; wear(false); land(p, from.crouch + T); }
       place();
     } else if (mode === 'back') {
-      const T = clamp(.62 + Math.abs(home.y - from.y) / 1500, .78, 1), u = (t0 - from.crouch) / T, q = Math.PI / 2;
+      const g = from.g, d = g.box(), T = clamp(.62 + Math.abs(d.y - from.y) / 1500, .78, 1), u = (t0 - from.crouch) / T, q = Math.PI / 2;
       if (u < 0) frame(CROUCH);
       else if (u < 1) {
-        const e = u * u * (3 - 2 * u), z = clamp((u - .05) / .75, 0, 1); x = from.x + (home.x - from.x) * e; h = from.h + (home.h - from.h) * z * z * (3 - 2 * z); y = arc(from.y, home.y, u, home.h * .16); sx = sy = 1; wear(u >= .58);
-        if (u > .34 && !from.open) { from.open = true; star.open(); }
+        const e = u * u * (3 - 2 * u), z = clamp((u - .05) / .75, 0, 1); x = from.x + (d.x - from.x) * e; h = from.h + (d.h - from.h) * z * z * (3 - 2 * z); y = arc(from.y, d.y, u, d.h * (g === ten ? .03 : .16)); sx = sy = 1; wear(u >= .58);
+        if (u > .34 && !from.open) { from.open = true; g.open(); }
         if (u < .32) frame(u < .15 ? RISE : AIR); else if (u < .41) { frame(AIR); sx = Math.cos((u - .32) / .09 * q); } else if (u < .5) { frame(FRONT); face = 1; sx = Math.sin((u - .41) / .09 * q); } else if (u < .58) sx = Math.cos((u - .5) / .08 * q); else if (u < .68) sx = Math.sin((u - .58) / .1 * q);
         sx = Math.max(.1, sx);
-      } else { const k = clamp((t0 - from.crouch - T) / .2, 0, 1); x = home.x; y = home.y; h = home.h; wear(true); sy = 1 - .08 * Math.sin(Math.PI * k); sx = 1 + .04 * Math.sin(Math.PI * k); if (k === 1) { if (!from.open) star.open(); star.back(); place(); off(); busy = want() >= 0; } }
+      } else { const k = clamp((t0 - from.crouch - T) / .2, 0, 1); x = d.x; y = d.y; h = d.h; wear(true); sy = 1 - .08 * Math.sin(Math.PI * k); sx = 1 + .04 * Math.sin(Math.PI * k); if (k === 1) { if (!from.open) g.open(); g.back(); place(); off(g.at); busy = want() !== at; } }
       if (mode === 'back') place();
     } else if (mode === 'turn') {
       const u = t0 / .2; if (u > .5 && from.f === face) { face = -face; } frame(u < .28 || u > .74 ? SIDE : FRONT); if (u >= 1) { mode = 'go'; step = 7; } place();
@@ -648,7 +714,7 @@ const guy = (() => {
     } else { choose(); busy = mode !== 'off' && !calm; }
     if (busy) raf = requestAnimationFrame(tick); else { raf = 0; rest(); }
   }
-  function wake() { if (!ready) return; if (calm) return choose(); if (raf) return; if (mode === 'go' && want() === at && (at === 1 ? !quiet : Math.abs(goal(at) - x) <= h * .2)) return; if (mode === 'off' && want() < 0) return; clearTimeout(nap); prev = performance.now(); t0 = 0; raf = requestAnimationFrame(tick); }
+  function wake() { if (!ready) return; if (calm) return choose(); if (raf) return; if (mode === 'go' && want() === at && (at === 1 ? !quiet : Math.abs(goal(at) - x) <= h * .2)) return; if (mode === 'off' && want() === at) return; clearTimeout(nap); prev = performance.now(); t0 = 0; raf = requestAnimationFrame(tick); }
   /* standing still: small things, on the spot */
   function rest() {
     clearTimeout(nap); if (calm || mode !== 'go' || at < 0) return; const p = spots[at], last = at === 4 && Math.abs(p.b - x) < h * .3, base = last ? FRONT : STAND; let n = last ? 2 : 0, g = 0;
@@ -663,7 +729,7 @@ const guy = (() => {
   }
   function fit() { const w = vw; measure(); if (mode === 'go' && at >= 0) { const p = spots[at]; y = p.y; h = p.h; if (w !== vw || at === 1) x = goal(at); place(); } wake(); }
   measure(); addEventListener('scroll', wake, { passive: true }); addEventListener('resize', fit); if ('ResizeObserver' in window) new ResizeObserver(fit).observe(document.body); new MutationObserver(fit).observe(win, { attributes: true, attributeFilter: ['class', 'hidden'] });
-  const load = () => { const i = new Image(); i.onload = () => { ready = true; fit(); }; i.fetchPriority = 'low'; i.src = 'img/pose/shreey.webp'; }; load();
+  const load = () => { const i = new Image(); i.onload = () => { ready = true; fit(); }; i.fetchPriority = 'low'; i.src = 'img/pose/shreey.webp'; }; load(); addEventListener('load', () => ['ten1', 'ten'].forEach(n => { const i = new Image(); i.fetchPriority = 'low'; i.src = `img/pose/${n}.webp`; }));
   return { road, get now() { return { at, mode, x, y, h, face, cur, going, spots, seen: seen() }; } };
 })();
 
