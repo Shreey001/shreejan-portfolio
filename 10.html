@@ -125,31 +125,25 @@ html[data-theme=dark] .fig,html[data-theme=dark] .kit{filter:drop-shadow(0 0 16p
 .pill{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:999px;font-size:14.5px;font-weight:600;text-decoration:none;background:linear-gradient(#3a3a3c,#000);color:#fff}
 html[data-theme=dark] .pill{background:linear-gradient(#ffeb9c,#ffdb57);color:#1a1608}
 .bye small{display:block;margin-top:22px;font-size:12px;color:var(--ink-3)}.bye small+small{margin-top:4px}
-/* leo messi: big letters standing on the line, and him next to them with the shirt. the letters fill with sky blue and white when he lifts it */
-.leo{padding-top:var(--sp);text-align:center}
+/* a tribute to leo messi: a normal heading, him, and the button at his side, all standing on one line */
+.leo{padding-top:var(--sp)}
 .leolink{display:block;color:inherit;text-decoration:none}
-.leorow{--spot:122px;display:flex;align-items:flex-end;justify-content:center;height:154px}
-.leoword{position:relative;display:block;width:min(600px,calc(100vw - var(--spot) - 48px));aspect-ratio:3052/720;margin-bottom:-1px;transform:translateX(calc(var(--spot)*.5));transition:transform .5s cubic-bezier(.3,.9,.3,1)}
-.leo.here .leoword{transform:none}
-.leoword svg{position:absolute;inset:0;width:100%;height:100%;fill:var(--ink)}
-.leoword>span{position:absolute;inset:-1px;clip-path:inset(calc(100% - var(--f,0)*100%) 0 0);transition:clip-path .6s cubic-bezier(.4,.1,.4,1)}
-.leoword>span svg{inset:1px;width:calc(100% - 2px);height:calc(100% - 2px)}
-html[data-theme=light] .leoword>span svg{filter:drop-shadow(0 0 .7px rgba(20,40,80,.75))}
-.leospot{flex:none;width:var(--spot);height:100%}
+.leorow{display:grid;grid-template-columns:minmax(0,1fr) 124px minmax(0,1fr);align-items:center;height:154px;padding:0 24px}
+.leorow h2{justify-self:end;text-align:right}
+.leorow .pill{justify-self:start;margin:0;white-space:nowrap}
+.leospot{position:relative;align-self:stretch}
 .tenline{height:2px;background:var(--hi,var(--ink));opacity:.24}
-.leo .pill{margin-top:20px}
-@media (hover:hover){.leolink:hover .leoword{--f:1!important}}
-@media (max-width:640px){.leorow{--spot:86px;height:128px}.leoword{width:calc(100vw - var(--spot) - 40px)}}
-.leolink{cursor:pointer}.leorow{position:relative}
+@media (max-width:640px){.leorow{grid-template:auto 128px/minmax(0,1fr) 92px minmax(0,1fr);height:auto;row-gap:14px}.leorow h2{grid-column:1/-1;justify-self:center;text-align:center}.leospot{grid-column:2}}
+.leorow h2{font-size:32px;line-height:1.2;letter-spacing:-.03em;font-weight:600}
+#again{cursor:pointer}
 .tman{position:absolute;left:50%;bottom:-2.4px;width:106.56px;height:159.84px;margin-left:-53.28px;background:url(img/pose/shreey.webp) 0 0/800% 400% no-repeat;visibility:hidden}
-.leospot{position:relative}html[data-theme=dark] .tman{filter:drop-shadow(0 0 14px rgba(178,190,255,.26))}
+html[data-theme=dark] .tman{filter:drop-shadow(0 0 14px rgba(178,190,255,.26))}
 @media (max-width:640px){.tman{width:87.84px;height:131.76px;margin-left:-43.92px;bottom:-2px}}
 @media (max-width:920px){.ch .in,.ch.rev .in{grid-template-columns:minmax(0,1fr);justify-items:center;gap:0;padding:0}.ch.rev .scene{order:0;flex-direction:row}.scene{position:relative;justify-content:center;width:100%}
 .ch{--bw:min(520px,100vw - 48px);--m:clamp(190px,30vw,250px)}.fig,.rev .fig,.rev .scarf{position:absolute;right:max(4px,calc(50% - var(--bw)*.5 - 60px));bottom:0;margin:0 0 -1px}
 .ch{display:flex;flex-direction:column}.ch .in{width:100%;display:contents}.scene{order:0}.ch>.line{order:1;width:100%}.tx{order:2;padding:26px 24px 0;text-align:center}.tx p{margin-left:auto;margin-right:auto}.tx h2{margin-top:14px}.yr{font-size:min(84px,23vw)}
 .board{margin-right:auto;margin-left:max(12px,calc(50% - var(--bw)*.5 - 14px))}}
 @media (max-width:640px){.top{--d:min(100svh - 380px,68vw);--p:calc(var(--d)*1.22)}.pitch{margin-top:calc(22px + var(--d)*.22)}}
-@media (prefers-reduced-motion:reduce){.leoword{--f:1}.leo .leoword{transform:none}}
 </style>
 <section class="top" id="top">
 <div class="label">For Leo Messi</div>
@@ -179,12 +173,11 @@ html[data-theme=light] .leoword>span svg{filter:drop-shadow(0 0 .7px rgba(20,40,
 
 <figure class="words fade"><blockquote>“i dreamed it so many times,<br>i wanted it so much…”</blockquote><img src="img/messi-sign.svg" alt="lionel messi's signature" width="136" height="103"><figcaption>lionel messi, after the 2022 final (translated from spanish)</figcaption></figure>
 
-<section class="leo fade" id="ten" aria-label="leo messi">
-<div class="leolink" id="again"><span class="leorow"><span class="leoword" id="leoword"><svg viewBox="0 0 3052 720" aria-hidden="true"><path d="M0 10H110V610H291V710H0ZM344 10H644V110H454V295H605V395H454V610H644V710H344ZM699 544V176Q699 92 742 46Q785 0 866 0Q947 0 990 46Q1033 92 1033 176V544Q1033 628 990 674Q947 720 866 720Q785 720 742 674Q699 628 699 544ZM923 551V169Q923 100 866 100Q809 100 809 169V551Q809 620 866 620Q923 620 923 551ZM1297 10H1454L1524 511H1526L1596 10H1753V710H1649V180H1647L1567 710H1475L1395 180H1393V710H1297ZM1835 10H2135V110H1945V295H2096V395H1945V610H2135V710H1835ZM2179 544V504H2283V552Q2283 620 2340 620Q2368 620 2382 604Q2397 587 2397 550Q2397 506 2377 472Q2357 439 2303 392Q2235 332 2208 284Q2181 235 2181 174Q2181 91 2223 46Q2265 0 2345 0Q2424 0 2464 46Q2505 91 2505 176V205H2401V169Q2401 133 2387 116Q2373 100 2346 100Q2291 100 2291 167Q2291 205 2312 238Q2332 271 2386 318Q2455 378 2481 427Q2507 476 2507 542Q2507 628 2464 674Q2422 720 2341 720Q2261 720 2220 674Q2179 629 2179 544ZM2551 544V504H2655V552Q2655 620 2712 620Q2740 620 2754 604Q2769 587 2769 550Q2769 506 2749 472Q2729 439 2675 392Q2607 332 2580 284Q2553 235 2553 174Q2553 91 2595 46Q2637 0 2717 0Q2796 0 2836 46Q2877 91 2877 176V205H2773V169Q2773 133 2759 116Q2745 100 2718 100Q2663 100 2663 167Q2663 205 2684 238Q2704 271 2758 318Q2827 378 2853 427Q2879 476 2879 542Q2879 628 2836 674Q2794 720 2713 720Q2633 720 2592 674Q2551 629 2551 544ZM2942 10H3052V710H2942Z"/></svg><span><svg viewBox="0 0 3052 720" aria-hidden="true"><clipPath id="cleo"><path d="M0 10H110V610H291V710H0ZM344 10H644V110H454V295H605V395H454V610H644V710H344ZM699 544V176Q699 92 742 46Q785 0 866 0Q947 0 990 46Q1033 92 1033 176V544Q1033 628 990 674Q947 720 866 720Q785 720 742 674Q699 628 699 544ZM923 551V169Q923 100 866 100Q809 100 809 169V551Q809 620 866 620Q923 620 923 551ZM1297 10H1454L1524 511H1526L1596 10H1753V710H1649V180H1647L1567 710H1475L1395 180H1393V710H1297ZM1835 10H2135V110H1945V295H2096V395H1945V610H2135V710H1835ZM2179 544V504H2283V552Q2283 620 2340 620Q2368 620 2382 604Q2397 587 2397 550Q2397 506 2377 472Q2357 439 2303 392Q2235 332 2208 284Q2181 235 2181 174Q2181 91 2223 46Q2265 0 2345 0Q2424 0 2464 46Q2505 91 2505 176V205H2401V169Q2401 133 2387 116Q2373 100 2346 100Q2291 100 2291 167Q2291 205 2312 238Q2332 271 2386 318Q2455 378 2481 427Q2507 476 2507 542Q2507 628 2464 674Q2422 720 2341 720Q2261 720 2220 674Q2179 629 2179 544ZM2551 544V504H2655V552Q2655 620 2712 620Q2740 620 2754 604Q2769 587 2769 550Q2769 506 2749 472Q2729 439 2675 392Q2607 332 2580 284Q2553 235 2553 174Q2553 91 2595 46Q2637 0 2717 0Q2796 0 2836 46Q2877 91 2877 176V205H2773V169Q2773 133 2759 116Q2745 100 2718 100Q2663 100 2663 167Q2663 205 2684 238Q2704 271 2758 318Q2827 378 2853 427Q2879 476 2879 542Q2879 628 2836 674Q2794 720 2713 720Q2633 720 2592 674Q2551 629 2551 544ZM2942 10H3052V710H2942Z"/></clipPath><g clip-path="url(#cleo)"><rect y="0.0" width="3052" height="241.0" fill="#71a3dd"/><rect y="240.0" width="3052" height="241.0" fill="#fff"/><rect y="480.0" width="3052" height="241.0" fill="#71a3dd"/></g></svg></span></span><span class="leospot"><span class="tman" id="tman" aria-hidden="true"></span></span></span>
-<div class="tenline" aria-hidden="true"></div></div>
+<section class="leo fade" id="ten" aria-label="a tribute to leo messi">
+<div class="leorow"><h2>a tribute to leo <i>messi</i>.</h2><span class="leospot" id="again"><span class="tman" id="tman" aria-hidden="true"></span></span><a class="pill" href="index.html">back home →</a></div>
+<div class="tenline" aria-hidden="true"></div>
 </section>
-<div class="bye"><a class="pill" href="index.html">back to shreeyjan's world</a>
-<small>a personal fan page. not affiliated with any player, club or brand.</small>
+<div class="bye"><small>a personal fan page. not affiliated with any player, club or brand.</small>
 <small>signature: <a href="https://commons.wikimedia.org/wiki/Special:Redirect/page/113219397">firma de lionel messi</a>, public domain, via wikimedia commons.</small></div>
 </main>
 
@@ -211,21 +204,17 @@ const $ = id => document.getElementById(id), calm = matchMedia('(prefers-reduced
   const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) go(x.target); }), { threshold: .75 }); figs.forEach(f => io.observe(f));
 }
 
-/* the same tribute as on the home page: he walks in, takes the shirt out and lifts it, and the name fills with the flag */
+/* the same tribute as on the home page: he drops in, takes the shirt out, lifts it, hugs it, and keeps holding it up. tap him to see it again */
 {
-  const man = $('tman'), leo = $('ten'), word = $('leoword'); let t = 0, raf = 0, on = false;
-  const frame = k => { man.style.backgroundPosition = `${k % 8 / 7 * 100}% ${Math.floor(k / 8) / 3 * 100}%`; }, put = (x, f) => { man.style.transform = `translateX(${x.toFixed(1)}px) scaleX(${f})`; }, fill = v => word.style.setProperty('--f', v);
-  const play = (l, then) => { if (!l.length) return then && then(); const [k, ms, go] = l.shift(); if (go) go(); frame(k); t = setTimeout(play, ms, l, then); };
+  const man = $('tman'), spot = $('again'); let t = 0, raf = 0, on = false;
+  const frame = k => { man.style.backgroundPosition = `${k % 8 / 7 * 100}% ${Math.floor(k / 8) / 3 * 100}%`; };
+  const play = (l, then) => { if (!l.length) return then && then(); const [k, ms] = l.shift(); frame(k); t = setTimeout(play, ms, l, then); };
   const hold = () => { t = setTimeout(() => play([[30, 1700], [28, 900], [29, 260], [28, 260], [29, 260]], () => { frame(31); hold(); }), 5200); };
+  const tribute = () => play([[14, 150], [8, 260], [24, 380], [25, 420], [26, 620], [27, 620], [28, 900], [29, 270], [28, 270], [29, 270], [28, 560], [30, 1500]], () => { frame(31); hold(); });
   const stop = () => { clearTimeout(t); cancelAnimationFrame(raf); };
-  function start() {
-    stop(); fill(0); leo.classList.add('here'); man.style.visibility = 'visible'; const H = man.offsetHeight / 1.08; let x = Math.min(H * 2.4, innerWidth - man.parentNode.getBoundingClientRect().left + H * .2), step = 7, last = performance.now();
-    const walk = n => { const d = Math.min(.04, (n - last) / 1000) * Math.min(H * 2, Math.max(H * .5, x * 3)); last = n; x -= d; step += d / (H * .95 / 8); if (x > 1) { frame(Math.floor(step) % 8); put(x, -1); raf = requestAnimationFrame(walk); return; }
-      put(0, -1); play([[8, 160], [23, 70], [15, 110, () => put(0, 1)], [24, 380], [25, 420], [26, 620], [27, 620, () => fill(.55)], [28, 900, () => fill(1)], [29, 270], [28, 270], [29, 270], [28, 560], [30, 1500]], () => { frame(31); hold(); }); };
-    raf = requestAnimationFrame(walk);
-  }
-  if (calm) { leo.classList.add('here'); man.style.visibility = 'visible'; frame(31); put(0, 1); fill(1); }
-  else { new IntersectionObserver(es => { const v = es[es.length - 1].isIntersecting; if (v && !on) start(); else if (!v && on) { stop(); fill(0); leo.classList.remove('here'); man.style.visibility = 'hidden'; } on = v; }, { threshold: .2 }).observe(leo.querySelector('.leorow')); $('again').addEventListener('click', start); }
+  function start() { stop(); man.style.visibility = 'visible'; frame(13); const from = performance.now(), fall = n => { const u = Math.min(1, (n - from) / 420); man.style.transform = `translateY(${(-260 * (1 - u * u)).toFixed(1)}px)`; man.style.opacity = Math.min(1, u * 3); if (u < 1) raf = requestAnimationFrame(fall); else tribute(); }; raf = requestAnimationFrame(fall); }
+  if (calm) { man.style.visibility = 'visible'; frame(31); }
+  else { new IntersectionObserver(es => { const v = es[es.length - 1].isIntersecting; if (v && !on) start(); else if (!v && on) { stop(); man.style.visibility = 'hidden'; } on = v; }, { threshold: .6 }).observe(spot); spot.addEventListener('click', start); }
 }
 
 const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { threshold: .12 }) : null;
